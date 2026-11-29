@@ -17,12 +17,11 @@ npm install
 npm run dev
 ```
 
-## Connecting to Cloudflare Pages (Auto-Deploy on Every Push)
-1. Push this repository to GitHub (e.g. `https://github.com/vamosan/TSGN-Titans.git`).
-2. In **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**:
-   - Select your GitHub repository
-   - **Framework preset**: `Vite`
+## Connecting to Cloudflare Workers (`titans` · `titanscricket.eu`)
+1. Connected to GitHub (`https://github.com/vamosan/Titans-.git`), production branch `main`.
+2. Build settings in Cloudflare Workers Builds:
    - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
-3. Attach your custom domain under **Custom domains** in the Cloudflare Pages project.
-4. *(Optional for multi-device live edits in Captain Studio)* Create a KV Namespace named `TITANS_KV` and bind it under **Settings → Bindings → KV namespace** with variable name `TITANS_KV`.
+   - **Deploy command**: `npx wrangler deploy`
+   - Configured via `wrangler.jsonc` (`name: "titans"`, static `./dist` assets + `worker/index.ts` API).
+3. Attach **`titanscricket.eu`** (and `www.titanscricket.eu`) under the Worker's **Domains** tab.
+4. *(Optional for multi-device live edits in Captain Studio)* Create a separate KV Namespace named `TITANS_KV` and bind it under **Settings → Bindings → KV namespace** with variable name `TITANS_KV`.

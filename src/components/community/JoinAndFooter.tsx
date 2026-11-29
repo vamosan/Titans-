@@ -305,8 +305,8 @@ export const JoinAndFooter: React.FC = () => {
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-white/45">
-            <span>© {new Date().getFullYear()} {data.club.name} ({data.club.code}). All rights reserved.</span>
-            <span>Auto-Deployed via Cloudflare Pages & KV Live Sync</span>
+            <span>© {new Date().getFullYear()} {data.club.name} ({data.club.code}) · titanscricket.eu</span>
+            <span>Auto-Deployed via Cloudflare Workers & KV Live Sync</span>
           </div>
         </div>
       </footer>
