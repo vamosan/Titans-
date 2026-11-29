@@ -22,7 +22,7 @@ export const SidebarNavigation: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -53,15 +53,15 @@ export const SidebarNavigation: React.FC = () => {
 
   return (
     <>
-      {/* TOP FIXED TICKER (Exact FC88 .banner — slides up & hides once scrolling starts) */}
+      {/* TOP FIXED TICKER (Hides cleanly once scrolling starts) */}
       <div
-        className={`fixed top-0 left-0 right-0 z-50 h-10 bg-[#141414]/95 border-b border-[#73836F]/25 flex items-center overflow-hidden transition-transform duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 h-9 bg-[#101113]/95 border-b border-white/10 flex items-center overflow-hidden transition-transform duration-300 ${
           scrolled ? '-translate-y-full' : 'translate-y-0'
         }`}
       >
-        <div className="shrink-0 h-full px-4 sm:px-6 bg-[#141414] border-r border-[#73836F]/25 flex items-center gap-2 z-10">
-          <Sparkles className="w-3.5 h-3.5 text-[#00CF78] animate-pulse" />
-          <span className="text-xs font-bold text-[#CEEEC6] whitespace-nowrap">
+        <div className="shrink-0 h-full px-4 sm:px-5 bg-[#101113] border-r border-white/10 flex items-center gap-2 z-10">
+          <Sparkles className="w-3.5 h-3.5 text-[#F4C430] animate-pulse" />
+          <span className="text-[11px] font-bold tracking-wide text-[#F7F3E8] whitespace-nowrap">
             Currently on the pitch…
           </span>
         </div>
@@ -70,44 +70,57 @@ export const SidebarNavigation: React.FC = () => {
             {[...tickerItems, ...tickerItems].map((item, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-6 px-6 text-xs font-mono font-bold tracking-wider uppercase text-[#73836F] whitespace-nowrap"
+                className="flex items-center gap-5 px-5 text-[11px] font-mono font-bold tracking-wider uppercase whitespace-nowrap"
               >
-                <span className="text-[#CEEEC6]/80">{item}</span>
-                <span className="text-[#00CF78]">✦</span>
+                <span className="text-[#F7F3E8]/80">{item}</span>
+                <span className="text-[#E52534]">✦</span>
               </div>
             ))}
           </div>
         </div>
       </div>
 
-      {/* DESKTOP FIXED LEFT GREEN SIDEBAR (Exact FC88 290px .side rail) */}
-      <aside className="hidden lg:flex fixed top-0 left-0 bottom-0 w-[290px] xl:w-[310px] bg-[#00CF78] text-[#00554B] z-40 flex-col justify-between px-7 pt-14 pb-6 select-none">
-        {/* Top Crest + Main Nav */}
+      {/* DESKTOP FIXED LEFT CHAMPIONSHIP GOLD SIDEBAR */}
+      <aside className="hidden lg:flex fixed top-0 left-0 bottom-0 w-[272px] xl:w-[292px] bg-[#F4C430] text-[#111113] z-40 flex-col justify-between px-6 pt-12 pb-5 overflow-y-auto no-scrollbar select-none shadow-[8px_0_32px_rgba(0,0,0,0.45)]">
+        {/* Top Crest + Navigation */}
         <div>
-          <a href="#intro" className="inline-block mb-6">
-            <TitansCrest logoUrl={data.club.logoUrl} size={92} variant="sidebar" />
+          <a
+            href="#intro"
+            className="flex items-center gap-3 mb-5 group"
+            aria-label="Titans Home"
+          >
+            <TitansCrest logoUrl={data.club.logoUrl} size={86} />
+            <div className="leading-none">
+              <div className="font-marker text-sm text-[#E52534] -rotate-2">THIS IS</div>
+              <div className="font-display text-[36px] leading-[0.86] text-[#111113]">
+                TITANS
+              </div>
+              <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#111113]/65 mt-1">
+                EST. {data.club.establishedYear} · FFM
+              </div>
+            </div>
           </a>
 
-          <nav className="mt-2">
+          <nav className="mt-1">
             {navItems.map((item, idx) => (
               <div key={item.href}>
-                {idx > 0 && <div className="dashed-sidebar my-1" />}
+                {idx > 0 && <div className="dashed-sidebar my-0.5" />}
                 <a
                   href={item.href}
-                  className="group flex items-center justify-between py-2.5 text-[#00554B] transition-transform duration-200 hover:translate-x-1"
+                  className="group flex items-center justify-between py-2.5 text-[#111113] transition-transform duration-200 hover:translate-x-1"
                 >
-                  <div className="relative flex items-start gap-1.5">
+                  <div className="relative flex items-center gap-2">
+                    <span className="font-display text-[32px] xl:text-[36px] leading-[0.92] tracking-tight">
+                      {item.label}
+                    </span>
                     {item.badge && (
-                      <span className="font-marker text-[11px] -rotate-12 bg-[#EB4545] text-[#CEEEC6] px-1.5 py-0.5 rounded-md leading-none -mt-1">
+                      <span className="font-marker text-[11px] -rotate-12 bg-[#E52534] text-white px-1.5 py-0.5 rounded-md leading-none">
                         {item.badge}
                       </span>
                     )}
-                    <span className="font-display text-[36px] xl:text-[40px] leading-[0.9] tracking-tight">
-                      {item.label}
-                    </span>
                   </div>
 
-                  <span className="w-8 h-8 rounded-full bg-[#00554B] text-[#00CF78] flex items-center justify-center transition-transform duration-200 group-hover:scale-110 group-hover:rotate-[-10deg]">
+                  <span className="w-8 h-8 rounded-full bg-[#111113] text-[#F4C430] group-hover:bg-[#E52534] group-hover:text-white flex items-center justify-center transition-all duration-200 group-hover:scale-110">
                     {item.label === 'THE SQUAD' ? (
                       <Users className="w-4 h-4" />
                     ) : (
@@ -121,21 +134,21 @@ export const SidebarNavigation: React.FC = () => {
         </div>
 
         {/* Bottom Stacked Organic CTAs + Socials */}
-        <div className="space-y-4">
-          <div className="space-y-2.5">
+        <div className="pt-5 space-y-3.5">
+          <div className="space-y-2">
             <button
               onClick={openAdminModal}
-              className="fc-pill fc-pill-dark w-full h-12 px-4 text-[18px]"
+              className="fc-pill fc-pill-dark w-full h-11 px-4 text-[17px]"
             >
               {isAdmin ? (
                 <>
-                  <ShieldCheck className="w-4 h-4 text-[#00CF78]" />
+                  <ShieldCheck className="w-4 h-4 text-[#F4C430]" />
                   <span>ADMIN STUDIO</span>
-                  {syncStatus === 'synced' && <Cloud className="w-3.5 h-3.5 text-[#00CF78]" />}
+                  {syncStatus === 'synced' && <Cloud className="w-3.5 h-3.5 text-[#F4C430]" />}
                 </>
               ) : (
                 <>
-                  <KeyRound className="w-4 h-4 text-[#00CF78]" />
+                  <KeyRound className="w-4 h-4 text-[#F4C430]" />
                   <span>CAPTAIN STUDIO</span>
                 </>
               )}
@@ -143,18 +156,18 @@ export const SidebarNavigation: React.FC = () => {
 
             <a
               href="#join"
-              className="fc-pill fc-pill-mint w-full h-12 px-4 text-[18px]"
+              className="fc-pill fc-pill-ivory w-full h-11 px-4 text-[17px] border border-[#111113]/15"
             >
-              <CheckCircle2 className="w-4 h-4 text-[#00554B]" />
+              <CheckCircle2 className="w-4 h-4 text-[#E52534]" />
               <span>JOIN THE TITANS</span>
             </a>
 
-            <p className="text-center text-[11.5px] font-bold text-[#00554B]/85 tracking-tight">
+            <p className="text-center text-[11px] font-bold text-[#111113]/75 tracking-tight">
               and chase big totals in Frankfurt!
             </p>
           </div>
 
-          <div className="pt-2 flex items-center justify-between gap-2 text-[11px] font-semibold text-[#00554B]/85">
+          <div className="pt-2 border-t border-dashed border-[#111113]/25 flex items-center justify-between gap-2 text-[11px] font-bold text-[#111113]/80">
             <span>© Titans {new Date().getFullYear()}</span>
             <div className="flex items-center gap-1.5">
               <a
@@ -162,7 +175,7 @@ export const SidebarNavigation: React.FC = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
-                className="w-7 h-7 rounded-md bg-[#00554B] text-[#00CF78] flex items-center justify-center hover:scale-110 transition-transform"
+                className="w-7 h-7 rounded-md bg-[#111113] text-[#F4C430] hover:bg-[#E52534] hover:text-white flex items-center justify-center transition-colors"
               >
                 <Instagram className="w-3.5 h-3.5" />
               </a>
@@ -171,7 +184,7 @@ export const SidebarNavigation: React.FC = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="YouTube"
-                className="w-7 h-7 rounded-md bg-[#00554B] text-[#00CF78] flex items-center justify-center hover:scale-110 transition-transform"
+                className="w-7 h-7 rounded-md bg-[#111113] text-[#F4C430] hover:bg-[#E52534] hover:text-white flex items-center justify-center transition-colors"
               >
                 <Youtube className="w-3.5 h-3.5" />
               </a>
@@ -180,7 +193,7 @@ export const SidebarNavigation: React.FC = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="CricHeroes"
-                className="w-7 h-7 rounded-md bg-[#00554B] text-[#00CF78] flex items-center justify-center hover:scale-110 transition-transform"
+                className="w-7 h-7 rounded-md bg-[#111113] text-[#F4C430] hover:bg-[#E52534] hover:text-white flex items-center justify-center transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -189,35 +202,44 @@ export const SidebarNavigation: React.FC = () => {
         </div>
       </aside>
 
-      {/* MOBILE TOP BAR (Crest left + Floating Green MENU pill right, exact FC88 mobile layout) */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 z-40 px-4 pt-12 pb-3 flex items-center justify-between pointer-events-none">
-        <a
-          href="#intro"
-          className="pointer-events-auto inline-flex items-center gap-2 bg-[#181818]/90 backdrop-blur-md px-3 py-1.5 rounded-2xl border border-[#73836F]/30"
-        >
-          <TitansCrest logoUrl={data.club.logoUrl} size={42} variant="dark" />
-          <span className="font-display text-2xl text-[#CEEEC6]">TITANS</span>
+      {/* MOBILE TOP BAR (Smoothly aligns with top ticker / top edge) */}
+      <header
+        className={`lg:hidden fixed left-0 right-0 z-40 px-4 py-2.5 flex items-center justify-between bg-[#141416]/90 backdrop-blur-md border-b border-white/10 transition-all duration-300 ${
+          scrolled ? 'top-0' : 'top-9'
+        }`}
+      >
+        <a href="#intro" className="inline-flex items-center gap-2.5">
+          <TitansCrest logoUrl={data.club.logoUrl} size={40} />
+          <div className="leading-none">
+            <span className="font-display text-2xl text-[#F7F3E8] block">TITANS</span>
+            <span className="font-mono text-[9px] uppercase tracking-widest text-[#F4C430]">
+              Frankfurt
+            </span>
+          </div>
         </a>
 
         <button
           onClick={() => setMobileOpen(true)}
-          className="pointer-events-auto fc-pill fc-pill-green px-4 h-11 text-[18px] shadow-xl"
+          className="fc-pill fc-pill-gold px-4 h-10 text-[17px] shadow-lg"
         >
           <Menu className="w-4 h-4" />
           <span>MENU</span>
         </button>
       </header>
 
-      {/* MOBILE FULL-SCREEN GREEN DRAWER (Exact FC88 .nav-mobile) */}
+      {/* MOBILE FULL-SCREEN GOLD DRAWER */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 z-[90] bg-[#00CF78] text-[#00554B] flex flex-col justify-between p-6 overflow-y-auto">
+        <div className="lg:hidden fixed inset-0 z-[90] bg-[#F4C430] text-[#111113] flex flex-col justify-between p-6 overflow-y-auto">
           <div>
-            <div className="flex items-center justify-between mb-8">
-              <span className="font-marker text-3xl text-[#00554B]">WHERE TO?</span>
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-3">
+                <TitansCrest logoUrl={data.club.logoUrl} size={52} />
+                <span className="font-marker text-3xl text-[#111113]">WHERE TO?</span>
+              </div>
               <button
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close Menu"
-                className="w-11 h-11 rounded-full bg-[#00554B] text-[#00CF78] flex items-center justify-center cursor-pointer"
+                className="w-11 h-11 rounded-full bg-[#111113] text-[#F4C430] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -230,10 +252,10 @@ export const SidebarNavigation: React.FC = () => {
                   <a
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between py-3 text-[#00554B]"
+                    className="flex items-center justify-between py-3 text-[#111113]"
                   >
-                    <span className="font-display text-[44px] leading-none">{item.label}</span>
-                    <span className="w-9 h-9 rounded-full bg-[#00554B] text-[#00CF78] flex items-center justify-center">
+                    <span className="font-display text-[42px] leading-none">{item.label}</span>
+                    <span className="w-9 h-9 rounded-full bg-[#111113] text-[#F4C430] flex items-center justify-center">
                       <ArrowRight className="w-5 h-5" />
                     </span>
                   </a>
@@ -242,7 +264,7 @@ export const SidebarNavigation: React.FC = () => {
             </nav>
           </div>
 
-          <div className="pt-8 space-y-3">
+          <div className="pt-8 space-y-2.5">
             <button
               onClick={() => {
                 setMobileOpen(false);
@@ -250,24 +272,24 @@ export const SidebarNavigation: React.FC = () => {
               }}
               className="fc-pill fc-pill-dark w-full h-12 text-xl"
             >
-              <KeyRound className="w-4 h-4 text-[#00CF78]" />
+              <KeyRound className="w-4 h-4 text-[#F4C430]" />
               <span>{isAdmin ? 'ADMIN STUDIO' : 'CAPTAIN STUDIO'}</span>
             </button>
             <a
               href="#join"
               onClick={() => setMobileOpen(false)}
-              className="fc-pill fc-pill-mint w-full h-12 text-xl"
+              className="fc-pill fc-pill-ivory w-full h-12 text-xl"
             >
-              <CheckCircle2 className="w-4 h-4" />
+              <CheckCircle2 className="w-4 h-4 text-[#E52534]" />
               <span>JOIN THE TITANS</span>
             </a>
-            <div className="pt-2 flex items-center justify-between text-xs font-bold">
+            <div className="pt-3 flex items-center justify-between text-xs font-bold">
               <span>© Titans {new Date().getFullYear()} · titanscricket.eu</span>
               <div className="flex gap-2">
-                <a href={data.club.instagramUrl} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-md bg-[#00554B] text-[#00CF78] flex items-center justify-center">
+                <a href={data.club.instagramUrl} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-md bg-[#111113] text-[#F4C430] flex items-center justify-center">
                   <Instagram className="w-4 h-4" />
                 </a>
-                <a href={data.club.youtubeUrl} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-md bg-[#00554B] text-[#00CF78] flex items-center justify-center">
+                <a href={data.club.youtubeUrl} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-md bg-[#111113] text-[#F4C430] flex items-center justify-center">
                   <Youtube className="w-4 h-4" />
                 </a>
               </div>

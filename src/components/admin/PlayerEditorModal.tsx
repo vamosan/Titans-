@@ -104,14 +104,14 @@ export const PlayerEditorModal: React.FC<PlayerEditorModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#080d1d] border border-white/15 text-white shadow-2xl"
+        className="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#141416] border border-white/15 text-[#F7F3E8] shadow-2xl"
       >
-        <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-[#080d1d]/95 backdrop-blur-md border-b border-white/10">
+        <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-[#141416]/95 backdrop-blur-md border-b border-white/10">
           <div>
-            <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#f5c542]">
+            <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#F4C430]">
               Captain Studio · Player Profile
             </div>
-            <h3 className="font-stadium text-3xl text-white">
+            <h3 className="font-display text-3xl text-[#F7F3E8]">
               {isNew ? 'ADD NEW TITAN' : `EDIT ${form.name.toUpperCase()}`}
             </h3>
           </div>

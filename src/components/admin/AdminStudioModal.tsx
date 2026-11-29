@@ -173,19 +173,19 @@ export const AdminStudioModal: React.FC<AdminStudioModalProps> = ({ onOpenAddPla
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#080d1d] border border-white/15 text-white shadow-2xl"
+        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#141416] border border-white/15 text-[#F7F3E8] shadow-2xl"
       >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#f5c542] text-[#060913] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-[#F4C430] text-[#111113] flex items-center justify-center">
               {isAdmin ? <ShieldCheck className="w-5 h-5" /> : <KeyRound className="w-5 h-5" />}
             </div>
             <div>
-              <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#f5c542]">
+              <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#F4C430]">
                 Cloudflare KV Live CMS
               </div>
-              <h3 className="font-stadium text-2xl text-white">TITANS CAPTAIN STUDIO</h3>
+              <h3 className="font-display text-2xl text-[#F7F3E8]">TITANS CAPTAIN STUDIO</h3>
             </div>
           </div>
 

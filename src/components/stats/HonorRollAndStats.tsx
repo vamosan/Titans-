@@ -82,73 +82,84 @@ export const HonorRollAndStats: React.FC<HonorRollAndStatsProps> = ({
   const maxVal = leaderboard[0]?.value || 1;
 
   return (
-    <section id="honor-roll" className="relative px-6 sm:px-10 lg:px-14 py-16 sm:py-24">
-      <div className="max-w-[1040px] mx-auto space-y-14">
+    <section id="honor-roll" className="relative px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
+      <div className="max-w-[1040px] mx-auto space-y-12">
         <div className="flex items-center gap-3">
-          <Scissors className="w-6 h-6 text-[#73836F] shrink-0" />
+          <Scissors className="w-5 h-5 text-[#8E95A0] shrink-0" />
           <div className="dashed-chalk flex-1" />
         </div>
 
         {/* Dressing Room Honor Roll */}
         <div>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
-              <div className="font-marker text-2xl text-[#00CF78]">
+              <div className="font-marker text-2xl text-[#E52534]">
                 DRESSING ROOM AWARDS · 2026
               </div>
-              <h2 className="font-display text-[50px] sm:text-[68px] leading-[0.88] text-[#CEEEC6] mt-1">
-                TITANS <span className="text-[#00CF78]">HONOR ROLL</span>
+              <h2 className="font-display text-[48px] sm:text-[64px] leading-[0.88] text-[#F7F3E8] mt-1">
+                TITANS <span className="text-[#F4C430]">HONOR ROLL</span>
               </h2>
             </div>
-            <p className="text-sm text-[#73836F] max-w-sm">
+            <p className="text-sm text-[#8E95A0] max-w-sm">
               Tap any award card to jump straight to that Titan’s full dossier.
             </p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
             {data.awards.map((award, idx) => {
-              const isHighlight = idx === 0;
+              const isGold = idx === 0;
+              const isCrimson = idx === 1;
               return (
                 <button
                   key={award.id}
                   onClick={() => onSelectPlayerByName(award.winnerName)}
                   className={`text-left rounded-2xl p-4 flex flex-col justify-between gap-4 transition-all duration-200 hover:-translate-y-1 cursor-pointer group border-2 ${
-                    isHighlight
-                      ? 'bg-[#00CF78] text-[#00554B] border-[#00CF78]'
-                      : 'bg-[#1e211e] text-[#CEEEC6] border-[#73836F]/35 hover:border-[#00CF78]'
+                    isGold
+                      ? 'bg-[#F4C430] text-[#111113] border-[#F4C430]'
+                      : isCrimson
+                      ? 'bg-[#E52534] text-white border-[#E52534]'
+                      : 'bg-[#1D1E22] text-[#F7F3E8] border-white/12 hover:border-[#F4C430]'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`px-2 py-0.5 rounded-md font-marker text-xs ${
-                          isHighlight
-                            ? 'bg-[#00554B] text-[#CEEEC6]'
-                            : 'bg-[#00554B] text-[#00CF78]'
+                          isGold
+                            ? 'bg-[#111113] text-[#F4C430]'
+                            : isCrimson
+                            ? 'bg-[#111113] text-white'
+                            : 'bg-[#141416] text-[#F4C430]'
                         }`}
                       >
                         {award.season}
                       </span>
-                      <span className="font-mono text-xs font-extrabold opacity-75">
+                      <span className="font-mono text-xs font-extrabold opacity-80">
                         #{award.winnerJersey}
                       </span>
                     </div>
 
                     <div
                       className={`font-marker text-xs mt-3 ${
-                        isHighlight ? 'text-[#00554B]/80' : 'text-[#EB4545]'
+                        isGold
+                          ? 'text-[#111113]/80'
+                          : isCrimson
+                          ? 'text-[#F4C430]'
+                          : 'text-[#E52534]'
                       }`}
                     >
                       {award.category}
                     </div>
-                    <h3 className="font-display text-[30px] leading-[0.92] mt-1 group-hover:underline">
+                    <h3 className="font-display text-[28px] leading-[0.92] mt-1 group-hover:underline">
                       {award.winnerName}
                     </h3>
                     <div
                       className={`mt-2 inline-block px-2 py-1 rounded-md font-mono text-[10.5px] font-bold ${
-                        isHighlight
-                          ? 'bg-[#00554B]/15 text-[#00554B]'
-                          : 'bg-[#141714] text-[#00CF78]'
+                        isGold
+                          ? 'bg-[#111113]/15 text-[#111113]'
+                          : isCrimson
+                          ? 'bg-black/25 text-white'
+                          : 'bg-[#141416] text-[#F4C430]'
                       }`}
                     >
                       {award.statHighlight}
@@ -165,12 +176,12 @@ export const HonorRollAndStats: React.FC<HonorRollAndStatsProps> = ({
           </div>
         </div>
 
-        {/* Interactive Squad Leaderboards */}
-        <div className="rounded-3xl bg-[#1e211e] border border-[#73836F]/35 p-5 sm:p-8">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-dashed border-[#73836F]/35">
+        {/* Squad Leaderboards */}
+        <div className="rounded-3xl bg-[#1D1E22] border border-white/12 p-5 sm:p-7">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-dashed border-white/15">
             <div>
-              <span className="font-marker text-xl text-[#00CF78]">INTERNAL CLUB CHARTS</span>
-              <h3 className="font-display text-[38px] sm:text-[48px] leading-none text-[#CEEEC6] mt-1">
+              <span className="font-marker text-xl text-[#F4C430]">INTERNAL CLUB CHARTS</span>
+              <h3 className="font-display text-[36px] sm:text-[46px] leading-none text-[#F7F3E8] mt-1">
                 SQUAD LEADERBOARDS
               </h3>
             </div>
@@ -191,8 +202,8 @@ export const HonorRollAndStats: React.FC<HonorRollAndStatsProps> = ({
                     onClick={() => setBoardTab(tab.id as BoardTab)}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-marker text-sm transition-all cursor-pointer ${
                       active
-                        ? 'bg-[#00CF78] text-[#00554B] -rotate-1'
-                        : 'bg-[#141714] text-[#CEEEC6]/75 hover:text-[#CEEEC6] border border-[#73836F]/30'
+                        ? 'bg-[#F4C430] text-[#111113] -rotate-1'
+                        : 'bg-[#141416] text-[#F7F3E8]/75 hover:text-[#F7F3E8] border border-white/10'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -203,7 +214,7 @@ export const HonorRollAndStats: React.FC<HonorRollAndStatsProps> = ({
             </div>
           </div>
 
-          <div className="mt-6 space-y-3">
+          <div className="mt-5 space-y-2.5">
             {leaderboard.map((row, idx) => {
               const pct = Math.max(12, Math.round((row.value / maxVal) * 100));
               const isLeader = idx === 0;
@@ -211,41 +222,41 @@ export const HonorRollAndStats: React.FC<HonorRollAndStatsProps> = ({
                 <button
                   key={row.player.id}
                   onClick={() => onSelectPlayer(row.player)}
-                  className="w-full text-left group p-3.5 rounded-2xl bg-[#161916] hover:bg-[#1a1f1b] border border-[#73836F]/25 hover:border-[#00CF78] transition-all cursor-pointer"
+                  className="w-full text-left group p-3.5 rounded-2xl bg-[#141416] hover:bg-[#191a1f] border border-white/10 hover:border-[#F4C430] transition-all cursor-pointer"
                 >
                   <div className="flex items-center justify-between gap-3 mb-2">
                     <div className="flex items-center gap-3 min-w-0">
                       <span
                         className={`w-8 h-8 rounded-lg font-display text-lg flex items-center justify-center shrink-0 ${
                           isLeader
-                            ? 'bg-[#00CF78] text-[#00554B]'
-                            : 'bg-[#242824] text-[#CEEEC6]'
+                            ? 'bg-[#F4C430] text-[#111113]'
+                            : 'bg-[#26282e] text-[#F7F3E8]'
                         }`}
                       >
                         {idx + 1}
                       </span>
                       <div className="min-w-0">
-                        <div className="font-bold text-sm sm:text-base text-[#CEEEC6] truncate group-hover:text-[#00CF78]">
+                        <div className="font-bold text-sm sm:text-base text-[#F7F3E8] truncate group-hover:text-[#F4C430]">
                           {row.player.name}{' '}
-                          <span className="font-mono text-xs text-[#73836F]">
+                          <span className="font-mono text-xs text-[#8E95A0]">
                             #{row.player.jerseyNumber}
                           </span>
                         </div>
-                        <div className="text-xs font-mono text-[#73836F]">{row.sub}</div>
+                        <div className="text-xs font-mono text-[#8E95A0]">{row.sub}</div>
                       </div>
                     </div>
 
                     <div className="text-right shrink-0">
-                      <span className="font-mono font-extrabold text-sm sm:text-base text-[#00CF78]">
+                      <span className="font-mono font-extrabold text-sm sm:text-base text-[#F4C430]">
                         {row.display}
                       </span>
                     </div>
                   </div>
 
-                  <div className="h-2 rounded-full bg-[#242824] overflow-hidden">
+                  <div className="h-2 rounded-full bg-[#26282e] overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all duration-500 ${
-                        isLeader ? 'bg-[#00CF78]' : 'bg-[#CEEEC6]/70'
+                        isLeader ? 'bg-[#E52534]' : 'bg-[#F4C430]/75'
                       }`}
                       style={{ width: `${pct}%` }}
                     />

@@ -16,6 +16,7 @@ export const INITIAL_CLUB_DATA: ClubData = {
       'Born in 2022 out of a tight-knit group of cricket fanatics in Frankfurt & Rhein-Main, Titans started with chilly Saturday morning nets and one shared dream: build a club where fierce competitive cricket meets lifelong camaraderie. Four seasons later, Titans stand proud across regional leagues and the Ruchi Masters T20 — powered by explosive ball-strikers, miserly seamers, electric fielders, and a dressing room that never drops its heads.',
     heroBannerUrl:
       'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1800&q=85',
+    logoUrl: '/titans-logo.png',
     instagramUrl: 'https://instagram.com',
     youtubeUrl: 'https://youtube.com',
     cricHeroesUrl: 'https://cricheroes.com',

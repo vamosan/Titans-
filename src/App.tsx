@@ -37,12 +37,12 @@ const TitansExperience: React.FC = () => {
     data.players.reduce((max, p) => Math.max(max, p.jerseyNumber), 0) + 1;
 
   return (
-    <div className="min-h-screen chalk-grain text-[#CEEEC6]">
-      {/* Persistent FC88 Left Green Sidebar (Desktop) + Top Live Ticker + Mobile Drawer */}
+    <div className="min-h-screen chalk-grain text-[#F7F3E8]">
+      {/* Persistent Championship Gold Left Sidebar (Desktop) + Top Live Ticker + Mobile Drawer */}
       <SidebarNavigation />
 
-      {/* Main Content Column shifted right on desktop to clear the persistent green rail */}
-      <main className="lg:pl-[290px] xl:pl-[310px] min-w-0">
+      {/* Main Content Column shifted right on desktop to clear the fixed rail */}
+      <main className="lg:pl-[272px] xl:pl-[292px] min-w-0 overflow-x-clip">
         <TitansIntroStory onSelectPlayer={(p) => setSelectedPlayerId(p.id)} />
 
         <SquadArena
