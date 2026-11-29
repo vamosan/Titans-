@@ -30,9 +30,9 @@ export const MomentsVault: React.FC = () => {
   };
 
   return (
-    <section id="moments" className="relative px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
+    <section id="moments" className="relative px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
       <div className="max-w-[1040px] mx-auto">
-        <div className="flex items-center gap-3 mb-10">
+        <div className="flex items-center gap-3 mb-9">
           <Scissors className="w-5 h-5 text-[#8E95A0] shrink-0" />
           <div className="dashed-chalk flex-1" />
         </div>
@@ -106,6 +106,9 @@ export const MomentsVault: React.FC = () => {
                     <img
                       src={item.thumbnailUrl || item.url}
                       alt={item.title}
+                      onError={(e) => {
+                        e.currentTarget.src = '/art/titans-six.jpg';
+                      }}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   )}

@@ -1,5 +1,13 @@
 import React, { useState, useMemo } from 'react';
-import { Search, Shuffle, SlidersHorizontal, Plus, Users, Scissors } from 'lucide-react';
+import {
+  Search,
+  Shuffle,
+  SlidersHorizontal,
+  Plus,
+  Users,
+  Scissors,
+  ChevronDown,
+} from 'lucide-react';
 import { useClub } from '../../context/ClubContext';
 import { TitanPlayer } from '../../types/club';
 import { PlayerTradingCard } from './PlayerTradingCard';
@@ -88,19 +96,19 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
   ];
 
   return (
-    <section id="squad" className="relative px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
+    <section id="squad" className="relative px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
       <div className="max-w-[1040px] mx-auto">
         {/* Scissor Cut-Line Divider */}
-        <div className="flex items-center gap-3 mb-10">
-          <Scissors className="w-5 h-5 text-[#8E95A0] shrink-0" />
+        <div className="flex items-center gap-3 mb-9">
+          <Scissors className="w-5 h-5 text-[#9BA2AE] shrink-0" />
           <div className="dashed-chalk flex-1" />
         </div>
 
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-          <div className="space-y-2.5">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-7">
+          <div className="space-y-2">
             <div className="font-marker text-2xl text-[#E52534]">THE LOCKER ROOM</div>
-            <h2 className="font-display text-[48px] sm:text-[68px] leading-[0.9] text-[#F7F3E8]">
+            <h2 className="font-display text-[48px] sm:text-[66px] leading-[0.9] text-[#F7F3E8]">
               MEET EVERY{' '}
               <span className="relative inline-block px-2">
                 <span className="relative z-10">SINGLE</span>
@@ -123,16 +131,16 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
               </span>{' '}
               TITAN
             </h2>
-            <p className="text-sm sm:text-base text-[#F7F3E8]/70 max-w-xl">
+            <p className="text-sm sm:text-base text-[#F7F3E8]/75 max-w-xl">
               22 distinct personalities, nicknames, walkout anthems, and match-winning weapons. Tap
-              any card to open their full dossier &amp; download a shareable poster.
+              any jersey card to open their full dossier &amp; download a shareable poster.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <button
               onClick={handleRandomTitan}
-              className="fc-pill fc-pill-gold px-5 h-11 text-base"
+              className="fc-pill fc-pill-gold px-5 h-11 text-base shadow-lg"
             >
               <Shuffle className="w-4 h-4" />
               <span>RANDOM TITAN</span>
@@ -150,19 +158,20 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
           </div>
         </div>
 
-        {/* Filter, Search & Sort Bar */}
-        <div className="rounded-2xl bg-[#1D1E22] border border-white/12 p-3.5 mb-7 flex flex-col xl:flex-row gap-3 xl:items-center xl:justify-between">
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        {/* Clean 2-Row Squad Toolbar (Zero crowding, zero truncated pills or misaligned selects!) */}
+        <div className="rounded-2xl bg-[#1C1D22] border border-white/12 p-4 mb-7 space-y-3">
+          {/* Row 1: All 6 Role Filter Pills cleanly wrapped so none are ever hidden */}
+          <div className="flex flex-wrap items-center gap-2">
             {FILTER_TABS.map((tab) => {
               const active = roleFilter === tab.id;
               return (
                 <button
                   key={tab.id}
                   onClick={() => setRoleFilter(tab.id)}
-                  className={`px-3.5 py-2 rounded-xl font-marker text-sm tracking-wide whitespace-nowrap transition-all cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-xl font-marker text-sm tracking-wide transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#F4C430] text-[#111113] -rotate-1'
-                      : 'bg-[#141416] text-[#F7F3E8]/75 hover:text-[#F7F3E8] border border-white/10'
+                      ? 'bg-[#F4C430] text-[#111113] shadow-md'
+                      : 'bg-[#121318] text-[#F7F3E8]/80 hover:text-[#F7F3E8] border border-white/10 hover:border-white/25'
                   }`}
                 >
                   {tab.label}
@@ -171,24 +180,26 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
             })}
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-2.5 shrink-0">
-            <div className="relative">
-              <Search className="w-4 h-4 text-[#8E95A0] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          {/* Row 2: Search + Properly Centered Sort Select + Count */}
+          <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center pt-2 border-t border-dashed border-white/10">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-[#9BA2AE] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search name, #jersey, nickname…"
-                className="w-full sm:w-56 h-10 pl-10 pr-3.5 rounded-xl bg-[#141416] border border-white/12 text-sm text-[#F7F3E8] placeholder:text-[#8E95A0] focus:outline-none focus:border-[#F4C430]"
+                placeholder="Search player name, #jersey, nickname, or badge…"
+                className="w-full h-10 pl-10 pr-4 rounded-xl bg-[#121318] border border-white/12 text-sm text-[#F7F3E8] placeholder:text-[#9BA2AE] focus:outline-none focus:border-[#F4C430]"
               />
             </div>
 
-            <div className="relative flex items-center">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#F4C430] absolute left-3 pointer-events-none" />
+            <div className="relative flex items-center sm:w-[220px] shrink-0">
+              <SlidersHorizontal className="w-4 h-4 text-[#F4C430] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <select
                 value={sortMode}
                 onChange={(e) => setSortMode(e.target.value as SortMode)}
-                className="h-10 pl-8 pr-6 rounded-xl bg-[#141416] border border-white/12 text-xs font-mono font-bold text-[#F7F3E8] focus:outline-none focus:border-[#F4C430] cursor-pointer"
+                aria-label="Sort players"
+                className="appearance-none w-full h-10 pl-10 pr-9 rounded-xl bg-[#121318] border border-white/12 text-xs font-mono font-bold text-[#F7F3E8] leading-none focus:outline-none focus:border-[#F4C430] cursor-pointer"
               >
                 <option value="mvp">Sort: Featured / MVP</option>
                 <option value="jersey">Sort: Jersey #</option>
@@ -196,14 +207,19 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
                 <option value="wickets">Sort: Top Wickets</option>
                 <option value="catches">Sort: Most Catches</option>
               </select>
+              <ChevronDown className="w-4 h-4 text-[#9BA2AE] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            </div>
+
+            <div className="hidden md:flex items-center justify-center px-3 h-10 rounded-xl bg-[#121318] border border-white/10 font-mono text-[11px] font-bold text-[#9BA2AE] shrink-0">
+              Showing <span className="text-[#F4C430] mx-1">{filteredPlayers.length}</span> / {data.players.length}
             </div>
           </div>
         </div>
 
         {/* Squad Grid */}
         {filteredPlayers.length === 0 ? (
-          <div className="rounded-3xl bg-[#1D1E22] border border-white/12 p-12 text-center">
-            <Users className="w-10 h-10 text-[#8E95A0] mx-auto mb-3" />
+          <div className="rounded-3xl bg-[#1C1D22] border border-white/12 p-12 text-center">
+            <Users className="w-10 h-10 text-[#9BA2AE] mx-auto mb-3" />
             <p className="text-[#F7F3E8] font-semibold">No Titans matched your filter.</p>
             <button
               onClick={() => {

@@ -9,9 +9,9 @@ export const MatchdayHub: React.FC = () => {
   const { seasonRecord } = data.club;
 
   return (
-    <section id="matchday" className="relative px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
+    <section id="matchday" className="relative px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
       <div className="max-w-[1040px] mx-auto">
-        <div className="flex items-center gap-3 mb-10">
+        <div className="flex items-center gap-3 mb-9">
           <Scissors className="w-5 h-5 text-[#8E95A0] shrink-0" />
           <div className="dashed-chalk flex-1" />
         </div>

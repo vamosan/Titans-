@@ -3,7 +3,7 @@ import { SkipForward, ArrowRight, X, Crown, Flame, Shield, HelpCircle } from 'lu
 import { useClub } from '../../context/ClubContext';
 import { TitanPlayer } from '../../types/club';
 import { TitansCrest } from '../common/TitansCrest';
-import { getInitials } from '../../utils/imageUtils';
+import { TitansJerseyArt } from '../squad/TitansJerseyArt';
 
 interface TitansIntroStoryProps {
   onSelectPlayer: (player: TitanPlayer) => void;
@@ -26,33 +26,47 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({ onSelectPlay
     const captain = players.find((p) => p.isCaptain);
     const mvp = [...players].sort((a, b) => b.stats.mvpPoints - a.stats.mvpPoints)[0];
     const topScorer = [...players].sort((a, b) => b.stats.runs - a.stats.runs)[0];
-    const list: { tag: string; rotate: string; player: TitanPlayer }[] = [];
+    const list: { tag: string; accent: string; player: TitanPlayer }[] = [];
     const seen = new Set<string>();
-    const add = (tag: string, rotate: string, p?: TitanPlayer) => {
+    const add = (tag: string, accent: string, p?: TitanPlayer) => {
       if (p && !seen.has(p.id)) {
         seen.add(p.id);
-        list.push({ tag, rotate, player: p });
+        list.push({ tag, accent, player: p });
       }
     };
-    add('CAPTAIN', '-rotate-3', captain);
-    add('MVP · 7W', 'rotate-2', mvp);
-    add('69 (29)', '-rotate-2', topScorer);
+    add('CAPTAIN', '#F4C430', captain);
+    add('MVP · 7W', '#E52534', mvp);
+    add('69 (29)', '#F4C430', topScorer);
     return list;
   }, [players]);
 
   return (
     <div className="relative">
       {/* =====================================================================
-          SECTION 1: #intro — OPENING STATEMENT HERO (Tight, Balanced Spacing)
+          SECTION 1: #intro — CINEMATIC FLOODLIT HERO + BESPOKE JERSEY TRIO
           ===================================================================== */}
       <section
         id="intro"
-        className="relative min-h-[calc(100vh-36px)] flex flex-col justify-center px-5 sm:px-8 lg:px-12 pt-28 lg:pt-16 pb-12"
+        className="relative min-h-[calc(100vh-36px)] flex flex-col justify-center px-5 sm:px-8 lg:px-12 pt-28 lg:pt-16 pb-12 overflow-hidden"
       >
-        <div className="max-w-[1040px] mx-auto w-full">
-          {/* Top Row: Whistle Doodle + SKIP TO SQUAD */}
-          <div className="flex items-center justify-between gap-4 mb-8">
-            <div className="inline-flex items-center gap-2 text-[#8E95A0] -rotate-2">
+        {/* Atmospheric Bespoke Stadium Artwork Backdrop */}
+        <div className="pointer-events-none absolute inset-0">
+          <img
+            src={club.heroBannerUrl || '/art/titans-six.jpg'}
+            alt=""
+            className="w-full h-full object-cover object-center opacity-[0.28]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#141416] via-[#141416]/82 to-[#141416]/55" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#141416] via-transparent to-[#141416]/75" />
+          {/* Ambient Crimson & Gold Stadium Floodlight Glows */}
+          <div className="absolute -top-24 right-12 w-[420px] h-[420px] rounded-full bg-[#F4C430]/14 blur-[120px]" />
+          <div className="absolute bottom-10 left-1/3 w-[340px] h-[340px] rounded-full bg-[#E52534]/12 blur-[120px]" />
+        </div>
+
+        <div className="relative max-w-[1040px] mx-auto w-full">
+          {/* Top Row */}
+          <div className="flex items-center justify-between gap-4 mb-7">
+            <div className="inline-flex items-center gap-2 text-[#D4D9E2] -rotate-2">
               <svg width="24" height="24" viewBox="0 0 28 28" fill="none" className="shrink-0">
                 <path
                   d="M11 22V8L23 5V18"
@@ -64,51 +78,65 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({ onSelectPlay
                 <circle cx="8" cy="22" r="3" stroke="#F4C430" strokeWidth="2.4" />
                 <circle cx="20" cy="18" r="3" stroke="#F4C430" strokeWidth="2.4" />
               </svg>
-              <span className="font-marker text-base sm:text-lg leading-tight text-[#8E95A0]">
+              <span className="font-marker text-base sm:text-lg leading-tight text-[#F7F3E8]/85">
                 *UMPIRE’S CALL — PLAY!*
               </span>
             </div>
 
             <a
               href="#squad"
-              className="fc-pill fc-pill-ghost px-4 h-9 text-sm sm:text-base shrink-0"
+              className="fc-pill fc-pill-ghost px-4 h-9 text-sm sm:text-base shrink-0 backdrop-blur-md"
             >
               <SkipForward className="w-4 h-4" />
               <span>SKIP TO SQUAD</span>
             </a>
           </div>
 
-          {/* Vertical Scroll Hint on Right Edge (XL Desktop) */}
-          <div className="hidden xl:flex flex-col items-center gap-2 absolute right-5 top-1/2 -translate-y-1/2 text-[#8E95A0] text-[11px] font-mono tracking-wider pointer-events-none">
+          {/* Vertical Scroll Hint on XL */}
+          <div className="hidden xl:flex flex-col items-center gap-2 absolute -right-6 top-1/2 -translate-y-1/2 text-[#9BA2AE] text-[11px] font-mono tracking-wider pointer-events-none">
             <span className="vertical-text">↓ Scroll to see more…</span>
           </div>
 
-          {/* Monumental Numeral + Stacked Headline */}
+          {/* Monumental Numeral + Stacked Display Headline */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-7">
-            <div className="font-display text-[136px] sm:text-[184px] xl:text-[216px] leading-[0.82] text-[#F7F3E8] tracking-tighter select-none">
+            <div className="font-display text-[132px] sm:text-[180px] xl:text-[212px] leading-[0.82] text-[#F7F3E8] tracking-tighter drop-shadow-[0_14px_34px_rgba(0,0,0,0.65)] select-none">
               {players.length}
             </div>
-            <div className="font-display text-[48px] sm:text-[66px] xl:text-[82px] leading-[0.88] text-[#F7F3E8]">
+            <div className="font-display text-[48px] sm:text-[66px] xl:text-[82px] leading-[0.88] text-[#F7F3E8] drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)]">
               <div>TITANS</div>
               <div>ONE CLUB</div>
               <div className="text-[#F4C430]">FRANKFURT</div>
             </div>
           </div>
 
-          {/* Headliner Cutouts + Handwritten Pitch */}
-          <div className="mt-9 sm:mt-12 grid md:grid-cols-12 gap-8 items-center">
-            {/* Overlapping Polaroid Headliners */}
-            <div className="md:col-span-6 flex items-center justify-center sm:justify-start -space-x-3 sm:-space-x-4 px-2 py-3">
-              {headliners.map(({ tag, rotate, player }, i) => (
+          {/* Spaced Headliner Jersey Cards (ZERO overlap clipping!) + Pitch */}
+          <div className="mt-9 sm:mt-11 grid lg:grid-cols-12 gap-7 items-center">
+            <div className="lg:col-span-7 grid grid-cols-3 gap-3 sm:gap-4">
+              {headliners.map(({ tag, accent, player }, i) => (
                 <button
                   key={player.id}
                   onClick={() => onSelectPlayer(player)}
                   title={`Open ${player.name}'s dossier`}
-                  className={`group relative w-[118px] sm:w-[142px] rounded-2xl bg-[#1D1E22] border-2 border-[#F4C430]/55 hover:border-[#E52534] p-2.5 text-left shadow-[0_16px_36px_rgba(0,0,0,0.65)] transition-all duration-300 hover:z-30 hover:scale-105 cursor-pointer ${rotate} ${
-                    i === 1 ? 'z-20 -translate-y-3' : 'z-10'
+                  className={`group relative rounded-2xl bg-[#191A20]/92 backdrop-blur-md border-2 border-white/15 hover:border-[#F4C430] p-2.5 sm:p-3 text-left shadow-[0_18px_40px_rgba(0,0,0,0.6)] transition-all duration-300 hover:-translate-y-1.5 cursor-pointer ${
+                    i === 1 ? 'lg:-translate-y-2 border-[#F4C430]/65' : ''
                   }`}
                 >
-                  <div className="relative h-[100px] sm:h-[120px] rounded-xl overflow-hidden bg-[#121316] flex items-center justify-center">
+                  <div className="flex items-center justify-between gap-1 mb-1.5">
+                    <span
+                      className="px-2 py-0.5 rounded-md font-marker text-[11px] leading-none"
+                      style={{
+                        backgroundColor: accent === '#E52534' ? '#E52534' : '#F4C430',
+                        color: accent === '#E52534' ? '#ffffff' : '#111113',
+                      }}
+                    >
+                      {tag}
+                    </span>
+                    <span className="font-mono text-[10px] font-bold text-[#9BA2AE]">
+                      #{player.jerseyNumber}
+                    </span>
+                  </div>
+
+                  <div className="relative h-[96px] sm:h-[118px] rounded-xl overflow-hidden bg-[#121318] flex items-center justify-center">
                     {player.photoUrl ? (
                       <img
                         src={player.photoUrl}
@@ -116,31 +144,27 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({ onSelectPlay
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="text-center">
-                        <div className="font-display text-4xl text-[#F7F3E8] leading-none">
-                          {getInitials(player.name)}
-                        </div>
-                        <div className="font-mono text-[10px] text-[#F4C430] mt-1">
-                          #{player.jerseyNumber}
-                        </div>
-                      </div>
+                      <TitansJerseyArt
+                        name={player.name}
+                        jerseyNumber={player.jerseyNumber}
+                        accent={accent}
+                        compact
+                        className="w-[96px] h-[96px] sm:w-[114px] sm:h-[114px] transition-transform duration-300 group-hover:scale-105"
+                      />
                     )}
-                    <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#E52534] text-white font-marker text-[10px] leading-none">
-                      {tag}
-                    </span>
                   </div>
-                  <div className="mt-2 font-display text-base text-[#F7F3E8] truncate group-hover:text-[#F4C430]">
+
+                  <div className="mt-2 font-display text-base sm:text-lg text-[#F7F3E8] truncate group-hover:text-[#F4C430]">
                     {player.name.split(' ')[0]}
                   </div>
-                  <div className="font-marker text-[11px] text-[#8E95A0] truncate">
+                  <div className="font-marker text-[11px] sm:text-xs text-[#9BA2AE] truncate">
                     “{player.nickname}”
                   </div>
                 </button>
               ))}
             </div>
 
-            {/* Handwritten Gold & Crimson Pitch */}
-            <div className="md:col-span-6 space-y-3">
+            <div className="lg:col-span-5 space-y-3">
               <p className="font-marker text-2xl sm:text-[28px] leading-[1.1] text-[#F4C430]">
                 FORGED ON FRANKFURT TURF SINCE {club.establishedYear}. EVERY OVER PLAYED LIKE A FINAL,
               </p>
@@ -165,8 +189,8 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({ onSelectPlay
                   />
                 </svg>
               </div>
-              <p className="text-xs font-mono text-[#8E95A0] pt-1">
-                Tap any headliner card or scroll down to meet all {players.length} Titans ↓
+              <p className="text-xs font-mono text-[#D4D9E2]/75 pt-1">
+                Tap any Titan jersey above or scroll to enter the full locker room ↓
               </p>
             </div>
           </div>
@@ -174,62 +198,96 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({ onSelectPlay
       </section>
 
       {/* =====================================================================
-          SECTION 2: #numbers — GIANT CRIMSON FLAME STAT
+          SECTION 2: #numbers — VISUAL CAMPAIGN SHOWCASE + CORAL FLAME STAT
           ===================================================================== */}
-      <section className="px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
-        <div className="max-w-[1040px] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end gap-5 sm:gap-8">
-            <div className="inline-flex items-end gap-2 shrink-0">
-              <span className="font-display text-[120px] sm:text-[164px] leading-[0.82] text-[#F7F3E8] select-none">
-                {club.seasonRecord.runsScored}
-              </span>
-              <svg
-                width="52"
-                height="74"
-                viewBox="0 0 60 84"
-                fill="none"
-                className="animate-flame mb-2 shrink-0"
-                aria-hidden="true"
-              >
-                <path
-                  d="M30 4C35 20 52 28 52 48C52 66 42 78 29 78C16 78 6 67 6 51C6 39 14 31 19 25C18 34 23 39 27 40C24 27 25 14 30 4Z"
-                  fill="#E52534"
-                />
-                <path
-                  d="M31 35C34 44 42 48 42 58C42 66 36 72 29 72C22 72 17 66 17 58C17 51 22 46 26 43C26 48 28 51 31 35Z"
-                  fill="#F4C430"
-                />
-              </svg>
+      <section className="px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
+        <div className="max-w-[1040px] mx-auto grid lg:grid-cols-12 gap-8 items-center">
+          {/* Left: Bold Campaign Numbers */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C1D22] border border-white/12 font-mono text-[11px] font-bold uppercase tracking-widest text-[#F4C430]">
+              <Flame className="w-3.5 h-3.5 text-[#E52534]" />
+              2026 Ruchi Masters T20 · 4-Match Snapshot
             </div>
 
-            <div className="space-y-2 pb-1">
-              <div className="font-display text-[36px] sm:text-[52px] leading-[0.9] text-[#F7F3E8]">
-                RUNS SMASHED &amp; {totals.wickets} WICKETS TAKEN
-              </div>
-              <div className="flex flex-wrap items-center gap-4">
-                <span className="font-marker text-3xl sm:text-4xl text-[#E52534] crimson-wave -rotate-1 inline-block">
-                  EVERY SEASON!!
+            <div className="flex flex-wrap items-end gap-4">
+              <div className="inline-flex items-end gap-1.5">
+                <span className="font-display text-[112px] sm:text-[148px] leading-[0.82] text-[#F7F3E8] select-none">
+                  {club.seasonRecord.runsScored}
                 </span>
-                <span className="font-mono text-xs text-[#8E95A0] uppercase">
-                  {totals.sixes} SIXES · {totals.catches} CATCHES · NRR {club.seasonRecord.nrr}
+                <svg
+                  width="48"
+                  height="68"
+                  viewBox="0 0 60 84"
+                  fill="none"
+                  className="animate-flame mb-1.5 shrink-0"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M30 4C35 20 52 28 52 48C52 66 42 78 29 78C16 78 6 67 6 51C6 39 14 31 19 25C18 34 23 39 27 40C24 27 25 14 30 4Z"
+                    fill="#E52534"
+                  />
+                  <path
+                    d="M31 35C34 44 42 48 42 58C42 66 36 72 29 72C22 72 17 66 17 58C17 51 22 46 26 43C26 48 28 51 31 35Z"
+                    fill="#F4C430"
+                  />
+                </svg>
+              </div>
+
+              <div className="pb-1">
+                <div className="font-display text-[34px] sm:text-[46px] leading-[0.9] text-[#F7F3E8]">
+                  RUNS &amp; {totals.wickets} WICKETS
+                </div>
+                <span className="font-marker text-2xl sm:text-3xl text-[#E52534] crimson-wave -rotate-1 inline-block mt-1">
+                  PURE FIREPOWER!!
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5 text-xs font-mono font-bold">
+              <span className="px-3 py-1.5 rounded-xl bg-[#1C1D22] border border-white/12 text-[#F4C430]">
+                {totals.sixes} SIXES SMASHED
+              </span>
+              <span className="px-3 py-1.5 rounded-xl bg-[#1C1D22] border border-white/12 text-[#F7F3E8]">
+                {totals.catches} CATCHES HELD
+              </span>
+              <span className="px-3 py-1.5 rounded-xl bg-[#1C1D22] border border-white/12 text-[#D4D9E2]">
+                NRR {club.seasonRecord.nrr}
+              </span>
+            </div>
+
+            <p className="text-sm sm:text-base text-[#F7F3E8]/80 max-w-xl leading-relaxed">
+              Four seasons of Frankfurt turf battles have shaped a fearless unit — lethal seamers,
+              explosive boundary hitters, and safe hands who back every teammate until the final ball.
+            </p>
+          </div>
+
+          {/* Right: Bespoke Action Photography Frame */}
+          <div className="lg:col-span-5">
+            <div className="relative rounded-3xl overflow-hidden border-2 border-[#F4C430]/45 shadow-[0_24px_60px_rgba(0,0,0,0.65)] group">
+              <img
+                src="/art/titans-bowler.jpg"
+                alt="Titans fast bowler shattering stumps under floodlights"
+                className="w-full h-[260px] sm:h-[310px] object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#141416] via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
+                <span className="px-3 py-1 rounded-lg bg-[#E52534] text-white font-marker text-xs -rotate-1">
+                  THE PACE CARTEL · 14 WICKETS
+                </span>
+                <span className="font-mono text-[11px] font-bold text-[#F4C430] bg-[#141416]/85 px-2.5 py-1 rounded-lg">
+                  ECON 4.57
                 </span>
               </div>
             </div>
           </div>
-
-          <p className="mt-7 text-sm sm:text-base text-[#F7F3E8]/78 max-w-2xl leading-relaxed">
-            Beyond scoreboards and Ruchi Masters T20 clashes, Titans is built on fearless strokeplay,
-            ruthless bowling spells, and backing every single teammate from ball one to the final over.
-          </p>
         </div>
       </section>
 
       {/* =====================================================================
-          SECTION 3: #manifesto — CROSSED-OUT MYTH + FADING STACK + STORY MODAL
+          SECTION 3: #manifesto — CROSSED-OUT MYTH + HIGH-CONTRAST STACK + MODAL
           ===================================================================== */}
-      <section className="px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
+      <section className="px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
         <div className="max-w-[1040px] mx-auto space-y-10">
-          {/* Crossed-Out Myth */}
           <div className="space-y-2.5">
             <div className="relative inline-block">
               <p className="font-marker text-2xl sm:text-3xl text-[#E52534] leading-tight -rotate-1">
@@ -242,8 +300,8 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({ onSelectPlay
               >
                 <path
                   d="M4 27 Q210 17 416 24"
-                  stroke="#8E95A0"
-                  strokeWidth="4"
+                  stroke="#F7F3E8"
+                  strokeWidth="3.5"
                   strokeLinecap="round"
                   fill="none"
                 />
@@ -251,25 +309,24 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({ onSelectPlay
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="font-marker text-base text-[#8E95A0]">♪ *DEAD BALL*</span>
+              <span className="font-marker text-base text-[#D4D9E2]">♪ *DEAD BALL*</span>
               <span className="font-marker text-3xl sm:text-4xl text-[#E52534] -rotate-2">
                 NO. WAY.
               </span>
             </div>
           </div>
 
-          {/* Monumental Statement + Fading Stack */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-10">
-            <div className="font-display text-[56px] sm:text-[80px] leading-[0.88] text-[#F7F3E8] shrink-0">
+            <div className="font-display text-[56px] sm:text-[78px] leading-[0.88] text-[#F7F3E8] shrink-0">
               TITANS ARE
             </div>
 
-            <div className="font-display text-[42px] sm:text-[62px] leading-[0.88] select-none">
-              <div className="text-[#F7F3E8]/18">OUR COLOURS</div>
-              <div className="text-[#F7F3E8]/45">MEMORIES</div>
+            <div className="font-display text-[42px] sm:text-[60px] leading-[0.88] select-none">
+              <div className="text-[#F7F3E8]/35">OUR COLOURS</div>
+              <div className="text-[#F7F3E8]/65">MEMORIES</div>
               <div className="text-[#F4C430]">BROTHERHOOD</div>
-              <div className="text-[#F7F3E8]/45">&gt; 20 OVERS</div>
-              <div className="text-[#F7F3E8]/18">FOREVER</div>
+              <div className="text-[#F7F3E8]/65">&gt; 20 OVERS</div>
+              <div className="text-[#F7F3E8]/35">FOREVER</div>
             </div>
           </div>
 
@@ -280,8 +337,8 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({ onSelectPlay
           </div>
 
           {/* Origin CTA */}
-          <div className="pt-6 text-center space-y-4 max-w-xl mx-auto">
-            <p className="text-sm sm:text-base text-[#F7F3E8]/78 leading-relaxed">
+          <div className="pt-4 text-center space-y-4 max-w-xl mx-auto">
+            <p className="text-sm sm:text-base text-[#F7F3E8]/80 leading-relaxed">
               Started in {club.establishedYear} by a crew of cricket-obsessed friends in Frankfurt who
               wanted something bigger than pickup games.
             </p>
@@ -296,7 +353,7 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({ onSelectPlay
               </button>
             </div>
 
-            <div className="inline-flex items-start gap-2 text-left text-xs text-[#8E95A0] max-w-md mx-auto pt-1">
+            <div className="inline-flex items-start gap-2 text-left text-xs text-[#9BA2AE] max-w-md mx-auto pt-1">
               <HelpCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#F4C430]" />
               <span className="italic">
                 * Did you know? Our club code is <strong className="text-[#F7F3E8]">TT</strong>, and our
@@ -310,6 +367,9 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({ onSelectPlay
       {/* ORIGIN STORY MODAL */}
       {storyModalOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Titans Origin Story"
           onClick={() => setStoryModalOpen(false)}
           className="fixed inset-0 z-[105] bg-black/85 backdrop-blur-2xl flex items-center justify-center p-4 sm:p-8 overflow-y-auto"
         >
@@ -329,8 +389,8 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({ onSelectPlay
               <div className="md:col-span-5 relative">
                 <div className="rounded-3xl overflow-hidden border-2 border-[#F4C430]/50 bg-[#111113]">
                   <img
-                    src={club.heroBannerUrl}
-                    alt="Titans Squad"
+                    src="/art/titans-huddle.jpg"
+                    alt="Titans Squad Huddle"
                     className="w-full h-[250px] sm:h-[300px] object-cover"
                   />
                 </div>
@@ -365,10 +425,10 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({ onSelectPlay
                     return (
                       <div
                         key={item.label}
-                        className="rounded-xl bg-[#1D1E22] border border-white/10 p-3"
+                        className="rounded-xl bg-[#1C1D22] border border-white/10 p-3"
                       >
                         <Icon className="w-4 h-4 text-[#F4C430] mb-1" />
-                        <div className="text-[10px] font-mono uppercase text-[#8E95A0]">
+                        <div className="text-[10px] font-mono uppercase text-[#9BA2AE]">
                           {item.label}
                         </div>
                         <div className="font-bold text-xs sm:text-sm text-[#F7F3E8]">

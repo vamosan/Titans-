@@ -1,8 +1,9 @@
 import React from 'react';
 import { Crown, Shield, Camera, ArrowUpRight } from 'lucide-react';
 import { TitanPlayer, PlayerRole } from '../../types/club';
-import { getInitials, compressImageFile } from '../../utils/imageUtils';
+import { compressImageFile } from '../../utils/imageUtils';
 import { HoloTiltWrapper } from './HoloTiltWrapper';
+import { TitansJerseyArt } from './TitansJerseyArt';
 
 export const ROLE_META: Record<
   PlayerRole,
@@ -12,7 +13,7 @@ export const ROLE_META: Record<
   fast_bowler: { label: 'Fast Bowler', short: 'PACE', accent: '#E52534' },
   pace_allrounder: { label: 'Pace All-Rounder', short: 'ALL', accent: '#F4C430' },
   spin_allrounder: { label: 'Spin All-Rounder', short: 'SPIN AR', accent: '#E52534' },
-  spin_bowler: { label: 'Spin Bowler', short: 'SPIN', accent: '#C8CED6' },
+  spin_bowler: { label: 'Spin Bowler', short: 'SPIN', accent: '#D4D9E2' },
   wk_batter: { label: 'WK-Batter', short: 'WK', accent: '#F4C430' },
 };
 
@@ -92,20 +93,20 @@ export const PlayerTradingCard: React.FC<PlayerTradingCardProps> = ({
             onSelect(player);
           }
         }}
-        className={`group relative h-full rounded-[20px] bg-[#1D1E22] border-2 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col ${
+        className={`group relative h-full rounded-[20px] bg-[#1C1D22] border-2 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col ${
           isStar
-            ? 'border-[#F4C430]/70 hover:border-[#F4C430] shadow-[0_14px_34px_rgba(244,196,48,0.14)]'
+            ? 'border-[#F4C430]/75 hover:border-[#F4C430] shadow-[0_16px_38px_rgba(244,196,48,0.16)]'
             : 'border-white/12 hover:border-[#F4C430] shadow-[0_14px_30px_rgba(0,0,0,0.45)]'
         }`}
       >
-        {/* Portrait Stage */}
-        <div className="relative h-[210px] bg-[#121316] overflow-hidden">
-          <div className="pointer-events-none absolute -right-1 -top-3 font-display text-[122px] leading-none text-[#F7F3E8]/[0.05] select-none">
+        {/* Portrait / Bespoke Jersey Stage */}
+        <div className="relative h-[222px] bg-gradient-to-b from-[#17181E] via-[#121318] to-[#1C1D22] overflow-hidden">
+          <div className="pointer-events-none absolute -right-1 -top-3 font-display text-[124px] leading-none text-[#F7F3E8]/[0.045] select-none">
             {String(player.jerseyNumber).padStart(2, '0')}
           </div>
 
-          {/* OVR Stamp */}
-          <div className="absolute top-3 left-3 z-20 flex flex-col items-center px-2.5 py-1.5 rounded-xl bg-[#141416]/92 border border-white/15">
+          {/* Top Left OVR Stamp */}
+          <div className="absolute top-3 left-3 z-20 flex flex-col items-center px-2.5 py-1.5 rounded-xl bg-[#111216]/90 border border-white/15 backdrop-blur-sm">
             <span className="font-display text-[24px] leading-none text-[#F7F3E8]">{ovr}</span>
             <span
               className="text-[10px] font-marker tracking-wider uppercase mt-0.5"
@@ -115,26 +116,25 @@ export const PlayerTradingCard: React.FC<PlayerTradingCardProps> = ({
             </span>
           </div>
 
-          {/* Role / Jersey */}
+          {/* Top Right Leadership / Jersey */}
           <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5">
             {player.isCaptain && (
-              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#F4C430] text-[#111113] font-marker text-xs -rotate-2">
+              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#F4C430] text-[#111113] font-marker text-xs -rotate-2 shadow">
                 <Crown className="w-3 h-3" />
                 CAPT
               </span>
             )}
             {player.isViceCaptain && !player.isCaptain && (
-              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#E52534] text-white font-marker text-xs rotate-2">
+              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#E52534] text-white font-marker text-xs rotate-2 shadow">
                 <Shield className="w-3 h-3" />
                 VC
               </span>
             )}
-            <span className="px-2 py-1 rounded-lg bg-[#141416]/90 border border-white/15 text-[#F7F3E8] font-mono text-[11px] font-bold">
+            <span className="px-2 py-1 rounded-lg bg-[#111216]/90 border border-white/15 text-[#F7F3E8] font-mono text-[11px] font-bold">
               #{player.jerseyNumber}
             </span>
           </div>
 
-          {/* Quick Portrait Upload */}
           {isAdmin && onQuickPhotoUpload && (
             <label
               onClick={(e) => e.stopPropagation()}
@@ -159,28 +159,18 @@ export const PlayerTradingCard: React.FC<PlayerTradingCardProps> = ({
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center pt-5 pb-3 px-4">
-              <div
-                className="relative w-[100px] h-[100px] rounded-2xl bg-gradient-to-br from-[#2a2b31] to-[#121316] border-2 flex flex-col items-center justify-center transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-2"
-                style={{ borderColor: accent }}
-              >
-                <span className="font-marker text-[11px] text-[#E52534] leading-none">
-                  TITANS
-                </span>
-                <span className="font-display text-[42px] leading-none text-[#F7F3E8] mt-0.5">
-                  {getInitials(player.name)}
-                </span>
-                <span className="font-mono text-[10px] text-[#8E95A0] mt-0.5">
-                  NO.{String(player.jerseyNumber).padStart(2, '0')}
-                </span>
-              </div>
-              <span className="mt-2.5 text-[11px] font-mono text-[#8E95A0]">
-                {player.battingStyle}
-              </span>
+            <div className="w-full h-full flex items-center justify-center pt-4 pb-1 px-4">
+              <TitansJerseyArt
+                name={player.name}
+                jerseyNumber={player.jerseyNumber}
+                accent={accent}
+                compact
+                className="w-[184px] h-[184px] transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-1"
+              />
             </div>
           )}
 
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#1D1E22] via-[#1D1E22]/75 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#1C1D22] to-transparent" />
         </div>
 
         {/* Info Body */}
@@ -190,8 +180,8 @@ export const PlayerTradingCard: React.FC<PlayerTradingCardProps> = ({
               <span className="font-marker text-sm" style={{ color: accent }}>
                 “{player.nickname}”
               </span>
-              <span className="font-mono text-[10px] text-[#8E95A0]">
-                EST. {player.joinedYear}
+              <span className="font-mono text-[10px] text-[#9BA2AE]">
+                {player.battingStyle.replace('Right-hand ', 'RHB').replace('Left-hand ', 'LHB')} · EST. {player.joinedYear}
               </span>
             </div>
 
@@ -199,7 +189,7 @@ export const PlayerTradingCard: React.FC<PlayerTradingCardProps> = ({
               {player.name}
             </h3>
 
-            <p className="text-xs text-[#F7F3E8]/68 mt-1.5 line-clamp-2 leading-relaxed min-h-[34px]">
+            <p className="text-xs text-[#F7F3E8]/72 mt-1.5 line-clamp-2 leading-relaxed min-h-[34px]">
               {player.knownFor}
             </p>
 
@@ -207,7 +197,7 @@ export const PlayerTradingCard: React.FC<PlayerTradingCardProps> = ({
               {player.badges.slice(0, 2).map((b) => (
                 <span
                   key={b}
-                  className="px-2 py-0.5 rounded-md bg-[#141416] border border-white/12 text-[10px] font-mono font-bold text-[#F7F3E8]/85"
+                  className="px-2 py-0.5 rounded-md bg-[#121318] border border-white/12 text-[10px] font-mono font-bold text-[#F7F3E8]/85"
                 >
                   {b}
                 </span>
@@ -220,19 +210,19 @@ export const PlayerTradingCard: React.FC<PlayerTradingCardProps> = ({
               {primaryStats.map((s) => (
                 <div
                   key={s.k}
-                  className="rounded-lg bg-[#141416] border border-white/10 py-1.5 px-1"
+                  className="rounded-lg bg-[#121318] border border-white/10 py-1.5 px-1"
                 >
                   <div className="font-mono font-extrabold text-[14px] text-[#F7F3E8] leading-none">
                     {s.v}
                   </div>
-                  <div className="text-[9px] font-mono uppercase tracking-wider text-[#8E95A0] mt-1">
+                  <div className="text-[9px] font-mono uppercase tracking-wider text-[#9BA2AE] mt-1">
                     {s.k}
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="mt-3 flex items-center justify-between text-xs font-marker text-[#8E95A0] group-hover:text-[#F4C430] transition-colors">
+            <div className="mt-3 flex items-center justify-between text-xs font-marker text-[#9BA2AE] group-hover:text-[#F4C430] transition-colors">
               <span>OPEN PLAYER DOSSIER</span>
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </div>

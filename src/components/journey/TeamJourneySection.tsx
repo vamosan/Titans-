@@ -42,10 +42,10 @@ export const TeamJourneySection: React.FC<TeamJourneySectionProps> = ({
   };
 
   return (
-    <section id="journey" className="relative px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
+    <section id="journey" className="relative px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
       <div className="max-w-[1040px] mx-auto">
-        <div className="flex items-center gap-3 mb-12">
-          <Scissors className="w-5 h-5 text-[#8E95A0] shrink-0" />
+        <div className="flex items-center gap-3 mb-10">
+          <Scissors className="w-5 h-5 text-[#9BA2AE] shrink-0" />
           <div className="dashed-chalk flex-1" />
         </div>
 
@@ -90,14 +90,16 @@ export const TeamJourneySection: React.FC<TeamJourneySectionProps> = ({
                   <button
                     onMouseEnter={() => setHoveredStep(idx)}
                     onClick={() => jumpToChapter(chapter.id, idx)}
-                    className={`w-full text-left flex items-center justify-between gap-4 p-3 rounded-2xl transition-all duration-300 cursor-pointer ${
-                      isActive ? 'opacity-100 translate-x-1' : 'opacity-45 hover:opacity-85'
+                    className={`w-full text-left flex items-center justify-between gap-4 p-3.5 rounded-2xl border transition-all duration-300 cursor-pointer ${
+                      isActive
+                        ? 'opacity-100 translate-x-1 bg-[#1C1D22] border-[#F4C430]/55 shadow-lg'
+                        : 'opacity-80 hover:opacity-100 bg-[#18191D]/60 border-white/10 hover:border-white/25'
                     }`}
                   >
                     <div>
                       <div
                         className={`font-marker text-2xl sm:text-3xl leading-none ${
-                          isActive ? 'text-[#F4C430]' : 'text-[#8E95A0]'
+                          isActive ? 'text-[#F4C430]' : 'text-[#D4D9E2]'
                         }`}
                       >
                         CHAPTER #{idx + 1} · {chapter.year}
@@ -110,8 +112,8 @@ export const TeamJourneySection: React.FC<TeamJourneySectionProps> = ({
                     <div
                       className={`w-12 h-12 rounded-2xl border-2 flex items-center justify-center shrink-0 transition-transform ${
                         isActive
-                          ? 'border-[#F4C430] text-[#F4C430] bg-[#F4C430]/10 wiggle-active'
-                          : 'border-[#8E95A0]/40 text-[#8E95A0]'
+                          ? 'border-[#F4C430] text-[#F4C430] bg-[#F4C430]/12 wiggle-active'
+                          : 'border-white/20 text-[#D4D9E2]'
                       }`}
                     >
                       <Icon className="w-5 h-5" />

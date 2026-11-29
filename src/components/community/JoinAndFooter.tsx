@@ -170,15 +170,15 @@ export const JoinAndFooter: React.FC = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="your name*"
-                  className="madlibs-input flex-1 min-w-[180px]"
+                  className="madlibs-input flex-1 min-w-[160px]"
                 />
                 <span>I’m a</span>
                 <input
                   type="text"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  placeholder="batter / bowler / captain / sponsor*"
-                  className="madlibs-input flex-1 min-w-[220px]"
+                  placeholder="batter / bowler / sponsor*"
+                  className="madlibs-input flex-1 min-w-[230px]"
                 />
               </div>
 
@@ -188,16 +188,16 @@ export const JoinAndFooter: React.FC = () => {
                   type="text"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  placeholder="Frankfurt / Rhein-Main*"
-                  className="madlibs-input flex-1 min-w-[180px]"
+                  placeholder="Frankfurt*"
+                  className="madlibs-input flex-1 min-w-[150px]"
                 />
-                <span>and I’d love to connect to</span>
+                <span>and I’d love to</span>
                 <input
                   type="text"
                   value={objective}
                   onChange={(e) => setObjective(e.target.value)}
-                  placeholder="join nets / book a T20 / sponsor*"
-                  className="madlibs-input flex-[1.4] min-w-[240px]"
+                  placeholder="join nets / book a friendly*"
+                  className="madlibs-input flex-[1.5] min-w-[245px]"
                 />
               </div>
 
@@ -208,8 +208,8 @@ export const JoinAndFooter: React.FC = () => {
                   type="text"
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
-                  placeholder="WhatsApp number or email*"
-                  className="madlibs-input flex-1 min-w-[240px]"
+                  placeholder="WhatsApp or email*"
+                  className="madlibs-input flex-1 min-w-[220px]"
                 />
               </div>
 
@@ -229,8 +229,10 @@ export const JoinAndFooter: React.FC = () => {
         <div className="max-w-[960px] mx-auto space-y-10">
           <div className="grid md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-8 space-y-4">
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111113]">Contact</h3>
-              <p className="text-sm sm:text-base text-[#111113]/75 max-w-md">
+              <h3 className="font-display text-[44px] sm:text-[54px] leading-none text-[#111113]">
+                CONTACT TITANS
+              </h3>
+              <p className="text-sm sm:text-base text-[#111113]/80 max-w-md">
                 Drop your email for Titans matchday fixtures, tournament updates, and Sunday squad
                 news in Frankfurt.
               </p>
@@ -248,7 +250,7 @@ export const JoinAndFooter: React.FC = () => {
                     value={alertEmail}
                     onChange={(e) => setAlertEmail(e.target.value)}
                     placeholder="TITAN_FAN@TITANSCRICKET.EU"
-                    className="flex-1 h-12 px-4 rounded-2xl bg-[#111113]/10 text-[#111113] placeholder:text-[#111113]/45 font-marker text-lg outline-none focus:bg-[#111113]/15"
+                    className="flex-1 h-12 px-4 rounded-2xl bg-[#111113]/12 text-[#111113] placeholder:text-[#111113]/65 font-marker text-lg outline-none focus:bg-[#111113]/18 border border-[#111113]/15"
                   />
                   <button
                     type="submit"
@@ -311,9 +313,9 @@ export const JoinAndFooter: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 pt-3">
             <span className="font-marker text-2xl text-[#E52534] shrink-0">DID YOU KNOW?</span>
-            <p className="text-xs sm:text-sm text-[#111113]/75 max-w-md">
-              This page’s obsidian chalkboard coloring turns off OLED pixels, cutting your screen’s
-              energy use by <strong>2 to 4 times</strong> while you check Sunday scorecards!
+            <p className="text-xs sm:text-sm text-[#111113]/80 max-w-md">
+              Titans started in <strong>2022</strong> as a chilly Saturday morning Frankfurt nets
+              group — today <strong>22 players</strong> wear the black, crimson &amp; gold crest!
             </p>
           </div>
 

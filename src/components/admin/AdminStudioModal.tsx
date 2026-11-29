@@ -112,9 +112,7 @@ export const AdminStudioModal: React.FC<AdminStudioModalProps> = ({ onOpenAddPla
       highlights: ['Added via Titans Captain Studio'],
       keyHeroes: [],
       badge: jYear,
-      photoUrl:
-        jPhoto ||
-        'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1000&q=80',
+      photoUrl: jPhoto || '/art/titans-huddle.jpg',
     });
     setJTitle('');
     setJSubtitle('');
