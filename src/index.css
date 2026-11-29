@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   TSGN TITANS — HYBRID FLOODLIGHT + EDITORIAL DESIGN SYSTEM
+   Dark Arena: Obsidian #060913 · Titan Cobalt #1d5bff · Molten Gold #f5c542 · Ice Cyan #38bdf8
+   Editorial:  Warm Cream #f4efe6 · Sand #e8e0d0 · Carbon Ink #0b0b0f · Signal Orange #ff6a17
+   ========================================================================== */
+
+@theme {
+  --font-sans: 'Satoshi', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-stadium: 'Barlow Condensed', 'Satoshi', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: #060913;
+    color: #f4efe6;
+    font-family: 'Satoshi', 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: #1d5bff;
+    color: #ffffff;
+  }
+}
+
+.font-stadium {
+  font-family: 'Barlow Condensed', 'Satoshi', sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.9;
+}
+
+.font-editorial {
+  font-family: 'Satoshi', 'Inter', sans-serif;
+  letter-spacing: -0.03em;
+}
+
+/* Stadium Floodlight Atmosphere */
+.titans-floodlights {
+  background-color: #060913;
+  background-image:
+    radial-gradient(ellipse 46% 58% at 14% -5%, rgba(29, 91, 255, 0.34) 0%, rgba(56, 189, 248, 0.08) 42%, transparent 72%),
+    radial-gradient(ellipse 44% 55% at 86% -5%, rgba(245, 197, 66, 0.22) 0%, rgba(29, 91, 255, 0.12) 40%, transparent 72%),
+    radial-gradient(ellipse 70% 45% at 50% 105%, rgba(29, 91, 255, 0.16) 0%, transparent 75%);
+}
+
+.stadium-grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Glass / Dark Bento Tiles */
+.arena-tile {
+  background: linear-gradient(165deg, rgba(16, 24, 48, 0.88) 0%, rgba(8, 12, 26, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 50px -24px rgba(0, 0, 0, 0.85);
+}
+
+/* 3D Holographic Trading Card Foil Rims */
+.titan-holo-rim {
+  position: relative;
+  padding: 2.5px;
+  border-radius: 20px;
+  background-size: 240% 240%;
+  transition: background-position 0.55s ease, box-shadow 0.3s ease;
+}
+
+.titan-holo-rim:hover {
+  background-position: 100% 100%;
+}
+
+.titan-holo-gold {
+  background-image: linear-gradient(135deg, #f5c542 0%, #fff3b0 28%, #ff8a1f 54%, #38bdf8 78%, #f5c542 100%);
+  box-shadow: 0 16px 40px -16px rgba(245, 197, 66, 0.45);
+}
+.titan-holo-gold:hover {
+  box-shadow: 0 24px 52px -14px rgba(245, 197, 66, 0.65);
+}
+
+.titan-holo-cobalt {
+  background-image: linear-gradient(135deg, #1d5bff 0%, #60a5fa 28%, #e0f2fe 50%, #38bdf8 74%, #1e40af 100%);
+  box-shadow: 0 16px 36px -18px rgba(29, 91, 255, 0.45);
+}
+.titan-holo-cobalt:hover {
+  box-shadow: 0 24px 48px -14px rgba(56, 189, 248, 0.58);
+}
+
+.titan-holo-crimson {
+  background-image: linear-gradient(135deg, #ff6a17 0%, #fb7185 30%, #fde047 55%, #f43f5e 78%, #ff6a17 100%);
+  box-shadow: 0 16px 36px -18px rgba(255, 106, 23, 0.42);
+}
+.titan-holo-crimson:hover {
+  box-shadow: 0 24px 48px -14px rgba(255, 106, 23, 0.58);
+}
+
+.titan-holo-emerald {
+  background-image: linear-gradient(135deg, #10b981 0%, #67e8f9 30%, #c8ff3d 55%, #38bdf8 80%, #10b981 100%);
+  box-shadow: 0 16px 36px -18px rgba(16, 185, 129, 0.4);
+}
+.titan-holo-emerald:hover {
+  box-shadow: 0 24px 48px -14px rgba(103, 232, 249, 0.55);
+}
+
+.titan-holo-violet {
+  background-image: linear-gradient(135deg, #8b5cf6 0%, #f472b6 30%, #fde68a 55%, #38bdf8 80%, #7c3aed 100%);
+  box-shadow: 0 16px 36px -18px rgba(139, 92, 246, 0.42);
+}
+.titan-holo-violet:hover {
+  box-shadow: 0 24px 48px -14px rgba(167, 139, 250, 0.58);
+}
+
+/* Prismatic Foil Diagonal Pattern Inside Card */
+.holo-foil-pattern {
+  background-image:
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+}
+
+/* Editorial Warm Paper Surfaces */
+.editorial-paper {
+  background-color: #f4efe6;
+  color: #0b0b0f;
+}
+
+.editorial-halftone {
+  background-image: radial-gradient(rgba(11, 11, 15, 0.14) 1.35px, transparent 1.35px);
+  background-size: 10px 10px;
+}
+
+.editorial-card {
+  background: #ffffff;
+  border: 2.5px solid #0b0b0f;
+  border-radius: 16px;
+  box-shadow: 5px 5px 0px #0b0b0f;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.editorial-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0px #0b0b0f;
+}
+
+.editorial-pill {
+  border: 2px solid #0b0b0f;
+  box-shadow: 3px 3px 0px #0b0b0f;
+}
+
+/* Kinetic Marquee Ticker */
+@keyframes titans-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+.titans-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: titans-marquee 30s linear infinite;
+}
+.titans-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.6); opacity: 0.25; }
+}
+.live-pulse {
+  animation: pulse-ring 1.9s ease-in-out infinite;
+}
+
+/* Scrollbars */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0f1e;
+}
+::-webkit-scrollbar-thumb {
+  background: #1d5bff;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f5c542;
+}

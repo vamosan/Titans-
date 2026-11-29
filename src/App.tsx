@@ -1,0 +1,108 @@
+import React, { useState } from 'react';
+import { ClubProvider, useClub } from './context/ClubContext';
+import { Navbar } from './components/layout/Navbar';
+import { TitansHero } from './components/hero/TitansHero';
+import { SquadArena } from './components/squad/SquadArena';
+import { PlayerDossierModal } from './components/squad/PlayerDossierModal';
+import { TeamJourneySection } from './components/journey/TeamJourneySection';
+import { HonorRollAndStats } from './components/stats/HonorRollAndStats';
+import { MatchdayHub } from './components/matchday/MatchdayHub';
+import { MomentsVault } from './components/gallery/MomentsVault';
+import { JoinAndFooter } from './components/community/JoinAndFooter';
+import { AdminStudioModal } from './components/admin/AdminStudioModal';
+import { PlayerEditorModal } from './components/admin/PlayerEditorModal';
+import { TitanPlayer } from './types/club';
+
+const TitansExperience: React.FC = () => {
+  const { data, isAdmin, updatePlayer, addPlayer, deletePlayer } = useClub();
+  const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
+  const [editorState, setEditorState] = useState<{
+    open: boolean;
+    player: TitanPlayer | null;
+  }>({ open: false, player: null });
+
+  const selectedPlayer =
+    data.players.find((p) => p.id === selectedPlayerId) || null;
+
+  const handleSelectPlayerByName = (name: string) => {
+    const target = data.players.find(
+      (p) => p.name.toLowerCase() === name.trim().toLowerCase()
+    );
+    if (target) {
+      setSelectedPlayerId(target.id);
+    }
+  };
+
+  const nextJerseyNumber =
+    data.players.reduce((max, p) => Math.max(max, p.jerseyNumber), 0) + 1;
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#060913]">
+      <Navbar />
+
+      <main className="flex-1">
+        {/* DARK FLOODLIGHT ARENA HALF */}
+        <TitansHero onSelectPlayer={(p) => setSelectedPlayerId(p.id)} />
+
+        <SquadArena
+          onSelectPlayer={(p) => setSelectedPlayerId(p.id)}
+          onAddNewPlayer={() => setEditorState({ open: true, player: null })}
+        />
+
+        {/* WARM EDITORIAL PAPER HALF */}
+        <TeamJourneySection onSelectPlayerByName={handleSelectPlayerByName} />
+
+        <HonorRollAndStats
+          onSelectPlayer={(p) => setSelectedPlayerId(p.id)}
+          onSelectPlayerByName={handleSelectPlayerByName}
+        />
+
+        <MatchdayHub />
+
+        {/* DARK MEDIA VAULT + EDITORIAL JOIN + DARK FOOTER */}
+        <MomentsVault />
+
+        <JoinAndFooter />
+      </main>
+
+      {/* Full Individual Player Dossier */}
+      <PlayerDossierModal
+        player={selectedPlayer}
+        allPlayers={data.players}
+        isAdmin={isAdmin}
+        onClose={() => setSelectedPlayerId(null)}
+        onNavigate={(p) => setSelectedPlayerId(p.id)}
+        onEdit={(p) => {
+          setSelectedPlayerId(null);
+          setEditorState({ open: true, player: p });
+        }}
+      />
+
+      {/* PIN-Protected Captain Studio */}
+      <AdminStudioModal
+        onOpenAddPlayer={() => setEditorState({ open: true, player: null })}
+      />
+
+      {/* Add / Edit Individual Titan Modal */}
+      <PlayerEditorModal
+        isOpen={editorState.open}
+        initialPlayer={editorState.player}
+        nextJerseyNumber={nextJerseyNumber}
+        onClose={() => setEditorState({ open: false, player: null })}
+        onSave={(saved, isNew) => {
+          if (isNew) addPlayer(saved);
+          else updatePlayer(saved);
+        }}
+        onDelete={deletePlayer}
+      />
+    </div>
+  );
+};
+
+export default function App() {
+  return (
+    <ClubProvider>
+      <TitansExperience />
+    </ClubProvider>
+  );
+}
