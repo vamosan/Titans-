@@ -2,311 +2,404 @@ import React, { useState } from 'react';
 import {
   Send,
   CheckCircle2,
-  Users,
-  Swords,
-  Handshake,
-  MapPin,
+  ArrowUpRight,
   Mail,
   ExternalLink,
-  Instagram,
-  Youtube,
-  Shield,
+  Check,
+  MessageCircle,
 } from 'lucide-react';
 import { useClub } from '../../context/ClubContext';
-import { TitansCrest } from '../common/TitansCrest';
 
 export const JoinAndFooter: React.FC = () => {
   const { data } = useClub();
-  const [mode, setMode] = useState<'join' | 'friendly' | 'sponsor'>('join');
+  const [copiedShare, setCopiedShare] = useState(false);
+
+  // Mad-Libs Form State
   const [name, setName] = useState('');
+  const [role, setRole] = useState('');
+  const [location, setLocation] = useState('');
+  const [objective, setObjective] = useState('');
   const [contact, setContact] = useState('');
-  const [note, setNote] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Footer Newsletter / Matchday Alert
+  const [alertEmail, setAlertEmail] = useState('');
+  const [alertJoined, setAlertJoined] = useState(false);
+
+  const handleShareClick = () => {
+    const shareUrl = 'https://titanscricket.eu';
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(shareUrl).catch(() => {});
+    }
+    setCopiedShare(true);
+    setTimeout(() => setCopiedShare(false), 2600);
+  };
+
+  const handleMadLibsSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !contact.trim()) return;
     setSubmitted(true);
-    setTimeout(() => {
-      setName('');
-      setContact('');
-      setNote('');
-    }, 300);
   };
+
+  const handleAlertSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!alertEmail.trim()) return;
+    setAlertJoined(true);
+    setAlertEmail('');
+  };
+
+  const ribbonUnits = Array.from({ length: 6 });
 
   return (
     <>
-      {/* Editorial Join + Partners Band */}
-      <section
-        id="join"
-        className="editorial-paper border-t-4 border-[#0b0b0f] py-20 sm:py-24"
-      >
-        <div className="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Club Pitch + Partners */}
-          <div className="lg:col-span-5 space-y-6">
-            <div>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1d5bff] text-white editorial-pill font-mono text-[11px] font-extrabold uppercase tracking-[0.16em]">
-                <Users className="w-3.5 h-3.5 text-[#f5c542]" />
-                Be Part of the Squad
-              </span>
-              <h2 className="font-stadium text-[48px] sm:text-[62px] leading-[0.88] text-[#0b0b0f] mt-3">
-                PLAY, CHALLENGE OR <span className="text-[#1d5bff]">BACK THE TITANS</span>
+      {/* =====================================================================
+          SECTION 7: FC88 ICONIC TILTED PALE-MINT SHARE RIBBON MARQUEE
+          ===================================================================== */}
+      <div className="py-10 overflow-hidden">
+        <button
+          onClick={handleShareClick}
+          title="Click to copy https://titanscricket.eu"
+          className="w-[106%] -ml-[3%] -rotate-2 bg-[#CEEEC6] text-[#00554B] py-4 sm:py-5 border-y-2 border-[#00554B] shadow-2xl cursor-pointer group overflow-hidden block text-left"
+        >
+          <div className="fc-marquee-slow items-center">
+            {[...ribbonUnits, ...ribbonUnits].map((_, i) => (
+              <div key={i} className="flex items-center gap-6 px-6 whitespace-nowrap">
+                <span className="font-display text-[44px] sm:text-[58px] leading-none text-[#00554B]">
+                  {copiedShare ? 'COPIED!' : 'SHARE'}
+                </span>
+                <span className="font-marker text-lg sm:text-2xl text-[#00554B] leading-tight">
+                  {copiedShare ? (
+                    <>
+                      TITANSCRICKET.EU COPIED —
+                      <br />
+                      DROP IT IN THE TEAM CHAT!
+                    </>
+                  ) : (
+                    <>
+                      THIS PAGE WITH
+                      <br />
+                      YOUR CRICKET SQUAD
+                    </>
+                  )}
+                </span>
+                <span className="w-11 h-11 rounded-full bg-[#00554B] text-[#CEEEC6] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                  {copiedShare ? (
+                    <Check className="w-5 h-5 text-[#00CF78]" />
+                  ) : (
+                    <ArrowUpRight className="w-5 h-5" />
+                  )}
+                </span>
+              </div>
+            ))}
+          </div>
+        </button>
+      </div>
+
+      {/* =====================================================================
+          SECTION 8: RECAP + FC88 MAD-LIBS CONVERSATIONAL FORM (#join)
+          ===================================================================== */}
+      <section id="join" className="relative px-6 sm:px-10 lg:px-14 pt-14 pb-24">
+        <div className="max-w-[960px] mx-auto">
+          {/* Recap Intro */}
+          <div className="text-center max-w-xl mx-auto mb-16 space-y-3">
+            <h3 className="font-marker text-2xl sm:text-3xl text-[#00CF78] leading-snug">
+              KUDOS FOR SCROLLING ALL THE WAY DOWN. NEED A QUICK RECAP?
+            </h3>
+            <p className="text-sm sm:text-base text-[#CEEEC6]/80 leading-relaxed">
+              We’re <strong className="text-[#CEEEC6]">Titans</strong> — a 22-strong Frankfurt
+              cricket club built on big chases, tight spells, and real brotherhood. Whether you want
+              to trial at nets, challenge us to a Sunday T20, or back the squad as a sponsor, we’d
+              love to hear from you.
+            </p>
+          </div>
+
+          {/* Ready to Play?! Header */}
+          <div className="grid md:grid-cols-12 gap-6 items-end mb-12 relative">
+            {/* Curved Hand-drawn Arrow on left (Desktop) */}
+            <svg
+              width="52"
+              height="110"
+              viewBox="0 0 52 110"
+              fill="none"
+              className="hidden lg:block absolute -left-14 -top-10 text-[#73836F]"
+            >
+              <path
+                d="M36 4 C14 28, 12 68, 30 98 M30 98 L16 90 M30 98 L35 82"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+
+            <div className="md:col-span-7">
+              <h2 className="font-display text-[58px] sm:text-[78px] leading-[0.86] text-[#CEEEC6]">
+                READY TO
+                <br />
+                PLAY
+                <span className="font-marker text-[#00CF78] text-[72px] sm:text-[92px] ml-1 inline-block -rotate-6">
+                  ?!
+                </span>
               </h2>
-              <p className="text-sm sm:text-[15px] text-[#0b0b0f]/75 mt-3 leading-relaxed">
-                Whether you’re a cricketer in Frankfurt looking for weekend nets, a rival club
-                wanting to book a Sunday T20 friendly, or a local brand eager to feature on the
-                Titans jersey — drop us a line.
-              </p>
             </div>
 
-            <div className="editorial-card bg-white p-5 space-y-3 text-sm">
-              <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#1d5bff] shrink-0 mt-1" />
-                <div>
-                  <div className="font-bold text-[#0b0b0f]">Home Turf & Nets</div>
-                  <div className="text-[#0b0b0f]/70 text-xs">{data.club.homeGround}</div>
-                  <div className="text-[#0b0b0f]/60 text-xs mt-0.5">{data.club.whatsappGroupNote}</div>
-                </div>
+            <div className="md:col-span-5 space-y-2">
+              <p className="font-marker text-xl sm:text-2xl text-[#00CF78] leading-tight">
+                TRIALS, FRIENDLIES OR SPONSORSHIP —
+              </p>
+              <div className="flex items-center gap-2.5">
+                <span className="font-marker text-3xl sm:text-4xl text-[#00CF78] border-b-4 border-[#73836F] pb-0.5">
+                  LET’S MEET!
+                </span>
+                <MessageCircle className="w-6 h-6 text-[#73836F]" />
               </div>
-              <div className="flex items-center gap-3 pt-2 border-t border-[#0b0b0f]/10">
-                <Mail className="w-4 h-4 text-[#ff6a17] shrink-0" />
-                <a
-                  href={`mailto:${data.club.contactEmail}`}
-                  className="font-mono text-xs font-bold text-[#1d5bff] hover:underline"
-                >
+            </div>
+          </div>
+
+          {/* Mad-Libs Conversational Form */}
+          {submitted ? (
+            <div className="rounded-3xl bg-[#1e211e] border-2 border-[#00CF78] p-8 sm:p-10 text-center space-y-4">
+              <CheckCircle2 className="w-12 h-12 text-[#00CF78] mx-auto" />
+              <div className="font-display text-4xl text-[#CEEEC6]">
+                WELCOME TO THE HUDDLE, {name.toUpperCase()}!
+              </div>
+              <p className="text-sm sm:text-base text-[#CEEEC6]/80 max-w-md mx-auto">
+                Captain Ankit Joshi & the Titans committee got your message. You can also drop us a
+                direct email at{' '}
+                <a href={`mailto:${data.club.contactEmail}`} className="text-[#00CF78] underline">
                   {data.club.contactEmail}
                 </a>
-              </div>
+                .
+              </p>
+              <button
+                onClick={() => {
+                  setSubmitted(false);
+                  setName('');
+                  setRole('');
+                  setLocation('');
+                  setObjective('');
+                  setContact('');
+                }}
+                className="fc-pill fc-pill-green px-6 h-11 text-base"
+              >
+                SEND ANOTHER MESSAGE
+              </button>
             </div>
-
-            {/* Club Partners / Sponsors */}
-            <div className="space-y-3">
-              <div className="text-[11px] font-mono font-extrabold uppercase tracking-[0.18em] text-[#0b0b0f]/60">
-                Club Partners & Ecosystem
+          ) : (
+            <form onSubmit={handleMadLibsSubmit} className="space-y-7 text-base sm:text-xl text-[#CEEEC6]/90">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-4">
+                <span>Hello, my name is</span>
+                <input
+                  required
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="your name*"
+                  className="madlibs-input flex-1 min-w-[180px]"
+                />
+                <span>I’m a</span>
+                <input
+                  type="text"
+                  value={role}
+                  onChange={(e) => setRole(e.target.value)}
+                  placeholder="batter / bowler / club captain / sponsor*"
+                  className="madlibs-input flex-1 min-w-[220px]"
+                />
               </div>
-              <div className="grid sm:grid-cols-2 gap-3">
-                {data.sponsors.map((sp) => (
-                  <div key={sp.id} className="editorial-card bg-[#fffdf8] p-4">
-                    <div className="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#ff6a17]">
-                      {sp.tier}
-                    </div>
-                    <div className="font-stadium text-2xl text-[#0b0b0f] mt-0.5">{sp.name}</div>
-                    <p className="text-xs text-[#0b0b0f]/70 mt-1">{sp.tagline}</p>
-                  </div>
-                ))}
+
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-4">
+                <span>based in</span>
+                <input
+                  type="text"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  placeholder="Frankfurt / Rhein-Main*"
+                  className="madlibs-input flex-1 min-w-[180px]"
+                />
+                <span>and I’d love to connect to</span>
+                <input
+                  type="text"
+                  value={objective}
+                  onChange={(e) => setObjective(e.target.value)}
+                  placeholder="join Saturday nets / book a T20 / sponsor*"
+                  className="madlibs-input flex-[1.4] min-w-[240px]"
+                />
               </div>
-            </div>
-          </div>
 
-          {/* Right: Interactive Inquiry Card */}
-          <div className="lg:col-span-7 editorial-card bg-white p-6 sm:p-8">
-            <div className="flex flex-wrap gap-2 mb-6">
-              {[
-                { id: 'join', label: 'Join Squad / Nets', icon: Users },
-                { id: 'friendly', label: 'Book a Friendly', icon: Swords },
-                { id: 'sponsor', label: 'Partner / Sponsor', icon: Handshake },
-              ].map((t) => {
-                const Icon = t.icon;
-                const active = mode === t.id;
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => {
-                      setMode(t.id as 'join' | 'friendly' | 'sponsor');
-                      setSubmitted(false);
-                    }}
-                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-[#0b0b0f] font-mono text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer ${
-                      active
-                        ? 'bg-[#0b0b0f] text-[#f5c542] shadow-[3px_3px_0px_#1d5bff]'
-                        : 'bg-[#f4efe6] text-[#0b0b0f] hover:bg-[#e8e0d0]'
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5" />
-                    {t.label}
-                  </button>
-                );
-              })}
-            </div>
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-4">
+                <span>Please reach me at</span>
+                <input
+                  required
+                  type="text"
+                  value={contact}
+                  onChange={(e) => setContact(e.target.value)}
+                  placeholder="WhatsApp number or email*"
+                  className="madlibs-input flex-1 min-w-[240px]"
+                />
+              </div>
 
-            {submitted ? (
-              <div className="rounded-2xl bg-emerald-50 border-2 border-[#0b0b0f] p-8 text-center space-y-3">
-                <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-                <h3 className="font-stadium text-3xl text-[#0b0b0f]">MESSAGE RECEIVED, TITAN!</h3>
-                <p className="text-sm text-[#0b0b0f]/75 max-w-md mx-auto">
-                  Captain Ankit Joshi & the Titans committee will get back to you shortly. You can
-                  also email us directly at{' '}
-                  <a href={`mailto:${data.club.contactEmail}`} className="underline font-bold">
-                    {data.club.contactEmail}
-                  </a>
-                  .
-                </p>
-                <button
-                  onClick={() => setSubmitted(false)}
-                  className="mt-2 px-5 py-2 rounded-full bg-[#0b0b0f] text-white text-xs font-mono font-bold cursor-pointer"
-                >
-                  Send Another Note
+              <div className="flex justify-end pt-2">
+                <button type="submit" className="fc-pill fc-pill-green px-8 h-13 text-xl shadow-xl">
+                  <Send className="w-5 h-5" />
+                  <span>GET INTRODUCED</span>
                 </button>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-mono font-extrabold uppercase tracking-wider text-[#0b0b0f]/75 mb-1.5">
-                      {mode === 'friendly'
-                        ? 'Club / Captain Name'
-                        : mode === 'sponsor'
-                        ? 'Brand / Organization'
-                        : 'Your Full Name'}
-                    </label>
-                    <input
-                      required
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder={
-                        mode === 'friendly'
-                          ? 'e.g. Frankfurt Strikers CC'
-                          : mode === 'sponsor'
-                          ? 'e.g. Rhein-Main Bistro'
-                          : 'e.g. Rohan Sharma'
-                      }
-                      className="w-full h-11 px-3.5 rounded-xl bg-[#f4efe6] border-2 border-[#0b0b0f] text-sm font-medium text-[#0b0b0f] focus:outline-none focus:bg-white"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-mono font-extrabold uppercase tracking-wider text-[#0b0b0f]/75 mb-1.5">
-                      WhatsApp / Email
-                    </label>
-                    <input
-                      required
-                      type="text"
-                      value={contact}
-                      onChange={(e) => setContact(e.target.value)}
-                      placeholder="+49 … or you@email.com"
-                      className="w-full h-11 px-3.5 rounded-xl bg-[#f4efe6] border-2 border-[#0b0b0f] text-sm font-medium text-[#0b0b0f] focus:outline-none focus:bg-white"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono font-extrabold uppercase tracking-wider text-[#0b0b0f]/75 mb-1.5">
-                    {mode === 'join'
-                      ? 'Your Role & Cricket Experience'
-                      : mode === 'friendly'
-                      ? 'Preferred Dates, Format (T20/T15) & Venue'
-                      : 'How would you like to collaborate?'}
-                  </label>
-                  <textarea
-                    rows={4}
-                    value={note}
-                    onChange={(e) => setNote(e.target.value)}
-                    placeholder={
-                      mode === 'join'
-                        ? 'e.g. Right-arm medium pacer & middle-order batter living in Frankfurt…'
-                        : mode === 'friendly'
-                        ? 'e.g. Looking for a Sunday morning T20 friendly in April…'
-                        : 'e.g. Interested in 2027 jersey sleeve sponsorship or matchday support…'
-                    }
-                    className="w-full p-3.5 rounded-xl bg-[#f4efe6] border-2 border-[#0b0b0f] text-sm font-medium text-[#0b0b0f] focus:outline-none focus:bg-white"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 h-12 rounded-full bg-[#1d5bff] hover:bg-[#0b0b0f] text-white font-mono text-xs font-extrabold uppercase tracking-wider border-2 border-[#0b0b0f] shadow-[4px_4px_0px_#0b0b0f] transition-all cursor-pointer"
-                >
-                  <Send className="w-4 h-4" />
-                  {mode === 'join'
-                    ? 'Request Nets Trial'
-                    : mode === 'friendly'
-                    ? 'Send Match Challenge'
-                    : 'Connect with Titans'}
-                </button>
-              </form>
-            )}
-          </div>
+            </form>
+          )}
         </div>
       </section>
 
-      {/* Dark Floodlight Footer */}
-      <footer className="bg-[#060913] text-white border-t-4 border-[#1d5bff] py-14">
-        <div className="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
-            <div className="md:col-span-5 space-y-3">
-              <div className="flex items-center gap-3">
-                <TitansCrest logoUrl={data.club.logoUrl} size={46} />
-                <div>
-                  <div className="font-stadium text-3xl text-white leading-none">
-                    {data.club.name}
-                  </div>
-                  <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#f5c542] mt-1">
-                    Est. {data.club.establishedYear} · {data.club.city}
-                  </div>
-                </div>
-              </div>
-              <p className="text-xs sm:text-sm text-white/60 max-w-sm leading-relaxed">
-                Official digital home of TSGN Titans Cricket Club. Built for every player in the
-                huddle, every supporter on the boundary, and every run chased together.
+      {/* =====================================================================
+          SECTION 9: FC88 HIGH-CONTRAST PALE-MINT TEXTURED FOOTER (#contact)
+          ===================================================================== */}
+      <footer id="contact" className="mint-grain text-[#00554B] px-6 sm:px-10 lg:px-14 py-16 sm:py-20">
+        <div className="max-w-[960px] mx-auto space-y-12">
+          {/* Top Newsletter + Smiling Cricket Jersey Doodle */}
+          <div className="grid md:grid-cols-12 gap-8 items-center">
+            <div className="md:col-span-8 space-y-4">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#00554B]">Contact</h3>
+              <p className="text-sm sm:text-base text-[#00554B]/80 max-w-md">
+                Drop your email for Titans matchday fixtures, tournament updates, and Sunday squad
+                news in Frankfurt.
               </p>
+
+              {alertJoined ? (
+                <div className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#00554B] text-[#CEEEC6] font-marker text-lg">
+                  <CheckCircle2 className="w-5 h-5 text-[#00CF78]" />
+                  YOU’RE ON THE TITANS MATCHDAY LIST!
+                </div>
+              ) : (
+                <form onSubmit={handleAlertSubmit} className="flex items-center gap-3 max-w-md">
+                  <input
+                    required
+                    type="email"
+                    value={alertEmail}
+                    onChange={(e) => setAlertEmail(e.target.value)}
+                    placeholder="TITAN_FAN@TITANSCRICKET.EU"
+                    className="flex-1 h-13 px-4 rounded-2xl bg-[#00554B]/12 text-[#00554B] placeholder:text-[#00554B]/45 font-marker text-lg outline-none focus:bg-[#00554B]/18"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Subscribe"
+                    className="w-13 h-13 rounded-full bg-[#EB4545] hover:bg-[#d83838] text-[#CEEEC6] flex items-center justify-center shrink-0 transition-transform hover:scale-105 cursor-pointer"
+                  >
+                    <Send className="w-5 h-5" />
+                  </button>
+                </form>
+              )}
             </div>
 
-            <div className="md:col-span-3 space-y-2.5">
-              <div className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#f5c542]">
-                Explore
-              </div>
-              <div className="flex flex-col gap-1.5 text-sm text-white/70">
-                <a href="#squad" className="hover:text-white">3D Squad Locker Room</a>
-                <a href="#journey" className="hover:text-white">Team Journey (2022–2026)</a>
-                <a href="#honor-roll" className="hover:text-white">Honor Roll & Stats</a>
-                <a href="#matchday" className="hover:text-white">Matchday Center</a>
-                <a href="#moments" className="hover:text-white">Moments Vault</a>
-              </div>
-            </div>
-
-            <div className="md:col-span-4 space-y-3">
-              <div className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#f5c542]">
-                Connect & Ecosystem
-              </div>
-              <div className="flex flex-wrap gap-2.5">
-                <a
-                  href={data.club.instagramUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-[#1d5bff] border border-white/10 text-xs font-bold transition-colors"
-                >
-                  <Instagram className="w-4 h-4" />
-                  Instagram
-                </a>
-                <a
-                  href={data.club.youtubeUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-rose-600 border border-white/10 text-xs font-bold transition-colors"
-                >
-                  <Youtube className="w-4 h-4" />
-                  YouTube
-                </a>
-                <a
-                  href={data.club.cricHeroesUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-[#f5c542] hover:text-[#060913] border border-white/10 text-xs font-bold transition-colors"
-                >
-                  CricHeroes
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-white/50 pt-1">
-                <Shield className="w-3.5 h-3.5 text-[#60a5fa]" />
-                Proud Participant · Ruchi Masters T20 Frankfurt
-              </div>
+            {/* Hand-Drawn Smiling Cricket Jersey Doodle (Signature FC88 Footer Touch!) */}
+            <div className="md:col-span-4 flex md:justify-end">
+              <svg
+                width="148"
+                height="136"
+                viewBox="0 0 150 140"
+                fill="none"
+                className="text-[#00554B] hover-wiggle"
+                aria-hidden="true"
+              >
+                {/* Jersey Shape */}
+                <path
+                  d="M42 26 L60 18 Q74 28 88 18 L106 26 L124 52 L106 66 L98 56 L98 118 L50 118 L50 56 L42 66 L24 52 Z"
+                  stroke="#00554B"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                {/* Winking Happy Face */}
+                <path
+                  d="M60 56 Q65 52 70 56"
+                  stroke="#00554B"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                />
+                <circle cx="84" cy="55" r="4" fill="#00554B" />
+                <path
+                  d="M62 72 Q74 84 88 71"
+                  stroke="#00554B"
+                  strokeWidth="4.2"
+                  strokeLinecap="round"
+                />
+                {/* Floating Hearts */}
+                <path
+                  d="M116 30 C116 30 107 24 107 17 C107 13.5 109.5 11 112.5 11 C114.5 11 115.6 12.2 116 13.5 C116.4 12.2 117.5 11 119.5 11 C122.5 11 125 13.5 125 17 C125 24 116 30 116 30 Z"
+                  stroke="#00554B"
+                  strokeWidth="3"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M134 45 C134 45 128 41 128 36.5 C128 34.2 129.8 32.5 131.8 32.5 C133 32.5 133.7 33.2 134 34 C134.3 33.2 135 32.5 136.2 32.5 C138.2 32.5 140 34.2 140 36.5 C140 41 134 45 134 45 Z"
+                  stroke="#00554B"
+                  strokeWidth="2.8"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-white/45">
-            <span>© {new Date().getFullYear()} {data.club.name} ({data.club.code}) · titanscricket.eu</span>
-            <span>Auto-Deployed via Cloudflare Workers & KV Live Sync</span>
+          {/* Direct Links with Coral Wavy Underlines */}
+          <div className="flex flex-wrap items-center gap-8 sm:gap-12 text-lg sm:text-xl font-extrabold">
+            <a
+              href={`mailto:${data.club.contactEmail}`}
+              className="inline-flex items-center gap-2.5 text-[#00554B] hover:opacity-80"
+            >
+              <Mail className="w-5 h-5" />
+              <span className="coral-wave">{data.club.contactEmail}</span>
+            </a>
+
+            <a
+              href={data.club.cricHeroesUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2.5 text-[#00554B] hover:opacity-80"
+            >
+              <ExternalLink className="w-5 h-5" />
+              <span className="coral-wave">titanscricket.eu · CricHeroes</span>
+            </a>
+          </div>
+
+          {/* 3-Column Club Metadata */}
+          <div className="grid sm:grid-cols-3 gap-6 text-sm pt-2">
+            <div className="space-y-1">
+              <div className="font-extrabold uppercase tracking-wider">HOME GROUND</div>
+              <div className="text-[#00554B]/80">{data.club.homeGround}</div>
+              <div className="text-[#00554B]/80">{data.club.city}</div>
+            </div>
+
+            <div className="space-y-1">
+              <div className="font-extrabold uppercase tracking-wider">PRACTICE NETS</div>
+              <div className="text-[#00554B]/80">Saturday Mornings · Frankfurt</div>
+              <div className="text-[#00554B]/80">Open trials for committed players</div>
+            </div>
+
+            <div className="space-y-1">
+              <div className="font-extrabold uppercase tracking-wider">PARTNERS & LEAGUES</div>
+              {data.sponsors.map((sp) => (
+                <div key={sp.id} className="text-[#00554B]/80">
+                  {sp.name} — {sp.tier}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Signature FC88 Dark-Mode Eco Fact */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 pt-4">
+            <span className="font-marker text-2xl text-[#00554B] shrink-0">DID YOU KNOW?</span>
+            <p className="text-xs sm:text-sm text-[#00554B]/80 max-w-md">
+              This page’s dark chalkboard coloring turns off OLED pixels, cutting your screen’s
+              energy use by <strong>2 to 4 times</strong> while you check Sunday scorecards!
+            </p>
+          </div>
+
+          {/* Bottom Wordmark Bar */}
+          <div className="pt-6 border-t border-dashed border-[#00554B]/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span className="font-display text-3xl tracking-wider text-[#00554B]">TITANS</span>
+            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#00554B]/75">
+              <span>titanscricket.eu · Est. {data.club.establishedYear}</span>
+              <span>·</span>
+              <span>Auto-deployed on Cloudflare Workers</span>
+            </div>
           </div>
         </div>
       </footer>

@@ -1,4 +1,4 @@
-// Cloudflare Worker entrypoint for TSGN Titans (titanscricket.eu)
+// Cloudflare Worker entrypoint for Titans Cricket Club (titanscricket.eu)
 // Serves /api/club-data (backed by Cloudflare KV binding TITANS_KV / KV / STORAGE
 // with graceful edge-memory fallback) and delegates all other routes to static ./dist assets.
 
@@ -42,7 +42,7 @@ async function handleClubData(request: Request, env: Env): Promise<Response> {
   if (request.method === 'GET') {
     try {
       if (kv) {
-        const data = await kv.get('tsgn_titans_club_v1', 'json');
+        const data = await kv.get('titans_club_v2', 'json');
         if (data) {
           return new Response(JSON.stringify(data), {
             headers: {
@@ -103,7 +103,7 @@ async function handleClubData(request: Request, env: Env): Promise<Response> {
       memoryCache = body;
 
       if (kv) {
-        await kv.put('tsgn_titans_club_v1', JSON.stringify(body));
+        await kv.put('titans_club_v2', JSON.stringify(body));
         return new Response(
           JSON.stringify({
             success: true,

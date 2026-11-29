@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ClubProvider, useClub } from './context/ClubContext';
-import { Navbar } from './components/layout/Navbar';
-import { TitansHero } from './components/hero/TitansHero';
+import { SidebarNavigation } from './components/layout/SidebarNavigation';
+import { TitansIntroStory } from './components/hero/TitansIntroStory';
 import { SquadArena } from './components/squad/SquadArena';
 import { PlayerDossierModal } from './components/squad/PlayerDossierModal';
 import { TeamJourneySection } from './components/journey/TeamJourneySection';
@@ -37,19 +37,19 @@ const TitansExperience: React.FC = () => {
     data.players.reduce((max, p) => Math.max(max, p.jerseyNumber), 0) + 1;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#060913]">
-      <Navbar />
+    <div className="min-h-screen chalk-grain text-[#CEEEC6]">
+      {/* Persistent FC88 Left Green Sidebar (Desktop) + Top Live Ticker + Mobile Drawer */}
+      <SidebarNavigation />
 
-      <main className="flex-1">
-        {/* DARK FLOODLIGHT ARENA HALF */}
-        <TitansHero onSelectPlayer={(p) => setSelectedPlayerId(p.id)} />
+      {/* Main Content Column shifted right on desktop to clear the persistent green rail */}
+      <main className="lg:pl-[290px] xl:pl-[310px] min-w-0">
+        <TitansIntroStory onSelectPlayer={(p) => setSelectedPlayerId(p.id)} />
 
         <SquadArena
           onSelectPlayer={(p) => setSelectedPlayerId(p.id)}
           onAddNewPlayer={() => setEditorState({ open: true, player: null })}
         />
 
-        {/* WARM EDITORIAL PAPER HALF */}
         <TeamJourneySection onSelectPlayerByName={handleSelectPlayerByName} />
 
         <HonorRollAndStats
@@ -59,13 +59,12 @@ const TitansExperience: React.FC = () => {
 
         <MatchdayHub />
 
-        {/* DARK MEDIA VAULT + EDITORIAL JOIN + DARK FOOTER */}
         <MomentsVault />
 
         <JoinAndFooter />
       </main>
 
-      {/* Full Individual Player Dossier */}
+      {/* FC88-Style Full Player Dossier Modal */}
       <PlayerDossierModal
         player={selectedPlayer}
         allPlayers={data.players}

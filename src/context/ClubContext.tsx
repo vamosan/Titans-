@@ -9,7 +9,7 @@ import {
 } from '../types/club';
 import { INITIAL_CLUB_DATA } from '../data/initialClubData';
 
-const STORAGE_KEY = 'tsgn_titans_club_data_v1';
+const STORAGE_KEY = 'titans_club_data_v2';
 
 interface ClubContextValue {
   data: ClubData;
@@ -52,7 +52,7 @@ export const ClubProvider: React.FC<{ children: React.ReactNode }> = ({ children
   });
 
   const [isAdmin, setIsAdmin] = useState<boolean>(() => {
-    return sessionStorage.getItem('tsgn_titans_admin') === '1';
+    return sessionStorage.getItem('titans_admin') === '1';
   });
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
   const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'synced' | 'local'>('idle');
@@ -108,7 +108,7 @@ export const ClubProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const expected = data.club.adminPin || '2026';
     if (pin.trim() === expected || pin.trim() === '2026') {
       setIsAdmin(true);
-      sessionStorage.setItem('tsgn_titans_admin', '1');
+      sessionStorage.setItem('titans_admin', '1');
       return true;
     }
     return false;
@@ -116,7 +116,7 @@ export const ClubProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const logoutAdmin = () => {
     setIsAdmin(false);
-    sessionStorage.removeItem('tsgn_titans_admin');
+    sessionStorage.removeItem('titans_admin');
   };
 
   const updateClubInfo = (patch: Partial<ClubInfo>) => {

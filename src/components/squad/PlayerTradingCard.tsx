@@ -1,54 +1,54 @@
 import React from 'react';
-import { Crown, Shield, Camera, Sparkles, ArrowUpRight } from 'lucide-react';
+import { Crown, Shield, Camera, ArrowUpRight } from 'lucide-react';
 import { TitanPlayer, PlayerRole } from '../../types/club';
 import { getInitials, compressImageFile } from '../../utils/imageUtils';
 import { HoloTiltWrapper } from './HoloTiltWrapper';
 
 export const ROLE_META: Record<
   PlayerRole,
-  { label: string; short: string; holoClass: string; accent: string; bgGlow: string }
+  { label: string; short: string; accent: string; chipBg: string; chipText: string }
 > = {
   batter: {
     label: 'Batter',
     short: 'BAT',
-    holoClass: 'titan-holo-cobalt',
-    accent: '#60a5fa',
-    bgGlow: 'from-[#1d5bff]/35 via-[#0c1638]/90 to-[#060913]',
+    accent: '#00CF78',
+    chipBg: '#00CF78',
+    chipText: '#00554B',
   },
   fast_bowler: {
     label: 'Fast Bowler',
     short: 'PACE',
-    holoClass: 'titan-holo-crimson',
-    accent: '#ff6a17',
-    bgGlow: 'from-[#ff6a17]/30 via-[#1a1126]/90 to-[#060913]',
+    accent: '#EB4545',
+    chipBg: '#EB4545',
+    chipText: '#ffffff',
   },
   pace_allrounder: {
     label: 'Pace All-Rounder',
     short: 'ALL',
-    holoClass: 'titan-holo-emerald',
-    accent: '#34d399',
-    bgGlow: 'from-[#10b981]/28 via-[#0a1d2e]/90 to-[#060913]',
+    accent: '#CEEEC6',
+    chipBg: '#CEEEC6',
+    chipText: '#00554B',
   },
   spin_allrounder: {
     label: 'Spin All-Rounder',
     short: 'SPIN AR',
-    holoClass: 'titan-holo-violet',
-    accent: '#a78bfa',
-    bgGlow: 'from-[#8b5cf6]/30 via-[#141236]/90 to-[#060913]',
+    accent: '#00CF78',
+    chipBg: '#00554B',
+    chipText: '#CEEEC6',
   },
   spin_bowler: {
     label: 'Spin Bowler',
     short: 'SPIN',
-    holoClass: 'titan-holo-violet',
-    accent: '#c084fc',
-    bgGlow: 'from-[#7c3aed]/30 via-[#121132]/90 to-[#060913]',
+    accent: '#CEEEC6',
+    chipBg: '#00554B',
+    chipText: '#00CF78',
   },
   wk_batter: {
     label: 'WK-Batter',
     short: 'WK',
-    holoClass: 'titan-holo-gold',
-    accent: '#f5c542',
-    bgGlow: 'from-[#f5c542]/28 via-[#19162b]/90 to-[#060913]',
+    accent: '#00CF78',
+    chipBg: '#00CF78',
+    chipText: '#00554B',
   },
 };
 
@@ -71,9 +71,8 @@ export const PlayerTradingCard: React.FC<PlayerTradingCardProps> = ({
   onQuickPhotoUpload,
 }) => {
   const meta = ROLE_META[player.role];
-  const isGoldTier = player.isCaptain || player.isViceCaptain || player.stats.mvpPoints >= 12;
-  const holoClass = isGoldTier ? 'titan-holo-gold' : meta.holoClass;
-  const accentColor = isGoldTier ? '#f5c542' : meta.accent;
+  const isStar = player.isCaptain || player.isViceCaptain || player.stats.mvpPoints >= 12;
+  const accent = isStar ? '#00CF78' : meta.accent;
   const ovr = getOverallRating(player);
 
   const handleQuickUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -88,7 +87,6 @@ export const PlayerTradingCard: React.FC<PlayerTradingCardProps> = ({
     }
   };
 
-  // Pick the 3 most exciting headline numbers for this specific individual
   const primaryStats = (() => {
     if (player.stats.catches >= 8) {
       return [
@@ -119,7 +117,7 @@ export const PlayerTradingCard: React.FC<PlayerTradingCardProps> = ({
   })();
 
   return (
-    <HoloTiltWrapper className="h-full">
+    <HoloTiltWrapper maxTilt={7} className="h-full">
       <div
         onClick={() => onSelect(player)}
         role="button"
@@ -130,161 +128,152 @@ export const PlayerTradingCard: React.FC<PlayerTradingCardProps> = ({
             onSelect(player);
           }
         }}
-        className={`titan-holo-rim ${holoClass} h-full cursor-pointer group`}
+        className={`group relative h-full rounded-[20px] bg-[#1e211e] border-2 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col ${
+          isStar
+            ? 'border-[#00CF78]/65 hover:border-[#00CF78] shadow-[0_14px_34px_rgba(0,207,120,0.14)]'
+            : 'border-[#73836F]/35 hover:border-[#00CF78] shadow-[0_14px_30px_rgba(0,0,0,0.45)]'
+        }`}
       >
-        <div className="relative h-full rounded-[17.5px] bg-[#070b18] holo-foil-pattern overflow-hidden flex flex-col">
-          {/* Portrait Stage */}
-          <div className={`relative h-[230px] bg-gradient-to-b ${meta.bgGlow} overflow-hidden`}>
-            {/* Oversized Watermark Jersey Number */}
-            <div className="pointer-events-none absolute -right-2 -top-4 font-stadium text-[128px] leading-none text-white/[0.06] select-none">
-              {String(player.jerseyNumber).padStart(2, '0')}
-            </div>
-
-            {/* Top Left Rating & Role Pill */}
-            <div className="absolute top-3 left-3 z-20 flex flex-col items-center px-2.5 py-1.5 rounded-xl bg-[#060913]/82 backdrop-blur-md border border-white/15">
-              <span className="font-stadium text-[26px] leading-none text-white">{ovr}</span>
-              <span
-                className="text-[9px] font-mono font-extrabold tracking-widest uppercase mt-0.5"
-                style={{ color: accentColor }}
-              >
-                {meta.short}
-              </span>
-            </div>
-
-            {/* Top Right Leadership / Jersey Badge */}
-            <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5">
-              {player.isCaptain && (
-                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#f5c542] text-[#060913] text-[10px] font-mono font-black uppercase tracking-wider shadow">
-                  <Crown className="w-3 h-3" />
-                  CAPTAIN
-                </span>
-              )}
-              {player.isViceCaptain && !player.isCaptain && (
-                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#38bdf8] text-[#060913] text-[10px] font-mono font-black uppercase tracking-wider shadow">
-                  <Shield className="w-3 h-3" />
-                  VC
-                </span>
-              )}
-              <span className="px-2 py-1 rounded-lg bg-[#060913]/80 backdrop-blur-md border border-white/15 text-white font-mono text-[11px] font-bold">
-                #{player.jerseyNumber}
-              </span>
-            </div>
-
-            {/* Admin Quick Portrait Upload */}
-            {isAdmin && onQuickPhotoUpload && (
-              <label
-                onClick={(e) => e.stopPropagation()}
-                title="Upload player portrait"
-                className="absolute bottom-3 right-3 z-30 w-9 h-9 rounded-full bg-[#f5c542] text-[#060913] hover:bg-white flex items-center justify-center shadow-lg cursor-pointer transition-transform hover:scale-110"
-              >
-                <Camera className="w-4 h-4" />
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={handleQuickUpload}
-                />
-              </label>
-            )}
-
-            {/* Player Photo or Bespoke Stadium Jersey Avatar */}
-            {player.photoUrl ? (
-              <img
-                src={player.photoUrl}
-                alt={player.name}
-                style={{ objectPosition: `50% ${player.photoPosY ?? 22}%` }}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center pt-5 pb-4 px-4 relative">
-                {/* Glowing Halo Behind Jersey Avatar */}
-                <div
-                  className="w-28 h-28 rounded-full blur-2xl opacity-45 absolute"
-                  style={{ backgroundColor: accentColor }}
-                />
-                {/* Stylized Jersey Crest */}
-                <div className="relative w-[108px] h-[108px] rounded-2xl bg-gradient-to-br from-[#1d5bff]/50 via-[#0d193d] to-[#060913] border-2 border-white/20 flex flex-col items-center justify-center shadow-2xl group-hover:scale-105 transition-transform duration-300">
-                  <span className="text-[10px] font-mono font-bold tracking-[0.2em] uppercase text-[#f5c542]">
-                    TITANS
-                  </span>
-                  <span className="font-stadium text-[44px] leading-none text-white mt-0.5">
-                    {getInitials(player.name)}
-                  </span>
-                  <span className="text-[10px] font-mono text-white/60 mt-0.5">
-                    NO. {String(player.jerseyNumber).padStart(2, '0')}
-                  </span>
-                </div>
-                <span className="relative mt-3 text-[11px] font-mono uppercase tracking-[0.16em] text-white/65">
-                  {player.battingStyle}
-                </span>
-              </div>
-            )}
-
-            {/* Bottom Gradient Fade into Card Info */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#070b18] via-[#070b18]/75 to-transparent" />
+        {/* Portrait Stage */}
+        <div className="relative h-[215px] bg-[#141714] overflow-hidden">
+          {/* Oversized Jersey Number Watermark */}
+          <div className="pointer-events-none absolute -right-1 -top-3 font-display text-[124px] leading-none text-[#CEEEC6]/[0.055] select-none">
+            {String(player.jerseyNumber).padStart(2, '0')}
           </div>
 
-          {/* Info Body */}
-          <div className="p-4 pt-1 flex-1 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className="text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
-                  style={{ color: accentColor }}
-                >
-                  “{player.nickname}”
+          {/* Top Left OVR Stamp */}
+          <div className="absolute top-3 left-3 z-20 flex flex-col items-center px-2.5 py-1.5 rounded-xl bg-[#181818]/92 border border-[#73836F]/40">
+            <span className="font-display text-[26px] leading-none text-[#CEEEC6]">{ovr}</span>
+            <span
+              className="text-[10px] font-marker tracking-wider uppercase mt-0.5"
+              style={{ color: accent }}
+            >
+              {meta.short}
+            </span>
+          </div>
+
+          {/* Top Right Leadership / Jersey */}
+          <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5">
+            {player.isCaptain && (
+              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#00CF78] text-[#00554B] font-marker text-xs -rotate-2">
+                <Crown className="w-3 h-3" />
+                CAPT
+              </span>
+            )}
+            {player.isViceCaptain && !player.isCaptain && (
+              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#CEEEC6] text-[#00554B] font-marker text-xs rotate-2">
+                <Shield className="w-3 h-3" />
+                VC
+              </span>
+            )}
+            <span className="px-2 py-1 rounded-lg bg-[#181818]/90 border border-[#73836F]/35 text-[#CEEEC6] font-mono text-[11px] font-bold">
+              #{player.jerseyNumber}
+            </span>
+          </div>
+
+          {/* Admin Quick Portrait Upload */}
+          {isAdmin && onQuickPhotoUpload && (
+            <label
+              onClick={(e) => e.stopPropagation()}
+              title="Upload player portrait"
+              className="absolute bottom-3 right-3 z-30 w-9 h-9 rounded-full bg-[#00CF78] text-[#00554B] hover:bg-[#CEEEC6] flex items-center justify-center shadow-lg cursor-pointer transition-transform hover:scale-110"
+            >
+              <Camera className="w-4 h-4" />
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleQuickUpload}
+              />
+            </label>
+          )}
+
+          {/* Photo or Bespoke FC88 Jersey Badge */}
+          {player.photoUrl ? (
+            <img
+              src={player.photoUrl}
+              alt={player.name}
+              style={{ objectPosition: `50% ${player.photoPosY ?? 22}%` }}
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <div className="w-full h-full flex flex-col items-center justify-center pt-5 pb-3 px-4">
+              <div
+                className="relative w-[104px] h-[104px] rounded-2xl bg-[#00554B]/35 border-2 flex flex-col items-center justify-center transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-2"
+                style={{ borderColor: accent }}
+              >
+                <span className="font-marker text-[11px] text-[#00CF78] leading-none">
+                  TITANS
                 </span>
-                <span className="text-[10px] font-mono text-white/40">
-                  EST. {player.joinedYear}
+                <span className="font-display text-[44px] leading-none text-[#CEEEC6] mt-0.5">
+                  {getInitials(player.name)}
+                </span>
+                <span className="font-mono text-[10px] text-[#73836F] mt-0.5">
+                  NO.{String(player.jerseyNumber).padStart(2, '0')}
                 </span>
               </div>
+              <span className="mt-2.5 text-[11px] font-mono text-[#73836F]">
+                {player.battingStyle}
+              </span>
+            </div>
+          )}
 
-              <h3 className="font-stadium text-[26px] leading-[0.98] text-white mt-1 group-hover:text-[#f5c542] transition-colors truncate">
-                {player.name}
-              </h3>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#1e211e] via-[#1e211e]/75 to-transparent" />
+        </div>
 
-              <p className="text-xs text-white/65 mt-1.5 line-clamp-2 leading-relaxed min-h-[34px]">
-                {player.knownFor}
-              </p>
-
-              {/* Micro Badges */}
-              <div className="flex flex-wrap gap-1.5 mt-3">
-                {player.badges.slice(0, 2).map((b) => (
-                  <span
-                    key={b}
-                    className="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-[10px] font-mono font-semibold text-white/80"
-                  >
-                    {b}
-                  </span>
-                ))}
-              </div>
+        {/* Info Body */}
+        <div className="p-4 pt-1 flex-1 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-marker text-sm" style={{ color: accent }}>
+                “{player.nickname}”
+              </span>
+              <span className="font-mono text-[10px] text-[#73836F]">
+                EST. {player.joinedYear}
+              </span>
             </div>
 
-            {/* Bottom Stat Trio + Dossier CTA */}
-            <div className="mt-4 pt-3 border-t border-white/10">
-              <div className="grid grid-cols-3 gap-1.5 text-center">
-                {primaryStats.map((s) => (
-                  <div
-                    key={s.k}
-                    className="rounded-lg bg-white/[0.04] border border-white/[0.06] py-1.5 px-1"
-                  >
-                    <div className="font-mono font-extrabold text-[15px] text-white leading-none">
-                      {s.v}
-                    </div>
-                    <div className="text-[9px] font-mono uppercase tracking-wider text-white/45 mt-1">
-                      {s.k}
-                    </div>
-                  </div>
-                ))}
-              </div>
+            <h3 className="font-display text-[26px] leading-[0.95] text-[#CEEEC6] mt-1 group-hover:text-[#00CF78] transition-colors truncate">
+              {player.name}
+            </h3>
 
-              <div className="mt-3 flex items-center justify-between text-[11px] font-mono font-bold text-white/60 group-hover:text-[#f5c542] transition-colors">
-                <span className="flex items-center gap-1">
-                  <Sparkles className="w-3 h-3" />
-                  Full Player Dossier
+            <p className="text-xs text-[#CEEEC6]/65 mt-1.5 line-clamp-2 leading-relaxed min-h-[34px]">
+              {player.knownFor}
+            </p>
+
+            <div className="flex flex-wrap gap-1.5 mt-2.5">
+              {player.badges.slice(0, 2).map((b) => (
+                <span
+                  key={b}
+                  className="px-2 py-0.5 rounded-md bg-[#181818] border border-[#73836F]/35 text-[10px] font-mono font-bold text-[#CEEEC6]/80"
+                >
+                  {b}
                 </span>
-                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom Stat Trio */}
+          <div className="mt-4 pt-3 border-t border-dashed border-[#73836F]/35">
+            <div className="grid grid-cols-3 gap-1.5 text-center">
+              {primaryStats.map((s) => (
+                <div
+                  key={s.k}
+                  className="rounded-lg bg-[#161916] border border-[#73836F]/25 py-1.5 px-1"
+                >
+                  <div className="font-mono font-extrabold text-[14px] text-[#CEEEC6] leading-none">
+                    {s.v}
+                  </div>
+                  <div className="text-[9px] font-mono uppercase tracking-wider text-[#73836F] mt-1">
+                    {s.k}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-3 flex items-center justify-between text-xs font-marker text-[#73836F] group-hover:text-[#00CF78] transition-colors">
+              <span>OPEN PLAYER DOSSIER</span>
+              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </div>
           </div>
         </div>

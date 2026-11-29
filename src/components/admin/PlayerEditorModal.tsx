@@ -25,14 +25,14 @@ const createBlankPlayer = (jerseyNumber: number): TitanPlayer => ({
   isWicketKeeper: false,
   joinedYear: new Date().getFullYear(),
   photoPosY: 22,
-  idPassNumber: `RUCHI-T20-TT-${1000 + jerseyNumber}`,
+  idPassNumber: `TT-2026-${String(jerseyNumber).padStart(2, '0')}`,
   knownFor: 'Fearless matchday competitor',
   signatureShotOrBall: 'Clean lofted drive',
   walkoutAnthem: 'Remember the Name — Fort Minor',
   teammateQuote: '“Always brings energy to the Titans huddle.”',
-  bio: 'Proud squad member of TSGN Titans Cricket Club in Frankfurt.',
+  bio: 'Proud squad member of Titans Cricket Club in Frankfurt.',
   funFact: 'Never misses a weekend net session.',
-  badges: ['TSGN Titan'],
+  badges: ['Titans Squad'],
   skills: { batting: 75, bowling: 70, fielding: 78, clutch: 80 },
   stats: {
     matches: 0,
@@ -93,7 +93,7 @@ export const PlayerEditorModal: React.FC<PlayerEditorModalProps> = ({
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean);
-    onSave({ ...form, name: form.name.trim(), badges: badges.length ? badges : ['TSGN Titan'] }, isNew);
+    onSave({ ...form, name: form.name.trim(), badges: badges.length ? badges : ['Titans Squad'] }, isNew);
     onClose();
   };
 

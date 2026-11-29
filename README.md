@@ -1,27 +1,12 @@
-# TSGN Titans — Official Club Website
+# This is Titans — Official Club Website (titanscricket.eu)
 
-Official club website for **TSGN Titans Cricket Club** (Est. 2022 · Frankfurt am Main, Germany), designed with a Hybrid **Dark Floodlight Arena** + **Warm Editorial Chronicle** aesthetic.
+Official club website for **Titans Cricket Club** (Est. 2022 · Frankfurt am Main, Germany), featuring an editorial chalkboard & neon-pitch design inspired by FC88.
 
 ## Features
-- **Floodlight Stadium Hero & Headliners**: Live club KPIs, recent form, clickable squad headliners, and kinetic club marquee.
-- **3D Holographic Squad Locker Room**: Mouse-reactive 3D foil trading cards for all 22 canonical Titans (cleanly deduplicated from Ruchi Masters / CricHeroes stats) with role filters, search, sort, and Random Titan Spotlight.
-- **Full Individual Player Dossiers**: 4-axis skill diamond radar, 2026 campaign scorecard, nickname, walkout anthem, signature weapon, teammate quote, fun fact, keyboard squad flipping (`←` / `→`), and **one-click downloadable PNG Player Card** for WhatsApp / Instagram.
-- **The Journey of the Titans (2022–2026)**: Interactive editorial club timeline with clickable chapter heroes.
-- **Titans Honor Roll & Internal Leaderboards**: Dressing room awards + ranked visual bar charts (MVP, Runs, Wickets, Sixes, Safe Hands).
-- **Matchday Center & Moments Vault**: Fixtures, results, CricHeroes links, filterable photo/video gallery with lightbox.
-- **PIN-Protected Captain Studio (`functions/api/club-data.ts`)**: Live CMS backed by Cloudflare KV so captains can upload player portraits, club logo, hero banner, journey milestones, matches, and gallery moments from any device (default PIN: `2026`).
-
-## Local Development
-```bash
-npm install
-npm run dev
-```
-
-## Connecting to Cloudflare Workers (`titans` · `titanscricket.eu`)
-1. Connected to GitHub (`https://github.com/vamosan/Titans-.git`), production branch `main`.
-2. Build settings in Cloudflare Workers Builds:
-   - **Build command**: `npm run build`
-   - **Deploy command**: `npx wrangler deploy`
-   - Configured via `wrangler.jsonc` (`name: "titans"`, static `./dist` assets + `worker/index.ts` API).
-3. Attach **`titanscricket.eu`** (and `www.titanscricket.eu`) under the Worker's **Domains** tab.
-4. *(Optional for multi-device live edits in Captain Studio)* Create a separate KV Namespace named `TITANS_KV` and bind it under **Settings → Bindings → KV namespace** with variable name `TITANS_KV`.
+- **Persistent Green Left Rail & Top Live Ticker**: Fixed `#00CF78` navigation rail with hand-drawn `THIS IS TITANS` shield crest, mobile full-screen drawer, and auto-hiding live highlight marquee.
+- **Editorial Story Intro**: Giant condensed `22 TITANS` hero with clickable headliner cutouts, coral-flame seasonal stat beat, crossed-out myth manifesto, and blurred Founders Story modal.
+- **3D Squad Locker Room & Player Dossiers**: 22 individual Titans with role filters, search, sort, Random Titan spotlight, 4-axis skill diamond radar, dressing room quotes, walkout anthems, and 1-click downloadable PNG player cards.
+- **Scissor-Cut Club Journey (2022–2026)**: Interactive chapter overview + expandable scissor-line story accordions with clickable chapter heroes.
+- **Honor Roll, Squad Leaderboards, Matchday Center & Moments Carousel**: Internal club charts, fixtures/results, and horizontal gallery with YouTube & photo lightbox.
+- **Tilted Share Ribbon, Mad-Libs Conversational Form & Pale-Mint Footer**: One-click link copy marquee, inline sentence form, and high-contrast `#CEEEC6` footer.
+- **PIN-Protected Captain Studio**: Live CMS backed by Cloudflare Workers & KV (`TITANS_KV`, default PIN `2026`).

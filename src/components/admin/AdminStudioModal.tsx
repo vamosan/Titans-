@@ -106,7 +106,7 @@ export const AdminStudioModal: React.FC<AdminStudioModalProps> = ({ onOpenAddPla
       year: jYear || '2027',
       seasonTag: `CHAPTER · ${jYear}`,
       title: jTitle.trim(),
-      subtitle: jSubtitle.trim() || 'TSGN Titans Milestone',
+      subtitle: jSubtitle.trim() || 'Titans Club Milestone',
       location: jLocation.trim() || 'Frankfurt, Germany',
       story: jStory.trim(),
       highlights: ['Added via Titans Captain Studio'],
@@ -201,7 +201,7 @@ export const AdminStudioModal: React.FC<AdminStudioModalProps> = ({ onOpenAddPla
         {!isAdmin ? (
           <form onSubmit={handleLogin} className="p-6 sm:p-8 space-y-5">
             <p className="text-sm text-white/75">
-              Enter the TSGN Titans Captain PIN to upload player portraits, club logo, team banner,
+              Enter the Titans Captain PIN to upload player portraits, club logo, team banner,
               new journey chapters, match results, and gallery moments live across all devices.
             </p>
             <div>

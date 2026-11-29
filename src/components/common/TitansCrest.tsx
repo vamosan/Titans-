@@ -3,97 +3,94 @@ import React from 'react';
 interface TitansCrestProps {
   logoUrl?: string;
   size?: number;
+  variant?: 'sidebar' | 'dark';
   className?: string;
 }
 
 export const TitansCrest: React.FC<TitansCrestProps> = ({
   logoUrl,
-  size = 44,
+  size = 86,
+  variant = 'sidebar',
   className = '',
 }) => {
   if (logoUrl) {
     return (
       <img
         src={logoUrl}
-        alt="TSGN Titans Crest"
+        alt="Titans Crest"
         style={{ width: size, height: size }}
-        className={`rounded-xl object-cover border border-[#f5c542]/50 shadow-lg ${className}`}
+        className={`rounded-2xl object-cover border-2 border-[#00554B] shadow-md hover-wiggle ${className}`}
       />
     );
   }
+
+  const ink = variant === 'sidebar' ? '#00554B' : '#00CF78';
+  const fill = variant === 'sidebar' ? 'none' : 'rgba(0, 207, 120, 0.08)';
 
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 120 120"
+      viewBox="0 0 130 138"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-label="TSGN Titans Shield Crest"
+      className={`hover-wiggle ${className}`}
+      aria-label="This is Titans Crest"
     >
-      <defs>
-        <linearGradient id="tt-shield-bg" x1="16" y1="10" x2="104" y2="112" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#1d5bff" />
-          <stop offset="55%" stopColor="#112a7c" />
-          <stop offset="100%" stopColor="#070d24" />
-        </linearGradient>
-        <linearGradient id="tt-gold-rim" x1="16" y1="10" x2="104" y2="110" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#fff3b0" />
-          <stop offset="45%" stopColor="#f5c542" />
-          <stop offset="100%" stopColor="#d97706" />
-        </linearGradient>
-      </defs>
+      {/* Top 'THIS IS' text just like FC88's iconic shield */}
+      <text
+        x="14"
+        y="22"
+        fill={ink}
+        fontFamily="Anton, Impact, sans-serif"
+        fontSize="16"
+        letterSpacing="0.5"
+      >
+        THIS
+      </text>
+      <text
+        x="14"
+        y="37"
+        fill={ink}
+        fontFamily="Anton, Impact, sans-serif"
+        fontSize="13"
+        letterSpacing="0.5"
+      >
+        IS
+      </text>
 
-      {/* Outer Shield */}
+      {/* Hand-drawn Shield Outline */}
       <path
-        d="M60 8L104 24V58C104 83.5 84.5 102.5 60 112C35.5 102.5 16 83.5 16 58V24L60 8Z"
-        fill="url(#tt-shield-bg)"
-        stroke="url(#tt-gold-rim)"
-        strokeWidth="5"
+        d="M46 15 H110 V76 C110 99 90 116 68 128 C46 116 26 99 26 76 V43"
+        fill={fill}
+        stroke={ink}
+        strokeWidth="5.5"
+        strokeLinecap="round"
         strokeLinejoin="round"
       />
 
-      {/* Inner Accent Arc */}
-      <path
-        d="M60 17L96 30V57C96 78 80 94 60 102.5C40 94 24 78 24 57V30L60 17Z"
-        fill="none"
-        stroke="rgba(255,255,255,0.22)"
-        strokeWidth="1.5"
-      />
-
-      {/* Top Crown Star */}
-      <path
-        d="M60 22L62.6 27.6L68.8 28.4L64.2 32.6L65.4 38.7L60 35.7L54.6 38.7L55.8 32.6L51.2 28.4L57.4 27.6L60 22Z"
-        fill="#f5c542"
-      />
-
-      {/* Monogram TT */}
+      {/* Top Bold 'TITANS' Stacked Inside Shield */}
       <text
-        x="60"
-        y="74"
+        x="68"
+        y="66"
         textAnchor="middle"
-        fill="#ffffff"
-        fontFamily="Barlow Condensed, Satoshi, sans-serif"
-        fontWeight="900"
-        fontSize="40"
-        letterSpacing="-1"
+        fill={ink}
+        fontFamily="Anton, Impact, sans-serif"
+        fontSize="36"
+        letterSpacing="1"
       >
-        TT
+        TIT
       </text>
-
-      {/* Est. Ribbon */}
       <text
-        x="60"
-        y="91"
+        x="68"
+        y="102"
         textAnchor="middle"
-        fill="#f5c542"
-        fontFamily="JetBrains Mono, monospace"
-        fontWeight="700"
-        fontSize="9.5"
-        letterSpacing="2.2"
+        fill={ink}
+        fontFamily="Anton, Impact, sans-serif"
+        fontSize="36"
+        letterSpacing="1"
       >
-        TITANS
+        ANS
       </text>
     </svg>
   );
