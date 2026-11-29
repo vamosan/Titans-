@@ -265,6 +265,16 @@ export const TeamJourneySection: React.FC<TeamJourneySectionProps> = ({
             );
           })}
         </div>
+
+        {/* Inspiring Friendly Editorial Interlude */}
+        <div className="mt-14 rounded-3xl bg-gradient-to-r from-[#1C1D22] via-[#191A20] to-[#1C1D22] border border-[#F4C430]/30 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="font-marker text-4xl text-[#E52534] leading-none shrink-0">“</div>
+          <p className="text-base sm:text-lg text-[#F7F3E8]/90 leading-relaxed font-medium">
+            Scorecards fade and trophies collect dust — what stays forever are the laughs in the
+            huddle, the post-match chai debates, and the teammates who have your back in the 20th
+            over.
+          </p>
+        </div>
       </div>
     </section>
   );

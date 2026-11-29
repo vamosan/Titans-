@@ -131,9 +131,10 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
               </span>{' '}
               TITAN
             </h2>
-            <p className="text-sm sm:text-base text-[#F7F3E8]/75 max-w-xl">
-              22 distinct personalities, nicknames, walkout anthems, and match-winning weapons. Tap
-              any jersey card to open their full dossier &amp; download a shareable poster.
+            <p className="text-sm sm:text-base text-[#F7F3E8]/85 max-w-2xl leading-relaxed">
+              Different jobs all week, one heartbeat on Sunday — {data.players.length} friends who
+              celebrate a diving stop as loudly as a 90-meter six, and always walk off the pitch
+              together.
             </p>
           </div>
 

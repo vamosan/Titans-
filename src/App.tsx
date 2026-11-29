@@ -11,11 +11,13 @@ import { MomentsVault } from './components/gallery/MomentsVault';
 import { JoinAndFooter } from './components/community/JoinAndFooter';
 import { AdminStudioModal } from './components/admin/AdminStudioModal';
 import { PlayerEditorModal } from './components/admin/PlayerEditorModal';
+import { FantasyComingSoonModal } from './components/fantasy/FantasyComingSoonModal';
 import { TitanPlayer } from './types/club';
 
 const TitansExperience: React.FC = () => {
   const { data, isAdmin, updatePlayer, addPlayer, deletePlayer } = useClub();
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
+  const [fantasyOpen, setFantasyOpen] = useState(false);
   const [editorState, setEditorState] = useState<{
     open: boolean;
     player: TitanPlayer | null;
@@ -39,7 +41,7 @@ const TitansExperience: React.FC = () => {
   return (
     <div className="min-h-screen chalk-grain text-[#F7F3E8]">
       {/* Persistent Championship Gold Left Sidebar (Desktop) + Top Live Ticker + Mobile Drawer */}
-      <SidebarNavigation />
+      <SidebarNavigation onOpenFantasy={() => setFantasyOpen(true)} />
 
       {/* Main Content Column shifted right on desktop to clear the fixed rail */}
       <main className="lg:pl-[272px] xl:pl-[292px] min-w-0 overflow-x-clip">
@@ -75,6 +77,13 @@ const TitansExperience: React.FC = () => {
           setSelectedPlayerId(null);
           setEditorState({ open: true, player: p });
         }}
+      />
+
+      {/* Titans Fantasy League — Coming Soon Preview Modal */}
+      <FantasyComingSoonModal
+        isOpen={fantasyOpen}
+        logoUrl={data.club.logoUrl}
+        onClose={() => setFantasyOpen(false)}
       />
 
       {/* PIN-Protected Captain Studio */}

@@ -109,6 +109,13 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({ onSelectPlay
             </div>
           </div>
 
+          {/* Beloved Signature Club Manifesto Line */}
+          <p className="mt-6 text-base sm:text-lg text-[#F7F3E8]/90 max-w-2xl leading-relaxed border-l-4 border-[#F4C430] pl-4">
+            More than a cricket squad — a brotherhood forged on Frankfurt turf since {club.establishedYear}.
+            Fearless chases, lethal death spells, and {players.length} characters who turn every Sunday
+            into stadium night.
+          </p>
+
           {/* Spaced Headliner Jersey Cards (ZERO overlap clipping!) + Pitch */}
           <div className="mt-9 sm:mt-11 grid lg:grid-cols-12 gap-7 items-center">
             <div className="lg:col-span-7 grid grid-cols-3 gap-3 sm:gap-4">

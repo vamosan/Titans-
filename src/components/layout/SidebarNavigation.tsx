@@ -12,13 +12,18 @@ import {
   Sparkles,
   CheckCircle2,
   Cloud,
+  Trophy,
 } from 'lucide-react';
 import { useClub } from '../../context/ClubContext';
 import { TitansCrest } from '../common/TitansCrest';
 
 const SECTION_IDS = ['intro', 'squad', 'journey', 'matchday', 'contact'] as const;
 
-export const SidebarNavigation: React.FC = () => {
+interface SidebarNavigationProps {
+  onOpenFantasy: () => void;
+}
+
+export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ onOpenFantasy }) => {
   const { data, isAdmin, syncStatus, openAdminModal } = useClub();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -58,11 +63,18 @@ export const SidebarNavigation: React.FC = () => {
     };
   }, [mobileOpen]);
 
-  const navItems = [
+  const navItems: {
+    id: string;
+    label: string;
+    href?: string;
+    badge?: string;
+    isFantasy?: boolean;
+  }[] = [
     { id: 'intro', label: 'INTRO', href: '#intro' },
     { id: 'squad', label: 'THE SQUAD', href: '#squad', badge: `${data.players.length}` },
     { id: 'journey', label: 'JOURNEY', href: '#journey' },
     { id: 'matchday', label: 'MATCHDAY', href: '#matchday' },
+    { id: 'fantasy', label: 'FANTASY LEAGUE', badge: 'SOON', isFantasy: true },
     { id: 'contact', label: 'CONTACT', href: '#contact' },
   ];
 
@@ -123,47 +135,65 @@ export const SidebarNavigation: React.FC = () => {
           <nav className="mt-1" aria-label="Main Navigation">
             {navItems.map((item, idx) => {
               const isActive = activeSection === item.id;
-              return (
-                <div key={item.href}>
-                  {idx > 0 && <div className="dashed-sidebar my-0.5" />}
-                  <a
-                    href={item.href}
-                    className={`group flex items-center justify-between py-2.5 text-[#111113] transition-transform duration-200 ${
-                      isActive ? 'translate-x-1' : 'hover:translate-x-1'
-                    }`}
-                  >
-                    <div className="relative flex items-center gap-2">
-                      {isActive && (
-                        <span className="w-1.5 h-6 rounded-full bg-[#E52534] -ml-3 mr-0.5 shrink-0" />
-                      )}
-                      <span
-                        className={`font-display text-[32px] xl:text-[36px] leading-[0.92] tracking-tight ${
-                          isActive ? 'text-[#111113]' : 'text-[#111113]/85 group-hover:text-[#111113]'
-                        }`}
-                      >
-                        {item.label}
-                      </span>
-                      {item.badge && (
-                        <span className="font-marker text-[11px] -rotate-12 bg-[#E52534] text-white px-1.5 py-0.5 rounded-md leading-none">
-                          {item.badge}
-                        </span>
-                      )}
-                    </div>
-
+              const inner = (
+                <>
+                  <div className="relative flex items-center gap-2 min-w-0">
+                    {isActive && (
+                      <span className="w-1.5 h-5 rounded-full bg-[#E52534] -ml-3 mr-0.5 shrink-0" />
+                    )}
                     <span
-                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 group-hover:scale-110 ${
-                        isActive
-                          ? 'bg-[#E52534] text-white shadow-md scale-105'
-                          : 'bg-[#111113] text-[#F4C430] group-hover:bg-[#E52534] group-hover:text-white'
+                      className={`font-display text-[28px] xl:text-[31px] leading-[0.94] tracking-tight truncate ${
+                        isActive ? 'text-[#111113]' : 'text-[#111113]/85 group-hover:text-[#111113]'
                       }`}
                     >
-                      {item.id === 'squad' ? (
-                        <Users className="w-4 h-4" />
-                      ) : (
-                        <ArrowRight className="w-4 h-4" />
-                      )}
+                      {item.label}
                     </span>
-                  </a>
+                    {item.badge && (
+                      <span className="font-marker text-[10px] -rotate-12 bg-[#E52534] text-white px-1.5 py-0.5 rounded-md leading-none shrink-0">
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+
+                  <span
+                    className={`w-7 h-7 xl:w-8 xl:h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-110 ${
+                      isActive
+                        ? 'bg-[#E52534] text-white shadow-md scale-105'
+                        : 'bg-[#111113] text-[#F4C430] group-hover:bg-[#E52534] group-hover:text-white'
+                    }`}
+                  >
+                    {item.id === 'squad' ? (
+                      <Users className="w-3.5 h-3.5" />
+                    ) : item.isFantasy ? (
+                      <Trophy className="w-3.5 h-3.5" />
+                    ) : (
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    )}
+                  </span>
+                </>
+              );
+
+              return (
+                <div key={item.id}>
+                  {idx > 0 && <div className="dashed-sidebar my-0.5" />}
+                  {item.isFantasy ? (
+                    <button
+                      type="button"
+                      onClick={onOpenFantasy}
+                      className="w-full text-left group flex items-center justify-between py-2 text-[#111113] transition-transform duration-200 hover:translate-x-1 cursor-pointer"
+                    >
+                      {inner}
+                    </button>
+                  ) : (
+                    <a
+                      href={item.href}
+                      className={`group flex items-center justify-between py-2 text-[#111113] transition-transform duration-200 ${
+                        isActive ? 'translate-x-1' : 'hover:translate-x-1'
+                      }`}
+                    >
+                      {inner}
+                    </a>
+                  )}
                 </div>
               );
             })}
@@ -284,18 +314,41 @@ export const SidebarNavigation: React.FC = () => {
 
             <nav className="space-y-1">
               {navItems.map((item, idx) => (
-                <div key={item.href}>
+                <div key={item.id}>
                   {idx > 0 && <div className="dashed-sidebar my-1" />}
-                  <a
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between py-3 text-[#111113]"
-                  >
-                    <span className="font-display text-[42px] leading-none">{item.label}</span>
-                    <span className="w-9 h-9 rounded-full bg-[#111113] text-[#F4C430] flex items-center justify-center">
-                      <ArrowRight className="w-5 h-5" />
-                    </span>
-                  </a>
+                  {item.isFantasy ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileOpen(false);
+                        onOpenFantasy();
+                      }}
+                      className="w-full flex items-center justify-between py-2.5 text-[#111113] cursor-pointer"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="font-display text-[38px] leading-none">{item.label}</span>
+                        {item.badge && (
+                          <span className="font-marker text-xs -rotate-12 bg-[#E52534] text-white px-2 py-0.5 rounded-md">
+                            {item.badge}
+                          </span>
+                        )}
+                      </div>
+                      <span className="w-9 h-9 rounded-full bg-[#111113] text-[#F4C430] flex items-center justify-center">
+                        <Trophy className="w-4 h-4" />
+                      </span>
+                    </button>
+                  ) : (
+                    <a
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center justify-between py-2.5 text-[#111113]"
+                    >
+                      <span className="font-display text-[38px] leading-none">{item.label}</span>
+                      <span className="w-9 h-9 rounded-full bg-[#111113] text-[#F4C430] flex items-center justify-center">
+                        <ArrowRight className="w-5 h-5" />
+                      </span>
+                    </a>
+                  )}
                 </div>
               ))}
             </nav>
