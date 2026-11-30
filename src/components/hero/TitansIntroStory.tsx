@@ -198,14 +198,22 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
                     </span>
                   </div>
 
-                  <div className="relative h-[96px] sm:h-[118px] rounded-xl overflow-hidden bg-[#0D0E12] flex items-center justify-center">
+                  <div className="relative h-[96px] sm:h-[118px] rounded-xl overflow-hidden bg-[#0D0E12] flex items-end justify-center">
                     {player.photoUrl ? (
-                      <img
-                        src={player.photoUrl}
-                        alt={player.name}
-                        style={{ objectPosition: `50% ${player.photoPosY ?? 14}%` }}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
+                      player.photoUrl.toLowerCase().endsWith('.png') ? (
+                        <img
+                          src={player.photoUrl}
+                          alt={player.name}
+                          className="h-[92px] sm:h-[114px] w-auto object-contain object-bottom transition-transform duration-300 group-hover:scale-105"
+                        />
+                      ) : (
+                        <img
+                          src={player.photoUrl}
+                          alt={player.name}
+                          style={{ objectPosition: `50% ${player.photoPosY ?? 14}%` }}
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      )
                     ) : (
                       <TitansJerseyArt
                         name={player.name}

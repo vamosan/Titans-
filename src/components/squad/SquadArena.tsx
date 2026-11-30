@@ -355,9 +355,9 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
                   </div>
 
                   {/* 3-Column Borderless Pro Broadcast Stage (Player rises directly from bottom bar!) */}
-                  <div className="relative z-10 grid lg:grid-cols-12 gap-6 items-end px-5 sm:px-8 pt-6 pb-0">
+                  <div className="relative z-10 grid lg:grid-cols-12 gap-5 items-end px-5 sm:px-8 pt-2 sm:pt-3 pb-0">
                     {/* LEFT COLUMN: Name Lockup + Overview Card */}
-                    <div className="lg:col-span-4 space-y-4 pb-7 order-2 lg:order-1">
+                    <div className="lg:col-span-4 space-y-4 pt-3 pb-7 order-2 lg:order-1">
                       <div className="flex flex-wrap items-center gap-2">
                         {activePlayer.isCaptain && (
                           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#F4C430] text-[#111113] font-marker text-xs">
@@ -423,33 +423,44 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
                       </button>
                     </div>
 
-                    {/* CENTER STAGE: Borderless Full-Height Broadcast Portrait (Pogba / Kohli / Pandya Style!) */}
-                    <div className="lg:col-span-4 flex flex-col items-center justify-end relative order-1 lg:order-2 self-end">
-                      <div className="relative w-full max-w-[360px] h-[390px] sm:h-[455px] flex items-end justify-center">
+                    {/* CENTER STAGE: Borderless Full-Height Broadcast Cutout (Pogba / Kohli / Pandya Style!) */}
+                    <div className="lg:col-span-4 flex flex-col items-center justify-end relative order-1 lg:order-2 self-end overflow-visible lg:-mx-5">
+                      <div className="relative w-full h-[435px] sm:h-[515px] flex items-end justify-center overflow-visible">
                         {activePlayer.photoUrl ? (
-                          <>
-                            <img
-                              src={activePlayer.photoUrl}
-                              alt={activePlayer.name}
-                              style={{
-                                objectPosition: `50% ${activePlayer.photoPosY ?? 14}%`,
-                                WebkitMaskImage:
-                                  'radial-gradient(ellipse 84% 92% at 50% 48%, #000 62%, transparent 98%)',
-                                maskImage:
-                                  'radial-gradient(ellipse 84% 92% at 50% 48%, #000 62%, transparent 98%)',
-                              }}
-                              className="w-full h-full object-cover object-top select-none transition-all duration-500"
-                            />
-                            {/* Seamless Studio Floor Fade into #0D0E12 */}
-                            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0D0E12] via-[#0D0E12]/65 to-transparent" />
-                          </>
+                          activePlayer.photoUrl.toLowerCase().endsWith('.png') ? (
+                            <>
+                              <img
+                                src={activePlayer.photoUrl}
+                                alt={activePlayer.name}
+                                className="relative z-10 h-full w-auto max-w-[125%] object-contain object-bottom select-none pointer-events-none transition-all duration-500 drop-shadow-[0_24px_38px_rgba(0,0,0,0.85)]"
+                              />
+                              {/* Soft Studio Floor Blend right at the Crimson Bar */}
+                              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-14 bg-gradient-to-t from-[#0D0E12] via-[#0D0E12]/55 to-transparent" />
+                            </>
+                          ) : (
+                            <>
+                              <img
+                                src={activePlayer.photoUrl}
+                                alt={activePlayer.name}
+                                style={{
+                                  objectPosition: `50% ${activePlayer.photoPosY ?? 14}%`,
+                                  WebkitMaskImage:
+                                    'radial-gradient(ellipse 80% 90% at 50% 48%, #000 58%, transparent 96%)',
+                                  maskImage:
+                                    'radial-gradient(ellipse 80% 90% at 50% 48%, #000 58%, transparent 96%)',
+                                }}
+                                className="w-full h-full object-cover object-top select-none transition-all duration-500"
+                              />
+                              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0D0E12] via-[#0D0E12]/65 to-transparent" />
+                            </>
+                          )
                         ) : (
                           <div className="w-full h-full flex items-center justify-center pb-8">
                             <TitansJerseyArt
                               name={activePlayer.name}
                               jerseyNumber={activePlayer.jerseyNumber}
                               accent={meta.accent}
-                              className="w-[300px] h-[300px] sm:w-[330px] sm:h-[330px] drop-shadow-[0_28px_42px_rgba(0,0,0,0.85)]"
+                              className="w-[315px] h-[315px] sm:w-[355px] sm:h-[355px] drop-shadow-[0_28px_42px_rgba(0,0,0,0.85)]"
                             />
                           </div>
                         )}
@@ -709,14 +720,22 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
                         </span>
                       </div>
 
-                      <div className="h-[112px] rounded-xl bg-[#101116] overflow-hidden flex items-center justify-center mb-2.5">
+                      <div className="h-[118px] rounded-xl bg-[#0D0E12] overflow-hidden flex items-end justify-center mb-2.5">
                         {p.photoUrl ? (
-                          <img
-                            src={p.photoUrl}
-                            alt={p.name}
-                            style={{ objectPosition: `50% ${p.photoPosY ?? 22}%` }}
-                            className="w-full h-full object-cover"
-                          />
+                          p.photoUrl.toLowerCase().endsWith('.png') ? (
+                            <img
+                              src={p.photoUrl}
+                              alt={p.name}
+                              className="h-[112px] w-auto object-contain object-bottom transition-transform duration-300 group-hover:scale-105"
+                            />
+                          ) : (
+                            <img
+                              src={p.photoUrl}
+                              alt={p.name}
+                              style={{ objectPosition: `50% ${p.photoPosY ?? 22}%` }}
+                              className="w-full h-full object-cover"
+                            />
+                          )
                         ) : (
                           <TitansJerseyArt
                             name={p.name}

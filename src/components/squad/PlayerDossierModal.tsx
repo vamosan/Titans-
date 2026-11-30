@@ -304,12 +304,22 @@ export const PlayerDossierModal: React.FC<PlayerDossierModalProps> = ({
                 </div>
 
                 {player.photoUrl ? (
-                  <img
-                    src={player.photoUrl}
-                    alt={player.name}
-                    style={{ objectPosition: `50% ${player.photoPosY ?? 14}%` }}
-                    className="w-full h-full object-cover"
-                  />
+                  player.photoUrl.toLowerCase().endsWith('.png') ? (
+                    <div className="w-full h-full flex items-end justify-center pt-4">
+                      <img
+                        src={player.photoUrl}
+                        alt={player.name}
+                        className="h-full w-auto object-contain object-bottom drop-shadow-[0_18px_28px_rgba(0,0,0,0.8)]"
+                      />
+                    </div>
+                  ) : (
+                    <img
+                      src={player.photoUrl}
+                      alt={player.name}
+                      style={{ objectPosition: `50% ${player.photoPosY ?? 14}%` }}
+                      className="w-full h-full object-cover"
+                    />
+                  )
                 ) : (
                   <div className="w-full h-full flex items-center justify-center pt-3">
                     <TitansJerseyArt
