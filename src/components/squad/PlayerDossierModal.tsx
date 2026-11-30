@@ -270,10 +270,10 @@ export const PlayerDossierModal: React.FC<PlayerDossierModalProps> = ({
 
         {/* Body */}
         <div className="p-5 sm:p-7 grid lg:grid-cols-12 gap-6">
-          {/* Left Column (Compact so Radar never clips at 900px viewport height!) */}
+          {/* Left Column (Studio-lit seamless portrait stage) */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="relative rounded-3xl bg-[#121318] border-2 border-[#F4C430]/60 overflow-hidden">
-              <div className="relative h-[245px] sm:h-[265px]">
+            <div className="relative rounded-3xl bg-[#0D0E12] border border-white/15 overflow-hidden">
+              <div className="relative h-[280px] sm:h-[310px]">
                 <div className="pointer-events-none absolute right-2 top-0 font-display text-[144px] leading-none text-[#F7F3E8]/[0.045] select-none">
                   {String(player.jerseyNumber).padStart(2, '0')}
                 </div>
@@ -307,7 +307,7 @@ export const PlayerDossierModal: React.FC<PlayerDossierModalProps> = ({
                   <img
                     src={player.photoUrl}
                     alt={player.name}
-                    style={{ objectPosition: `50% ${player.photoPosY ?? 22}%` }}
+                    style={{ objectPosition: `50% ${player.photoPosY ?? 14}%` }}
                     className="w-full h-full object-cover"
                   />
                 ) : (
@@ -321,7 +321,7 @@ export const PlayerDossierModal: React.FC<PlayerDossierModalProps> = ({
                   </div>
                 )}
 
-                <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#121318] to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0D0E12] to-transparent" />
               </div>
 
               <div className="p-4 pt-1.5 space-y-3">

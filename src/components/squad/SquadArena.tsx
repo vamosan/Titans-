@@ -312,22 +312,22 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
               const ovr = getOverallRating(activePlayer);
               const { first, last } = splitName(activePlayer.name);
               return (
-                <div className="relative rounded-[28px] bg-[#0F1015] border-2 border-white/12 overflow-hidden shadow-[0_28px_70px_rgba(0,0,0,0.75)]">
-                  {/* Ambient Stadium Lighting + Giant Watermark Behind Player */}
+                <div className="relative rounded-[28px] bg-[#0D0E12] border border-white/12 overflow-hidden shadow-[0_32px_85px_rgba(0,0,0,0.85)]">
+                  {/* Subtle Stadium Arena Arch Texture + Ambient Rim Glows + Giant Watermark */}
                   <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                    <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[520px] h-[340px] rounded-full bg-[#F4C430]/12 blur-[120px]" />
-                    <div className="absolute bottom-0 right-1/4 w-[380px] h-[260px] rounded-full bg-[#E52534]/12 blur-[110px]" />
-                    <div className="absolute inset-x-0 top-6 text-center font-display text-[170px] sm:text-[230px] leading-none text-white/[0.03] select-none tracking-tight">
+                    <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[360px] rounded-full bg-[#F4C430]/10 blur-[130px]" />
+                    <div className="absolute bottom-8 right-1/3 w-[380px] h-[280px] rounded-full bg-[#E52534]/12 blur-[120px]" />
+                    <div className="absolute inset-x-0 top-10 text-center font-display text-[170px] sm:text-[250px] leading-none text-white/[0.035] select-none tracking-tight">
                       {String(activePlayer.jerseyNumber).padStart(2, '0')} {last.split(' ')[0]}
                     </div>
                   </div>
 
                   {/* Top Breadcrumb + Quick Player Selector (Man Utd Style) */}
-                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 pt-5 pb-3 border-b border-white/10">
+                  <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 px-5 sm:px-8 pt-5 pb-3 border-b border-white/10">
                     <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#9BA2AE]">
                       <span className="text-[#F4C430] font-bold">TITANS</span>
                       <span>/</span>
-                      <span>SQUAD</span>
+                      <span>FIRST XI</span>
                       <span>/</span>
                       <span className="text-[#F7F3E8] font-bold">
                         #{String(activePlayer.jerseyNumber).padStart(2, '0')} {activePlayer.name}
@@ -342,7 +342,7 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
                           if (target) focusPlayer(target);
                         }}
                         aria-label="Choose a Titan"
-                        className="appearance-none h-8 pl-3 pr-8 rounded-lg bg-[#1A1C23] border border-white/15 font-mono text-[11px] font-bold uppercase tracking-wider text-[#F7F3E8] focus:outline-none focus:border-[#F4C430] cursor-pointer"
+                        className="appearance-none h-8 pl-3 pr-8 rounded-lg bg-[#16181F] border border-white/15 font-mono text-[11px] font-bold uppercase tracking-wider text-[#F7F3E8] focus:outline-none focus:border-[#F4C430] cursor-pointer"
                       >
                         {filteredPlayers.map((p) => (
                           <option key={p.id} value={p.id}>
@@ -354,10 +354,10 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
                     </div>
                   </div>
 
-                  {/* 3-Column Broadcast Stage */}
-                  <div className="relative z-10 grid lg:grid-cols-12 gap-6 items-center px-5 sm:px-8 py-7">
+                  {/* 3-Column Borderless Pro Broadcast Stage (Player rises directly from bottom bar!) */}
+                  <div className="relative z-10 grid lg:grid-cols-12 gap-6 items-end px-5 sm:px-8 pt-6 pb-0">
                     {/* LEFT COLUMN: Name Lockup + Overview Card */}
-                    <div className="lg:col-span-4 space-y-4 order-2 lg:order-1">
+                    <div className="lg:col-span-4 space-y-4 pb-7 order-2 lg:order-1">
                       <div className="flex flex-wrap items-center gap-2">
                         {activePlayer.isCaptain && (
                           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#F4C430] text-[#111113] font-marker text-xs">
@@ -378,15 +378,15 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
                       </div>
 
                       {/* Hardik Pandya / Virat Kohli Two-Tone Name Lockup */}
-                      <div className="font-display leading-[0.88] tracking-tight">
-                        <div className="text-[42px] sm:text-[50px] text-[#F7F3E8]">{first}</div>
-                        <div className="text-[42px] sm:text-[50px] text-[#F4C430] break-words">
+                      <div className="font-display leading-[0.86] tracking-tight">
+                        <div className="text-[46px] sm:text-[54px] text-[#F7F3E8]">{first}</div>
+                        <div className="text-[46px] sm:text-[54px] text-[#F4C430] break-words">
                           {last}
                         </div>
                       </div>
 
                       {/* Overview Spec Box */}
-                      <div className="rounded-2xl bg-[#171920]/90 border border-white/10 p-4 space-y-2.5 text-xs">
+                      <div className="rounded-2xl bg-[#15171E]/88 backdrop-blur-md border border-white/10 p-4 space-y-2.5 text-xs">
                         <div className="grid grid-cols-2 gap-2.5">
                           <div>
                             <div className="font-mono text-[10px] uppercase text-[#9BA2AE]">BATTING</div>
@@ -423,32 +423,41 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
                       </button>
                     </div>
 
-                    {/* CENTER STAGE: Hero Portrait or Full-Size Titans Jersey */}
-                    <div className="lg:col-span-4 flex flex-col items-center justify-center relative order-1 lg:order-2">
-                      <div className="relative w-full max-w-[300px] aspect-[4/4.3] rounded-3xl overflow-hidden flex items-center justify-center bg-gradient-to-b from-white/[0.04] via-transparent to-transparent border border-white/10">
-                        {/* Glowing Floor Ring */}
-                        <div className="pointer-events-none absolute bottom-3 inset-x-8 h-6 rounded-full bg-[#F4C430]/25 blur-xl" />
-
+                    {/* CENTER STAGE: Borderless Full-Height Broadcast Portrait (Pogba / Kohli / Pandya Style!) */}
+                    <div className="lg:col-span-4 flex flex-col items-center justify-end relative order-1 lg:order-2 self-end">
+                      <div className="relative w-full max-w-[360px] h-[390px] sm:h-[455px] flex items-end justify-center">
                         {activePlayer.photoUrl ? (
-                          <img
-                            src={activePlayer.photoUrl}
-                            alt={activePlayer.name}
-                            style={{ objectPosition: `50% ${activePlayer.photoPosY ?? 22}%` }}
-                            className="w-full h-full object-cover"
-                          />
+                          <>
+                            <img
+                              src={activePlayer.photoUrl}
+                              alt={activePlayer.name}
+                              style={{
+                                objectPosition: `50% ${activePlayer.photoPosY ?? 14}%`,
+                                WebkitMaskImage:
+                                  'radial-gradient(ellipse 84% 92% at 50% 48%, #000 62%, transparent 98%)',
+                                maskImage:
+                                  'radial-gradient(ellipse 84% 92% at 50% 48%, #000 62%, transparent 98%)',
+                              }}
+                              className="w-full h-full object-cover object-top select-none transition-all duration-500"
+                            />
+                            {/* Seamless Studio Floor Fade into #0D0E12 */}
+                            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0D0E12] via-[#0D0E12]/65 to-transparent" />
+                          </>
                         ) : (
-                          <TitansJerseyArt
-                            name={activePlayer.name}
-                            jerseyNumber={activePlayer.jerseyNumber}
-                            accent={meta.accent}
-                            className="w-[265px] h-[265px] sm:w-[290px] sm:h-[290px] drop-shadow-[0_24px_35px_rgba(0,0,0,0.75)]"
-                          />
+                          <div className="w-full h-full flex items-center justify-center pb-8">
+                            <TitansJerseyArt
+                              name={activePlayer.name}
+                              jerseyNumber={activePlayer.jerseyNumber}
+                              accent={meta.accent}
+                              className="w-[300px] h-[300px] sm:w-[330px] sm:h-[330px] drop-shadow-[0_28px_42px_rgba(0,0,0,0.85)]"
+                            />
+                          </div>
                         )}
 
                         {isAdmin && (
                           <label
                             title="Upload player portrait"
-                            className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 h-9 rounded-full bg-[#F4C430] text-[#111113] hover:bg-[#E52534] hover:text-white text-xs font-bold shadow-xl cursor-pointer transition-colors"
+                            className="absolute bottom-4 right-2 z-20 inline-flex items-center gap-1.5 px-3 h-9 rounded-full bg-[#F4C430] text-[#111113] hover:bg-[#E52534] hover:text-white text-xs font-bold shadow-xl cursor-pointer transition-colors"
                           >
                             <Camera className="w-3.5 h-3.5" />
                             <span>Photo</span>
@@ -464,7 +473,7 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
                     </div>
 
                     {/* RIGHT COLUMN: Kohli / Man Utd 3-Column Pro Stat Ledger + Skill Bars */}
-                    <div className="lg:col-span-4 space-y-4 order-3">
+                    <div className="lg:col-span-4 space-y-4 pb-7 order-3">
                       <div className="rounded-2xl bg-[#171920]/95 border border-white/10 p-4 sm:p-5">
                         <div className="flex items-center justify-between pb-3 mb-3.5 border-b border-white/10">
                           <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#9BA2AE]">

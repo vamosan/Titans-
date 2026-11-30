@@ -47,6 +47,8 @@ export const INITIAL_CLUB_DATA: ClubData = {
       bowlingStyle: 'Left-arm Medium',
       isCaptain: true,
       joinedYear: 2022,
+      photoUrl: '/players/ankit-joshi.jpg',
+      photoPosY: 14,
       idPassNumber: 'TT-2026-01',
       knownFor: 'Calm tactical mind & clutch left-arm breakthroughs',
       signatureShotOrBall: 'Inside-out loft over extra cover',
