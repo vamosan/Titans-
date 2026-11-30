@@ -64,7 +64,7 @@ export const AdminStudioModal: React.FC<AdminStudioModalProps> = ({ onOpenAddPla
   const [momTitle, setMomTitle] = useState('');
   const [momCaption, setMomCaption] = useState('');
   const [momYear, setMomYear] = useState('2026');
-  const [momCat, setMomCat] = useState<MediaMoment['category']>('Matchday');
+  const [momCat, setMomCat] = useState<MediaMoment['category']>('Team Photos');
   const [momUrl, setMomUrl] = useState('');
 
   if (!isAdminModalOpen) return null;
@@ -520,9 +520,11 @@ export const AdminStudioModal: React.FC<AdminStudioModalProps> = ({ onOpenAddPla
                     onChange={(e) => setMomCat(e.target.value as MediaMoment['category'])}
                     className="h-10 px-3 rounded-xl bg-[#0d142c] border border-white/15 text-sm"
                   >
+                    <option value="Team Photos">Team Photos</option>
                     <option value="Matchday">Matchday</option>
-                    <option value="Celebration">Celebration</option>
-                    <option value="Practice">Practice</option>
+                    <option value="Celebrations">Celebrations</option>
+                    <option value="Practice & Nets">Practice &amp; Nets</option>
+                    <option value="Tournaments">Tournaments</option>
                     <option value="Off-Field">Off-Field</option>
                   </select>
                   <input

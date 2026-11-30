@@ -95,13 +95,21 @@ export interface ClubAward {
   quote: string;
 }
 
+export type GalleryCategory =
+  | 'Team Photos'
+  | 'Matchday'
+  | 'Celebrations'
+  | 'Practice & Nets'
+  | 'Tournaments'
+  | 'Off-Field';
+
 export interface MediaMoment {
   id: string;
   type: 'photo' | 'video';
   title: string;
   caption: string;
   year: string;
-  category: 'Matchday' | 'Celebration' | 'Practice' | 'Off-Field';
+  category: GalleryCategory;
   url: string;
   thumbnailUrl?: string;
 }

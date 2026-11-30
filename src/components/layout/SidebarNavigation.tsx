@@ -13,11 +13,12 @@ import {
   CheckCircle2,
   Cloud,
   Trophy,
+  Camera,
 } from 'lucide-react';
 import { useClub } from '../../context/ClubContext';
 import { TitansCrest } from '../common/TitansCrest';
 
-const SECTION_IDS = ['intro', 'squad', 'journey', 'matchday', 'contact'] as const;
+const SECTION_IDS = ['intro', 'squad', 'journey', 'matchday', 'gallery', 'contact'] as const;
 
 interface SidebarNavigationProps {
   onOpenFantasy: () => void;
@@ -74,6 +75,7 @@ export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ onOpenFant
     { id: 'squad', label: 'THE SQUAD', href: '#squad', badge: `${data.players.length}` },
     { id: 'journey', label: 'JOURNEY', href: '#journey' },
     { id: 'matchday', label: 'MATCHDAY', href: '#matchday' },
+    { id: 'gallery', label: 'GALLERY', href: '#gallery' },
     { id: 'fantasy', label: 'FANTASY LEAGUE', badge: 'SOON', isFantasy: true },
     { id: 'contact', label: 'CONTACT', href: '#contact' },
   ];
@@ -142,7 +144,7 @@ export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ onOpenFant
                       <span className="w-1.5 h-5 rounded-full bg-[#E52534] -ml-3 mr-0.5 shrink-0" />
                     )}
                     <span
-                      className={`font-display text-[28px] xl:text-[31px] leading-[0.94] tracking-tight truncate ${
+                      className={`font-display text-[25px] xl:text-[28px] leading-[0.94] tracking-tight truncate ${
                         isActive ? 'text-[#111113]' : 'text-[#111113]/85 group-hover:text-[#111113]'
                       }`}
                     >
@@ -156,7 +158,7 @@ export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ onOpenFant
                   </div>
 
                   <span
-                    className={`w-7 h-7 xl:w-8 xl:h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-110 ${
+                    className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-110 ${
                       isActive
                         ? 'bg-[#E52534] text-white shadow-md scale-105'
                         : 'bg-[#111113] text-[#F4C430] group-hover:bg-[#E52534] group-hover:text-white'
@@ -164,6 +166,8 @@ export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ onOpenFant
                   >
                     {item.id === 'squad' ? (
                       <Users className="w-3.5 h-3.5" />
+                    ) : item.id === 'gallery' ? (
+                      <Camera className="w-3.5 h-3.5" />
                     ) : item.isFantasy ? (
                       <Trophy className="w-3.5 h-3.5" />
                     ) : (

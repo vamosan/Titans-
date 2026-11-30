@@ -237,6 +237,27 @@
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
+/* Chunky Gold Horizontal Scrollbar for Squad Roster Strip */
+.titans-hscroll {
+  scrollbar-width: thin;
+  scrollbar-color: #F4C430 #1b1c22;
+}
+.titans-hscroll::-webkit-scrollbar {
+  height: 10px;
+}
+.titans-hscroll::-webkit-scrollbar-track {
+  background: #1b1c22;
+  border-radius: 999px;
+}
+.titans-hscroll::-webkit-scrollbar-thumb {
+  background: #F4C430;
+  border-radius: 999px;
+  border: 2px solid #1b1c22;
+}
+.titans-hscroll::-webkit-scrollbar-thumb:hover {
+  background: #E52534;
+}
+
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
