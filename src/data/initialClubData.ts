@@ -1013,6 +1013,15 @@ export const INITIAL_CLUB_DATA: ClubData = {
 
   moments: [
     {
+      id: 'mom-0',
+      type: 'photo',
+      title: 'TITANS SQUAD · FRANKFURT TROPHY NIGHT',
+      caption: 'Eleven brothers, silverware in hand, and the unmistakable spirit of Titans Cricket Club Frankfurt.',
+      year: '2024',
+      category: 'Team Photos',
+      url: '/team/titans-squad-celebration.jpg',
+    },
+    {
       id: 'mom-1',
       type: 'photo',
       title: 'THE GOLDEN HOUR HUDDLE',

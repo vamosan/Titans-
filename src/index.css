@@ -258,6 +258,69 @@
   background: #E52534;
 }
 
+/* Cinematic Team Photo Showcase Animations */
+@keyframes titans-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-0.7%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+}
+
+@keyframes titans-light-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.45;
+  }
+  55% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes titans-aura-breathe {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+.animate-ken-burns {
+  animation: titans-ken-burns 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-light-sweep {
+  animation: titans-light-sweep 8.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-aura-breathe {
+  animation: titans-aura-breathe 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-light-sweep,
+  .animate-aura-breathe {
+    animation: none !important;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;

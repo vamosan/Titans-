@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useRef } from 'react';
 import {
   SkipForward,
   ArrowRight,
@@ -13,6 +13,9 @@ import {
   Calendar,
   Camera,
   Sparkles,
+  Maximize2,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { useClub } from '../../context/ClubContext';
 import { TitanPlayer } from '../../types/club';
@@ -35,8 +38,59 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
 }) => {
   const { data } = useClub();
   const [storyModalOpen, setStoryModalOpen] = useState(false);
+  const [photoLightboxOpen, setPhotoLightboxOpen] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  // Subtle 3D mouse-tilt + spotlight state for the Real Team Photo Showcase
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 30, hovering: false });
 
   const { club, players } = data;
+
+  // Build dynamic team showcase reel (starts with real uploaded team photos!)
+  const teamShowcasePhotos = useMemo(() => {
+    const realTeamPics = data.moments.filter(
+      (m) =>
+        m.type === 'photo' &&
+        (m.url.startsWith('/team/') ||
+          m.url.startsWith('data:image/') ||
+          (m.category === 'Team Photos' && !m.url.startsWith('/art/')))
+    );
+    if (realTeamPics.length > 0) return realTeamPics;
+    return [
+      {
+        id: 'default-team-1',
+        type: 'photo' as const,
+        title: 'TITANS SQUAD · FRANKFURT TROPHY NIGHT',
+        caption:
+          'Eleven brothers, silverware in hand, and the unmistakable spirit of Titans Cricket Club Frankfurt.',
+        year: '2024',
+        category: 'Team Photos' as const,
+        url: '/team/titans-squad-celebration.jpg',
+      },
+    ];
+  }, [data.moments]);
+
+  const currentTeamPhoto =
+    teamShowcasePhotos[activeSlide % teamShowcasePhotos.length] || teamShowcasePhotos[0];
+
+  const handleTiltMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = cardRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - y) * 5.5,
+      ry: (x - 0.5) * 6.5,
+      gx: Math.round(x * 100),
+      gy: Math.round(y * 100),
+      hovering: true,
+    });
+  };
+
+  const handleTiltLeave = () => {
+    setTilt({ rx: 0, ry: 0, gx: 50, gy: 30, hovering: false });
+  };
 
   const totals = useMemo(() => {
     const wickets = players.reduce((s, p) => s + p.stats.wickets, 0);
@@ -253,7 +307,7 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
                 </button>
               </div>
               <p className="text-xs font-mono text-[#D4D9E2]/75">
-                Tap any headliner above for their dossier, or jump straight to a section below.
+                Tap any headliner above for their dossier, or scroll slightly to meet the real squad ↓
               </p>
             </div>
           </div>
@@ -261,9 +315,168 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
       </section>
 
       {/* =====================================================================
-          SECTION 2: CURATED CLUB PORTAL GRID (Fast 1-Click Navigation!)
+          SECTION 2: CINEMATIC ANIMATED REAL TEAM PHOTO SHOWCASE
           ===================================================================== */}
-      <section className="px-5 sm:px-8 lg:px-12 pt-4 pb-12">
+      <section className="relative px-5 sm:px-8 lg:px-12 pt-2 pb-10">
+        <div className="max-w-[1040px] mx-auto">
+          {/* Header Row */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+            <div>
+              <div className="inline-flex items-center gap-2 font-marker text-lg sm:text-xl text-[#E52534]">
+                <span className="w-2 h-2 rounded-full bg-[#F4C430] animate-ping" />
+                <span>THE REAL SQUAD · FRANKFURT</span>
+              </div>
+              <h2 className="font-display text-[36px] sm:text-[50px] leading-[0.9] text-[#F7F3E8] mt-1">
+                BROTHERHOOD <span className="text-[#F4C430]">IN FULL COLOUR</span>
+              </h2>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('gallery')}
+              className="fc-pill fc-pill-ghost px-4 h-9 text-sm self-start sm:self-auto"
+            >
+              <Camera className="w-4 h-4" />
+              <span>FULL TEAM GALLERY</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {/* 3D Tilt + Floodlight Aura + Seamless Obsidian-Blended Cinematic Frame */}
+          <div className="relative" style={{ perspective: '1200px' }}>
+            {/* Breathing Gold & Crimson Stadium Aura Behind Frame */}
+            <div className="pointer-events-none absolute -inset-3 rounded-[34px] bg-gradient-to-r from-[#F4C430]/22 via-[#E52534]/18 to-[#F4C430]/22 blur-2xl animate-aura-breathe" />
+
+            <div
+              ref={cardRef}
+              onMouseMove={handleTiltMove}
+              onMouseLeave={handleTiltLeave}
+              style={{
+                transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                transition: tilt.hovering
+                  ? 'transform 0.14s ease-out'
+                  : 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+              className="group relative rounded-[28px] overflow-hidden bg-[#0D0E12] border border-white/15 hover:border-[#F4C430]/60 shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
+            >
+              {/* Interactive Cursor Spotlight Border Glow */}
+              <div
+                className="pointer-events-none absolute inset-0 z-30 transition-opacity duration-300"
+                style={{
+                  opacity: tilt.hovering ? 1 : 0,
+                  background: `radial-gradient(480px circle at ${tilt.gx}% ${tilt.gy}%, rgba(244,196,48,0.16), transparent 65%)`,
+                }}
+              />
+
+              {/* Photo Stage with Smooth Ken Burns Drift + Seamless Dark Edge Vignettes */}
+              <div
+                onClick={() => setPhotoLightboxOpen(true)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') setPhotoLightboxOpen(true);
+                }}
+                aria-label="View full team photo"
+                className="relative w-full aspect-[4/3] sm:aspect-[16/11] overflow-hidden cursor-zoom-in"
+              >
+                <img
+                  key={currentTeamPhoto.id}
+                  src={currentTeamPhoto.url}
+                  alt={currentTeamPhoto.title}
+                  className="w-full h-full object-cover object-[50%_46%] animate-ken-burns select-none"
+                />
+
+                {/* Animated Stadium Floodlight Sheen Sweeping Across Dusk Sky */}
+                <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+                  <div className="w-[42%] h-full bg-gradient-to-r from-transparent via-[#F4C430]/18 to-transparent animate-light-sweep" />
+                </div>
+
+                {/* Seamless Obsidian Edge Vignette Blending into #141416 */}
+                <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-[#141416]/75 via-transparent via-35% to-[#0D0E12]/92" />
+                <div className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_88%_82%_at_50%_48%,transparent_58%,rgba(13,14,18,0.72)_100%)]" />
+
+                {/* Top Overlay Pills (Inside Twilight Sky — Zero Face Overlap) */}
+                <div className="absolute top-4 inset-x-4 sm:top-5 sm:inset-x-6 z-20 flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111113]/75 backdrop-blur-md border border-[#F4C430]/40">
+                    <TitansCrest logoUrl={club.logoUrl} size={22} />
+                    <span className="font-mono text-[10.5px] sm:text-xs font-bold uppercase tracking-widest text-[#F4C430]">
+                      TITANS CRICKET CLUB · FRANKFURT
+                    </span>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#111113]/75 backdrop-blur-md border border-white/15 text-[11px] font-mono font-bold text-[#F7F3E8] group-hover:bg-[#F4C430] group-hover:text-[#111113] transition-colors">
+                    <Maximize2 className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">EXPAND</span>
+                  </span>
+                </div>
+
+                {/* Slide Controls (automatically appear as more real team pics are added!) */}
+                {teamShowcasePhotos.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveSlide(
+                          (s) => (s - 1 + teamShowcasePhotos.length) % teamShowcasePhotos.length
+                        );
+                      }}
+                      aria-label="Previous team photo"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#111113]/75 hover:bg-[#F4C430] text-white hover:text-[#111113] border border-white/15 flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveSlide((s) => (s + 1) % teamShowcasePhotos.length);
+                      }}
+                      aria-label="Next team photo"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#111113]/75 hover:bg-[#F4C430] text-white hover:text-[#111113] border border-white/15 flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                  </>
+                )}
+              </div>
+
+              {/* Clean Sleek Caption Bar Below Photo (Never Covers Trophy or Shoes!) */}
+              <div className="relative z-20 bg-[#121318] border-t border-white/10 px-5 sm:px-7 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="px-2 py-0.5 rounded bg-[#E52534] text-white font-marker text-[11px] leading-none">
+                      {currentTeamPhoto.year}
+                    </span>
+                    <span className="font-display text-xl sm:text-2xl text-[#F7F3E8] truncate">
+                      {currentTeamPhoto.title}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#9BA2AE] mt-1 leading-snug">
+                    {currentTeamPhoto.caption}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('squad')}
+                    className="fc-pill fc-pill-gold px-4 h-9 text-sm"
+                  >
+                    <span>MEET ALL {players.length} TITANS</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 3: CURATED CLUB PORTAL GRID (Fast 1-Click Navigation!)
+          ===================================================================== */}
+      <section className="px-5 sm:px-8 lg:px-12 pt-2 pb-12">
         <div className="max-w-[1040px] mx-auto">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             <button
@@ -377,6 +590,39 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
         </div>
       </section>
 
+      {/* FULLSCREEN TEAM PHOTO LIGHTBOX */}
+      {photoLightboxOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={currentTeamPhoto.title}
+          onClick={() => setPhotoLightboxOpen(false)}
+          className="fixed inset-0 z-[110] bg-black/92 backdrop-blur-xl flex items-center justify-center p-4 sm:p-8"
+        >
+          <button
+            type="button"
+            onClick={() => setPhotoLightboxOpen(false)}
+            aria-label="Close Fullscreen Photo"
+            className="absolute top-5 right-5 w-11 h-11 rounded-full bg-[#F4C430] text-[#111113] hover:bg-[#E52534] hover:text-white flex items-center justify-center cursor-pointer transition-colors"
+          >
+            <X className="w-5 h-5 stroke-[2.8]" />
+          </button>
+
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-5xl w-full space-y-3 text-center"
+          >
+            <img
+              src={currentTeamPhoto.url}
+              alt={currentTeamPhoto.title}
+              className="w-full max-h-[82vh] object-contain rounded-2xl border border-white/15 shadow-2xl mx-auto"
+            />
+            <div className="font-display text-2xl text-[#F4C430]">{currentTeamPhoto.title}</div>
+            <p className="text-sm text-[#D4D9E2]">{currentTeamPhoto.caption}</p>
+          </div>
+        </div>
+      )}
+
       {/* ORIGIN STORY MODAL */}
       {storyModalOpen && (
         <div
@@ -402,8 +648,8 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
               <div className="md:col-span-5 relative">
                 <div className="rounded-3xl overflow-hidden border-2 border-[#F4C430]/50 bg-[#111113]">
                   <img
-                    src="/art/titans-huddle.jpg"
-                    alt="Titans Squad Huddle"
+                    src="/team/titans-squad-celebration.jpg"
+                    alt="Titans Squad Celebration"
                     className="w-full h-[250px] sm:h-[300px] object-cover"
                   />
                 </div>
