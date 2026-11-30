@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ClubProvider, useClub } from './context/ClubContext';
 import { SidebarNavigation } from './components/layout/SidebarNavigation';
-import { TitansIntroStory } from './components/hero/TitansIntroStory';
+import { TitansIntroStory, QuickIntent } from './components/hero/TitansIntroStory';
 import { SquadArena } from './components/squad/SquadArena';
 import { PlayerDossierModal } from './components/squad/PlayerDossierModal';
 import { TeamJourneySection } from './components/journey/TeamJourneySection';
@@ -18,6 +18,7 @@ const TitansExperience: React.FC = () => {
   const { data, isAdmin, updatePlayer, addPlayer, deletePlayer } = useClub();
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
   const [fantasyOpen, setFantasyOpen] = useState(false);
+  const [quickIntent, setQuickIntent] = useState<{ type: QuickIntent; seq: number } | null>(null);
   const [editorState, setEditorState] = useState<{
     open: boolean;
     player: TitanPlayer | null;
@@ -45,7 +46,10 @@ const TitansExperience: React.FC = () => {
 
       {/* Main Content Column shifted right on desktop to clear the fixed rail */}
       <main className="lg:pl-[272px] xl:pl-[292px] min-w-0 overflow-x-clip">
-        <TitansIntroStory onSelectPlayer={(p) => setSelectedPlayerId(p.id)} />
+        <TitansIntroStory
+          onSelectPlayer={(p) => setSelectedPlayerId(p.id)}
+          onQuickAction={(type) => setQuickIntent({ type, seq: Date.now() })}
+        />
 
         <SquadArena
           onSelectPlayer={(p) => setSelectedPlayerId(p.id)}
@@ -63,7 +67,7 @@ const TitansExperience: React.FC = () => {
 
         <MomentsVault />
 
-        <JoinAndFooter />
+        <JoinAndFooter quickIntent={quickIntent} />
       </main>
 
       {/* FC88-Style Full Player Dossier Modal */}

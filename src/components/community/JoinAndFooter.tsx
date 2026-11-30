@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Send,
   CheckCircle2,
@@ -10,10 +10,16 @@ import {
 } from 'lucide-react';
 import { useClub } from '../../context/ClubContext';
 import { TitansCrest } from '../common/TitansCrest';
+import { QuickIntent } from '../hero/TitansIntroStory';
 
-export const JoinAndFooter: React.FC = () => {
+interface JoinAndFooterProps {
+  quickIntent?: { type: QuickIntent; seq: number } | null;
+}
+
+export const JoinAndFooter: React.FC<JoinAndFooterProps> = ({ quickIntent }) => {
   const { data } = useClub();
   const [copiedShare, setCopiedShare] = useState(false);
+  const nameInputRef = useRef<HTMLInputElement | null>(null);
 
   const [name, setName] = useState('');
   const [role, setRole] = useState('');
@@ -21,6 +27,27 @@ export const JoinAndFooter: React.FC = () => {
   const [objective, setObjective] = useState('');
   const [contact, setContact] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (!quickIntent) return;
+    setSubmitted(false);
+    if (quickIntent.type === 'trial') {
+      setRole('cricketer looking for a club');
+      setLocation('Frankfurt');
+      setObjective('join Saturday morning nets & trial for Titans');
+    } else if (quickIntent.type === 'friendly') {
+      setRole('club captain / match organizer');
+      setLocation('Rhein-Main');
+      setObjective('book a Sunday T20 friendly match against Titans');
+    } else if (quickIntent.type === 'sponsor') {
+      setRole('local brand / sponsor');
+      setLocation('Frankfurt');
+      setObjective('explore sponsoring Titans for the upcoming season');
+    }
+    const el = document.getElementById('join');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => nameInputRef.current?.focus(), 450);
+  }, [quickIntent]);
 
   const [alertEmail, setAlertEmail] = useState('');
   const [alertJoined, setAlertJoined] = useState(false);
@@ -165,6 +192,7 @@ export const JoinAndFooter: React.FC = () => {
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-4">
                 <span>Hello, my name is</span>
                 <input
+                  ref={nameInputRef}
                   required
                   type="text"
                   value={name}

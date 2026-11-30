@@ -28,6 +28,7 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
   const [roleFilter, setRoleFilter] = useState<RoleFilter>('all');
   const [sortMode, setSortMode] = useState<SortMode>('mvp');
   const [search, setSearch] = useState('');
+  const [showAllSquad, setShowAllSquad] = useState(false);
 
   const filteredPlayers = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -217,7 +218,7 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
           </div>
         </div>
 
-        {/* Squad Grid */}
+        {/* Squad Grid (Shows top 6 by default to keep page height crisp; 1-click expands all 22) */}
         {filteredPlayers.length === 0 ? (
           <div className="rounded-3xl bg-[#1C1D22] border border-white/12 p-12 text-center">
             <Users className="w-10 h-10 text-[#9BA2AE] mx-auto mb-3" />
@@ -233,17 +234,39 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredPlayers.map((player) => (
-              <PlayerTradingCard
-                key={player.id}
-                player={player}
-                onSelect={onSelectPlayer}
-                isAdmin={isAdmin}
-                onQuickPhotoUpload={handleQuickPhotoUpload}
-              />
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {(showAllSquad || roleFilter !== 'all' || search.trim() !== ''
+                ? filteredPlayers
+                : filteredPlayers.slice(0, 6)
+              ).map((player) => (
+                <PlayerTradingCard
+                  key={player.id}
+                  player={player}
+                  onSelect={onSelectPlayer}
+                  isAdmin={isAdmin}
+                  onQuickPhotoUpload={handleQuickPhotoUpload}
+                />
+              ))}
+            </div>
+
+            {roleFilter === 'all' && search.trim() === '' && filteredPlayers.length > 6 && (
+              <div className="mt-8 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAllSquad((v) => !v)}
+                  className="fc-pill fc-pill-gold px-7 h-12 text-lg shadow-[0_12px_30px_rgba(244,196,48,0.22)]"
+                >
+                  <Users className="w-5 h-5" />
+                  <span>
+                    {showAllSquad
+                      ? 'SHOW TOP 6 TITANS'
+                      : `VIEW ALL ${filteredPlayers.length} TITANS (+${filteredPlayers.length - 6} MORE)`}
+                  </span>
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </section>

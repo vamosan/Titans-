@@ -1,15 +1,32 @@
 import React, { useMemo, useState } from 'react';
-import { SkipForward, ArrowRight, X, Crown, Flame, Shield, HelpCircle } from 'lucide-react';
+import {
+  SkipForward,
+  ArrowRight,
+  X,
+  Crown,
+  Flame,
+  Shield,
+  HelpCircle,
+  Users,
+  Swords,
+  Handshake,
+} from 'lucide-react';
 import { useClub } from '../../context/ClubContext';
 import { TitanPlayer } from '../../types/club';
 import { TitansCrest } from '../common/TitansCrest';
 import { TitansJerseyArt } from '../squad/TitansJerseyArt';
 
+export type QuickIntent = 'trial' | 'friendly' | 'sponsor';
+
 interface TitansIntroStoryProps {
   onSelectPlayer: (player: TitanPlayer) => void;
+  onQuickAction: (intent: QuickIntent) => void;
 }
 
-export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({ onSelectPlayer }) => {
+export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
+  onSelectPlayer,
+  onQuickAction,
+}) => {
   const { data } = useClub();
   const [storyModalOpen, setStoryModalOpen] = useState(false);
 
@@ -97,17 +114,18 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({ onSelectPlay
             <span className="vertical-text">↓ Scroll to see more…</span>
           </div>
 
-          {/* Monumental Numeral + Stacked Display Headline */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-7">
-            <div className="font-display text-[132px] sm:text-[180px] xl:text-[212px] leading-[0.82] text-[#F7F3E8] tracking-tighter drop-shadow-[0_14px_34px_rgba(0,0,0,0.65)] select-none">
+          {/* Monumental Semantic H1 Lockup (SEO-friendly for "Cricket Club Frankfurt") */}
+          <h1 className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-7">
+            <span className="font-display text-[132px] sm:text-[180px] xl:text-[212px] leading-[0.82] text-[#F7F3E8] tracking-tighter drop-shadow-[0_14px_34px_rgba(0,0,0,0.65)] select-none">
               {players.length}
-            </div>
-            <div className="font-display text-[48px] sm:text-[66px] xl:text-[82px] leading-[0.88] text-[#F7F3E8] drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)]">
-              <div>TITANS</div>
-              <div>ONE CLUB</div>
-              <div className="text-[#F4C430]">FRANKFURT</div>
-            </div>
-          </div>
+            </span>
+            <span className="font-display text-[48px] sm:text-[66px] xl:text-[82px] leading-[0.88] text-[#F7F3E8] drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)]">
+              <span className="block">TITANS</span>
+              <span className="block">ONE CLUB</span>
+              <span className="block text-[#F4C430]">FRANKFURT</span>
+            </span>
+            <span className="sr-only"> — Cricket Club in Frankfurt, Germany</span>
+          </h1>
 
           {/* Beloved Signature Club Manifesto Line */}
           <p className="mt-6 text-base sm:text-lg text-[#F7F3E8]/90 max-w-2xl leading-relaxed border-l-4 border-[#F4C430] pl-4">
@@ -115,6 +133,43 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({ onSelectPlay
             Fearless chases, lethal death spells, and {players.length} characters who turn every Sunday
             into stadium night.
           </p>
+
+          {/* Above-the-Fold "New here?" Quick-Action Bar (Trials · Friendlies · Sponsors) */}
+          <div className="mt-6 rounded-2xl bg-[#191A20]/90 backdrop-blur-md border border-white/15 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <span className="font-marker text-base sm:text-lg text-[#F4C430]">NEW HERE?</span>
+              <span className="hidden sm:inline text-xs font-mono text-[#9BA2AE]">
+                Jump straight in:
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onQuickAction('trial')}
+                className="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-xl bg-[#F4C430] hover:bg-[#ffd34d] text-[#111113] font-marker text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
+              >
+                <Users className="w-3.5 h-3.5" />
+                <span>TRIALS &amp; NETS</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onQuickAction('friendly')}
+                className="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-xl bg-[#E52534] hover:bg-[#f43645] text-white font-marker text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
+              >
+                <Swords className="w-3.5 h-3.5" />
+                <span>BOOK A FRIENDLY</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onQuickAction('sponsor')}
+                className="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-xl bg-[#121318] hover:bg-[#23252d] text-[#F7F3E8] border border-white/15 hover:border-[#F4C430] font-marker text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
+              >
+                <Handshake className="w-3.5 h-3.5 text-[#F4C430]" />
+                <span>SPONSORS</span>
+              </button>
+            </div>
+          </div>
 
           {/* Spaced Headliner Jersey Cards (ZERO overlap clipping!) + Pitch */}
           <div className="mt-9 sm:mt-11 grid lg:grid-cols-12 gap-7 items-center">

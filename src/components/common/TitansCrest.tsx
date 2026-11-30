@@ -7,14 +7,20 @@ interface TitansCrestProps {
 }
 
 export const TitansCrest: React.FC<TitansCrestProps> = ({
-  logoUrl = '/titans-logo.png',
+  logoUrl = '/titans-logo.svg',
   size = 96,
   className = '',
 }) => {
+  // Automatically upgrade legacy raster default to crisp retina vector SVG
+  const resolvedSrc =
+    !logoUrl || logoUrl === '/titans-logo.png' ? '/titans-logo.svg' : logoUrl;
+
   return (
     <img
-      src={logoUrl || '/titans-logo.png'}
+      src={resolvedSrc}
       alt="Titans Cricket Club Crest"
+      width={size}
+      height={size}
       style={{ width: size, height: size }}
       className={`object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)] hover-wiggle select-none ${className}`}
     />
