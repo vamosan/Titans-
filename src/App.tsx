@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { ClubProvider, useClub } from './context/ClubContext';
-import { SidebarNavigation } from './components/layout/SidebarNavigation';
+import { SidebarNavigation, NavSection } from './components/layout/SidebarNavigation';
 import { TitansIntroStory, QuickIntent } from './components/hero/TitansIntroStory';
 import { SquadArena } from './components/squad/SquadArena';
 import { PlayerDossierModal } from './components/squad/PlayerDossierModal';
@@ -14,8 +15,31 @@ import { PlayerEditorModal } from './components/admin/PlayerEditorModal';
 import { FantasyComingSoonModal } from './components/fantasy/FantasyComingSoonModal';
 import { TitanPlayer } from './types/club';
 
+const VALID_SECTIONS: NavSection[] = [
+  'intro',
+  'squad',
+  'stats',
+  'journey',
+  'matchday',
+  'gallery',
+  'contact',
+];
+
+function parseHashToSection(hash: string): NavSection {
+  const clean = hash.replace(/^#/, '').trim().toLowerCase();
+  if (clean === 'join') return 'contact';
+  if (clean === 'honor-roll' || clean === 'leaderboards') return 'stats';
+  if (VALID_SECTIONS.includes(clean as NavSection)) {
+    return clean as NavSection;
+  }
+  return 'intro';
+}
+
 const TitansExperience: React.FC = () => {
   const { data, isAdmin, updatePlayer, addPlayer, deletePlayer } = useClub();
+  const [activeSection, setActiveSection] = useState<NavSection>(() =>
+    parseHashToSection(window.location.hash)
+  );
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
   const [fantasyOpen, setFantasyOpen] = useState(false);
   const [quickIntent, setQuickIntent] = useState<{ type: QuickIntent; seq: number } | null>(null);
@@ -23,6 +47,31 @@ const TitansExperience: React.FC = () => {
     open: boolean;
     player: TitanPlayer | null;
   }>({ open: false, player: null });
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setActiveSection(parseHashToSection(window.location.hash));
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const navigateSection = useCallback((section: NavSection) => {
+    setActiveSection(section);
+    if (window.location.hash !== `#${section}`) {
+      window.history.pushState(null, '', `#${section}`);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleQuickAction = useCallback(
+    (type: QuickIntent) => {
+      setQuickIntent({ type, seq: Date.now() });
+      navigateSection('contact');
+    },
+    [navigateSection]
+  );
 
   const selectedPlayer =
     data.players.find((p) => p.id === selectedPlayerId) || null;
@@ -40,34 +89,99 @@ const TitansExperience: React.FC = () => {
     data.players.reduce((max, p) => Math.max(max, p.jerseyNumber), 0) + 1;
 
   return (
-    <div className="min-h-screen chalk-grain text-[#F7F3E8]">
+    <div className="min-h-screen chalk-grain text-[#F7F3E8] flex flex-col">
       {/* Persistent Championship Gold Left Sidebar (Desktop) + Top Live Ticker + Mobile Drawer */}
-      <SidebarNavigation onOpenFantasy={() => setFantasyOpen(true)} />
+      <SidebarNavigation
+        activeSection={activeSection}
+        onSelectSection={navigateSection}
+        onOpenFantasy={() => setFantasyOpen(true)}
+      />
 
-      {/* Main Content Column shifted right on desktop to clear the fixed rail */}
-      <main className="lg:pl-[272px] xl:pl-[292px] min-w-0 overflow-x-clip">
-        <TitansIntroStory
-          onSelectPlayer={(p) => setSelectedPlayerId(p.id)}
-          onQuickAction={(type) => setQuickIntent({ type, seq: Date.now() })}
-        />
+      {/* Main Content Column — Focused Single Curated Section View */}
+      <main className="lg:pl-[272px] xl:pl-[292px] min-w-0 overflow-x-clip flex-1 flex flex-col justify-between">
+        <div key={activeSection} className="flex-1">
+          {activeSection === 'intro' && (
+            <TitansIntroStory
+              onSelectPlayer={(p) => setSelectedPlayerId(p.id)}
+              onQuickAction={handleQuickAction}
+              onNavigate={navigateSection}
+            />
+          )}
 
-        <SquadArena
-          onSelectPlayer={(p) => setSelectedPlayerId(p.id)}
-          onAddNewPlayer={() => setEditorState({ open: true, player: null })}
-        />
+          {activeSection === 'squad' && (
+            <SquadArena
+              onSelectPlayer={(p) => setSelectedPlayerId(p.id)}
+              onAddNewPlayer={() => setEditorState({ open: true, player: null })}
+            />
+          )}
 
-        <TeamJourneySection onSelectPlayerByName={handleSelectPlayerByName} />
+          {activeSection === 'stats' && (
+            <HonorRollAndStats
+              onSelectPlayer={(p) => setSelectedPlayerId(p.id)}
+              onSelectPlayerByName={handleSelectPlayerByName}
+            />
+          )}
 
-        <HonorRollAndStats
-          onSelectPlayer={(p) => setSelectedPlayerId(p.id)}
-          onSelectPlayerByName={handleSelectPlayerByName}
-        />
+          {activeSection === 'journey' && (
+            <TeamJourneySection onSelectPlayerByName={handleSelectPlayerByName} />
+          )}
 
-        <MatchdayHub />
+          {activeSection === 'matchday' && <MatchdayHub />}
 
-        <MomentsVault />
+          {activeSection === 'gallery' && <MomentsVault />}
 
-        <JoinAndFooter quickIntent={quickIntent} />
+          {activeSection === 'contact' && <JoinAndFooter quickIntent={quickIntent} />}
+        </div>
+
+        {/* Sleek Compact Club Footer Strip on every non-Contact view */}
+        {activeSection !== 'contact' && (
+          <footer className="px-5 sm:px-8 lg:px-12 py-7 border-t border-white/10 bg-[#101115]/90">
+            <div className="max-w-[1060px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 text-xs font-mono text-[#9BA2AE]">
+                <span className="font-display text-lg tracking-wider text-[#F4C430]">TITANS</span>
+                <span>Frankfurt · Est. {data.club.establishedYear}</span>
+                <span className="hidden sm:inline">·</span>
+                <button
+                  type="button"
+                  onClick={() => navigateSection('squad')}
+                  className="hover:text-[#F4C430] transition-colors cursor-pointer"
+                >
+                  Squad
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigateSection('stats')}
+                  className="hover:text-[#F4C430] transition-colors cursor-pointer"
+                >
+                  Stats
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigateSection('matchday')}
+                  className="hover:text-[#F4C430] transition-colors cursor-pointer"
+                >
+                  Matchday
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigateSection('gallery')}
+                  className="hover:text-[#F4C430] transition-colors cursor-pointer"
+                >
+                  Gallery
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => navigateSection('contact')}
+                className="fc-pill fc-pill-gold px-4 h-9 text-sm shrink-0"
+              >
+                <span>JOIN / CONTACT TITANS</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </footer>
+        )}
       </main>
 
       {/* FC88-Style Full Player Dossier Modal */}

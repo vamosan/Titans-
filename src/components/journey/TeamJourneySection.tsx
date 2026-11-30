@@ -42,13 +42,8 @@ export const TeamJourneySection: React.FC<TeamJourneySectionProps> = ({
   };
 
   return (
-    <section id="journey" className="relative px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
+    <section id="journey" className="relative px-5 sm:px-8 lg:px-12 pt-28 lg:pt-16 pb-14">
       <div className="max-w-[1040px] mx-auto">
-        <div className="flex items-center gap-3 mb-10">
-          <Scissors className="w-5 h-5 text-[#9BA2AE] shrink-0" />
-          <div className="dashed-chalk flex-1" />
-        </div>
-
         {/* Asymmetric 2-Column Overview */}
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-16">
           <div className="lg:col-span-6">
@@ -266,14 +261,56 @@ export const TeamJourneySection: React.FC<TeamJourneySectionProps> = ({
           })}
         </div>
 
-        {/* Inspiring Friendly Editorial Interlude */}
-        <div className="mt-14 rounded-3xl bg-gradient-to-r from-[#1C1D22] via-[#191A20] to-[#1C1D22] border border-[#F4C430]/30 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-4">
-          <div className="font-marker text-4xl text-[#E52534] leading-none shrink-0">“</div>
-          <p className="text-base sm:text-lg text-[#F7F3E8]/90 leading-relaxed font-medium">
-            Scorecards fade and trophies collect dust — what stays forever are the laughs in the
-            huddle, the post-match chai debates, and the teammates who have your back in the 20th
-            over.
-          </p>
+        {/* Club Manifesto (Curated from Intro into Journey) */}
+        <div className="mt-14 rounded-3xl bg-[#191A20] border border-white/12 p-6 sm:p-9 space-y-6">
+          <div className="space-y-2">
+            <div className="relative inline-block">
+              <p className="font-marker text-2xl sm:text-3xl text-[#E52534] leading-tight -rotate-1">
+                “ISN’T IT JUST A SUNDAY CLUB TEAM?”
+              </p>
+              <svg
+                className="absolute inset-0 w-full h-full pointer-events-none"
+                viewBox="0 0 420 50"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M4 27 Q210 17 416 24"
+                  stroke="#F7F3E8"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+              </svg>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="font-marker text-base text-[#D4D9E2]">♪ *DEAD BALL*</span>
+              <span className="font-marker text-3xl sm:text-4xl text-[#E52534] -rotate-2">
+                NO. WAY.
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-10">
+            <div className="font-display text-[48px] sm:text-[68px] leading-[0.88] text-[#F7F3E8] shrink-0">
+              TITANS ARE
+            </div>
+            <div className="font-display text-[36px] sm:text-[50px] leading-[0.9] select-none">
+              <div className="text-[#F7F3E8]/35">OUR COLOURS</div>
+              <div className="text-[#F7F3E8]/65">MEMORIES</div>
+              <div className="text-[#F4C430]">BROTHERHOOD</div>
+              <div className="text-[#F7F3E8]/65">&gt; 20 OVERS</div>
+              <div className="text-[#F7F3E8]/35">FOREVER</div>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-dashed border-white/15 flex flex-col sm:flex-row sm:items-center gap-3">
+            <div className="font-marker text-3xl text-[#E52534] leading-none shrink-0">“</div>
+            <p className="text-sm sm:text-base text-[#F7F3E8]/85 leading-relaxed font-medium">
+              Scorecards fade and trophies collect dust — what stays forever are the laughs in the
+              huddle, the post-match chai debates, and the teammates who have your back in the 20th
+              over.
+            </p>
+          </div>
         </div>
       </div>
     </section>

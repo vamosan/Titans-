@@ -5,7 +5,6 @@ import {
   Trash2,
   ChevronLeft,
   ChevronRight,
-  Scissors,
   Upload,
   Camera,
   ImagePlus,
@@ -98,13 +97,8 @@ export const MomentsVault: React.FC = () => {
   };
 
   return (
-    <section id="gallery" className="relative px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
+    <section id="gallery" className="relative px-5 sm:px-8 lg:px-12 pt-28 lg:pt-16 pb-14">
       <div className="max-w-[1060px] mx-auto">
-        <div className="flex items-center gap-3 mb-9">
-          <Scissors className="w-5 h-5 text-[#9BA2AE] shrink-0" />
-          <div className="dashed-chalk flex-1" />
-        </div>
-
         {/* Gallery Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-7">
           <div>

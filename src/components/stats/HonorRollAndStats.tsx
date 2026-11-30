@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Trophy, Flame, Zap, Shield, Award, ArrowUpRight, Scissors } from 'lucide-react';
+import { Trophy, Flame, Zap, Shield, Award, ArrowUpRight } from 'lucide-react';
 import { useClub } from '../../context/ClubContext';
 import { TitanPlayer } from '../../types/club';
 
@@ -81,12 +81,89 @@ export const HonorRollAndStats: React.FC<HonorRollAndStatsProps> = ({
 
   const maxVal = leaderboard[0]?.value || 1;
 
+  const totals = useMemo(() => {
+    const wickets = data.players.reduce((s, p) => s + p.stats.wickets, 0);
+    const sixes = data.players.reduce((s, p) => s + p.stats.sixes, 0);
+    const catches = data.players.reduce((s, p) => s + p.stats.catches, 0);
+    return { wickets, sixes, catches };
+  }, [data.players]);
+
   return (
-    <section id="honor-roll" className="relative px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
-      <div className="max-w-[1040px] mx-auto space-y-10">
-        <div className="flex items-center gap-3">
-          <Scissors className="w-5 h-5 text-[#8E95A0] shrink-0" />
-          <div className="dashed-chalk flex-1" />
+    <section id="stats" className="relative px-5 sm:px-8 lg:px-12 pt-28 lg:pt-16 pb-14">
+      <div className="max-w-[1060px] mx-auto space-y-10">
+        {/* 2026 Season Firepower Snapshot (Curated from Intro into Stats) */}
+        <div className="rounded-3xl bg-[#191A20] border border-white/12 p-5 sm:p-7 grid lg:grid-cols-12 gap-7 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#121318] border border-white/12 font-mono text-[11px] font-bold uppercase tracking-widest text-[#F4C430]">
+              <Flame className="w-3.5 h-3.5 text-[#E52534]" />
+              2026 Ruchi Masters T20 · Season Firepower
+            </div>
+
+            <div className="flex flex-wrap items-end gap-4">
+              <div className="inline-flex items-end gap-1.5">
+                <span className="font-display text-[92px] sm:text-[124px] leading-[0.82] text-[#F7F3E8] select-none">
+                  {data.club.seasonRecord.runsScored}
+                </span>
+                <svg
+                  width="40"
+                  height="56"
+                  viewBox="0 0 60 84"
+                  fill="none"
+                  className="animate-flame mb-1.5 shrink-0"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M30 4C35 20 52 28 52 48C52 66 42 78 29 78C16 78 6 67 6 51C6 39 14 31 19 25C18 34 23 39 27 40C24 27 25 14 30 4Z"
+                    fill="#E52534"
+                  />
+                  <path
+                    d="M31 35C34 44 42 48 42 58C42 66 36 72 29 72C22 72 17 66 17 58C17 51 22 46 26 43C26 48 28 51 31 35Z"
+                    fill="#F4C430"
+                  />
+                </svg>
+              </div>
+
+              <div className="pb-1">
+                <div className="font-display text-[30px] sm:text-[40px] leading-[0.9] text-[#F7F3E8]">
+                  RUNS &amp; {totals.wickets} WICKETS
+                </div>
+                <span className="font-marker text-xl sm:text-2xl text-[#E52534] crimson-wave -rotate-1 inline-block mt-1">
+                  PURE FIREPOWER!!
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2 text-xs font-mono font-bold">
+              <span className="px-3 py-1.5 rounded-xl bg-[#121318] border border-white/12 text-[#F4C430]">
+                {totals.sixes} SIXES SMASHED
+              </span>
+              <span className="px-3 py-1.5 rounded-xl bg-[#121318] border border-white/12 text-[#F7F3E8]">
+                {totals.catches} CATCHES HELD
+              </span>
+              <span className="px-3 py-1.5 rounded-xl bg-[#121318] border border-white/12 text-[#D4D9E2]">
+                NRR {data.club.seasonRecord.nrr}
+              </span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="relative rounded-2xl overflow-hidden border-2 border-[#F4C430]/40 shadow-[0_18px_45px_rgba(0,0,0,0.6)] group">
+              <img
+                src="/art/titans-bowler.jpg"
+                alt="Titans fast bowler shattering stumps under floodlights"
+                className="w-full h-[200px] sm:h-[225px] object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#141416] via-transparent to-transparent" />
+              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span className="px-2.5 py-1 rounded-lg bg-[#E52534] text-white font-marker text-xs -rotate-1">
+                  THE PACE CARTEL · 14 WICKETS
+                </span>
+                <span className="font-mono text-[11px] font-bold text-[#F4C430] bg-[#141416]/85 px-2.5 py-1 rounded-lg">
+                  ECON 4.57
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Dressing Room Honor Roll */}

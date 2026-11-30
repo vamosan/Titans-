@@ -14,44 +14,37 @@ import {
   Cloud,
   Trophy,
   Camera,
+  BarChart3,
 } from 'lucide-react';
 import { useClub } from '../../context/ClubContext';
 import { TitansCrest } from '../common/TitansCrest';
 
-const SECTION_IDS = ['intro', 'squad', 'journey', 'matchday', 'gallery', 'contact'] as const;
+export type NavSection =
+  | 'intro'
+  | 'squad'
+  | 'stats'
+  | 'journey'
+  | 'matchday'
+  | 'gallery'
+  | 'contact';
 
 interface SidebarNavigationProps {
+  activeSection: NavSection;
+  onSelectSection: (section: NavSection) => void;
   onOpenFantasy: () => void;
 }
 
-export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ onOpenFantasy }) => {
+export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({
+  activeSection,
+  onSelectSection,
+  onOpenFantasy,
+}) => {
   const { data, isAdmin, syncStatus, openAdminModal } = useClub();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>('intro');
 
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 36);
-
-      // If near bottom of page, highlight Contact cleanly
-      if (window.innerHeight + y >= document.documentElement.scrollHeight - 140) {
-        setActiveSection('contact');
-        return;
-      }
-
-      const probe = y + window.innerHeight * 0.32;
-      let current = 'intro';
-      for (const id of SECTION_IDS) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= probe) {
-          current = id;
-        }
-      }
-      setActiveSection(current);
-    };
-
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -65,19 +58,19 @@ export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ onOpenFant
   }, [mobileOpen]);
 
   const navItems: {
-    id: string;
+    id: NavSection | 'fantasy';
     label: string;
-    href?: string;
     badge?: string;
     isFantasy?: boolean;
   }[] = [
-    { id: 'intro', label: 'INTRO', href: '#intro' },
-    { id: 'squad', label: 'THE SQUAD', href: '#squad', badge: `${data.players.length}` },
-    { id: 'journey', label: 'JOURNEY', href: '#journey' },
-    { id: 'matchday', label: 'MATCHDAY', href: '#matchday' },
-    { id: 'gallery', label: 'GALLERY', href: '#gallery' },
+    { id: 'intro', label: 'INTRO' },
+    { id: 'squad', label: 'THE SQUAD', badge: `${data.players.length}` },
+    { id: 'stats', label: 'STATS' },
+    { id: 'journey', label: 'JOURNEY' },
+    { id: 'matchday', label: 'MATCHDAY' },
+    { id: 'gallery', label: 'GALLERY' },
     { id: 'fantasy', label: 'FANTASY LEAGUE', badge: 'SOON', isFantasy: true },
-    { id: 'contact', label: 'CONTACT', href: '#contact' },
+    { id: 'contact', label: 'CONTACT' },
   ];
 
   const tickerItems = [
@@ -88,6 +81,19 @@ export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ onOpenFant
     'SRIHARI NANDAMURI · 148.0 SR & 4.25 ECON ALL-ROUND IMPACT',
     'TITANS CRICKET CLUB · FRANKFURT · EST. 2022',
   ];
+
+  const handleNavClick = (section: NavSection) => {
+    setMobileOpen(false);
+    onSelectSection(section);
+  };
+
+  const renderIcon = (id: NavSection | 'fantasy', isFantasy?: boolean) => {
+    if (id === 'squad') return <Users className="w-3.5 h-3.5" />;
+    if (id === 'stats') return <BarChart3 className="w-3.5 h-3.5" />;
+    if (id === 'gallery') return <Camera className="w-3.5 h-3.5" />;
+    if (isFantasy) return <Trophy className="w-3.5 h-3.5" />;
+    return <ArrowRight className="w-3.5 h-3.5" />;
+  };
 
   return (
     <>
@@ -121,83 +127,71 @@ export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ onOpenFant
       {/* DESKTOP FIXED LEFT CHAMPIONSHIP GOLD SIDEBAR */}
       <aside className="hidden lg:flex fixed top-0 left-0 bottom-0 w-[272px] xl:w-[292px] bg-[#F4C430] text-[#111113] z-40 flex-col justify-between px-6 pt-12 pb-5 overflow-y-auto no-scrollbar select-none shadow-[8px_0_32px_rgba(0,0,0,0.45)]">
         <div>
-          <a href="#intro" className="flex items-center gap-3 mb-6 group" aria-label="Titans Home">
-            <TitansCrest logoUrl={data.club.logoUrl} size={78} />
+          <button
+            type="button"
+            onClick={() => handleNavClick('intro')}
+            className="flex items-center gap-3 mb-5 group text-left cursor-pointer"
+            aria-label="Titans Home"
+          >
+            <TitansCrest logoUrl={data.club.logoUrl} size={74} />
             <div className="leading-none">
               <div className="font-marker text-sm text-[#E52534] -rotate-2">THIS IS</div>
-              <div className="font-display text-[36px] leading-[0.86] text-[#111113]">
+              <div className="font-display text-[34px] leading-[0.86] text-[#111113]">
                 TITANS
               </div>
               <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#111113]/65 mt-1">
                 EST. {data.club.establishedYear} · FFM
               </div>
             </div>
-          </a>
+          </button>
 
           <nav className="mt-1" aria-label="Main Navigation">
             {navItems.map((item, idx) => {
-              const isActive = activeSection === item.id;
-              const inner = (
-                <>
-                  <div className="relative flex items-center gap-2 min-w-0">
-                    {isActive && (
-                      <span className="w-1.5 h-5 rounded-full bg-[#E52534] -ml-3 mr-0.5 shrink-0" />
-                    )}
-                    <span
-                      className={`font-display text-[25px] xl:text-[28px] leading-[0.94] tracking-tight truncate ${
-                        isActive ? 'text-[#111113]' : 'text-[#111113]/85 group-hover:text-[#111113]'
-                      }`}
-                    >
-                      {item.label}
-                    </span>
-                    {item.badge && (
-                      <span className="font-marker text-[10px] -rotate-12 bg-[#E52534] text-white px-1.5 py-0.5 rounded-md leading-none shrink-0">
-                        {item.badge}
-                      </span>
-                    )}
-                  </div>
-
-                  <span
-                    className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-110 ${
-                      isActive
-                        ? 'bg-[#E52534] text-white shadow-md scale-105'
-                        : 'bg-[#111113] text-[#F4C430] group-hover:bg-[#E52534] group-hover:text-white'
-                    }`}
-                  >
-                    {item.id === 'squad' ? (
-                      <Users className="w-3.5 h-3.5" />
-                    ) : item.id === 'gallery' ? (
-                      <Camera className="w-3.5 h-3.5" />
-                    ) : item.isFantasy ? (
-                      <Trophy className="w-3.5 h-3.5" />
-                    ) : (
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    )}
-                  </span>
-                </>
-              );
-
+              const isActive = !item.isFantasy && activeSection === item.id;
               return (
                 <div key={item.id}>
                   {idx > 0 && <div className="dashed-sidebar my-0.5" />}
-                  {item.isFantasy ? (
-                    <button
-                      type="button"
-                      onClick={onOpenFantasy}
-                      className="w-full text-left group flex items-center justify-between py-2 text-[#111113] transition-transform duration-200 hover:translate-x-1 cursor-pointer"
-                    >
-                      {inner}
-                    </button>
-                  ) : (
-                    <a
-                      href={item.href}
-                      className={`group flex items-center justify-between py-2 text-[#111113] transition-transform duration-200 ${
-                        isActive ? 'translate-x-1' : 'hover:translate-x-1'
+                  <button
+                    type="button"
+                    onClick={() =>
+                      item.isFantasy
+                        ? onOpenFantasy()
+                        : handleNavClick(item.id as NavSection)
+                    }
+                    className={`w-full text-left group flex items-center justify-between py-1.5 text-[#111113] transition-transform duration-200 cursor-pointer ${
+                      isActive ? 'translate-x-1' : 'hover:translate-x-1'
+                    }`}
+                  >
+                    <div className="relative flex items-center gap-2 min-w-0">
+                      {isActive && (
+                        <span className="w-1.5 h-5 rounded-full bg-[#E52534] -ml-3 mr-0.5 shrink-0" />
+                      )}
+                      <span
+                        className={`font-display text-[23px] xl:text-[26px] leading-[0.94] tracking-tight truncate ${
+                          isActive
+                            ? 'text-[#111113]'
+                            : 'text-[#111113]/82 group-hover:text-[#111113]'
+                        }`}
+                      >
+                        {item.label}
+                      </span>
+                      {item.badge && (
+                        <span className="font-marker text-[10px] -rotate-12 bg-[#E52534] text-white px-1.5 py-0.5 rounded-md leading-none shrink-0">
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
+
+                    <span
+                      className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-110 ${
+                        isActive
+                          ? 'bg-[#E52534] text-white shadow-md scale-105'
+                          : 'bg-[#111113] text-[#F4C430] group-hover:bg-[#E52534] group-hover:text-white'
                       }`}
                     >
-                      {inner}
-                    </a>
-                  )}
+                      {renderIcon(item.id, item.isFantasy)}
+                    </span>
+                  </button>
                 </div>
               );
             })}
@@ -205,11 +199,11 @@ export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ onOpenFant
         </div>
 
         {/* Bottom Stacked CTAs + Socials */}
-        <div className="pt-5 space-y-3.5">
+        <div className="pt-4 space-y-3">
           <div className="space-y-2">
             <button
               onClick={openAdminModal}
-              className="fc-pill fc-pill-dark w-full h-11 px-4 text-[17px]"
+              className="fc-pill fc-pill-dark w-full h-10 px-4 text-[16px]"
             >
               {isAdmin ? (
                 <>
@@ -225,13 +219,14 @@ export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ onOpenFant
               )}
             </button>
 
-            <a
-              href="#join"
-              className="fc-pill fc-pill-ivory w-full h-11 px-4 text-[17px] border border-[#111113]/15"
+            <button
+              type="button"
+              onClick={() => handleNavClick('contact')}
+              className="fc-pill fc-pill-ivory w-full h-10 px-4 text-[16px] border border-[#111113]/15"
             >
               <CheckCircle2 className="w-4 h-4 text-[#E52534]" />
               <span>JOIN THE TITANS</span>
-            </a>
+            </button>
 
             <p className="text-center text-[11px] font-bold text-[#111113]/75 tracking-tight">
               and chase big totals in Frankfurt!
@@ -279,7 +274,11 @@ export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ onOpenFant
           scrolled ? 'top-0' : 'top-9'
         }`}
       >
-        <a href="#intro" className="inline-flex items-center gap-2.5">
+        <button
+          type="button"
+          onClick={() => handleNavClick('intro')}
+          className="inline-flex items-center gap-2.5 text-left cursor-pointer"
+        >
           <TitansCrest logoUrl={data.club.logoUrl} size={42} />
           <div className="leading-none">
             <span className="font-display text-2xl text-[#F7F3E8] block">TITANS</span>
@@ -287,7 +286,7 @@ export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ onOpenFant
               Frankfurt
             </span>
           </div>
-        </a>
+        </button>
 
         <button
           onClick={() => setMobileOpen(true)}
@@ -317,44 +316,44 @@ export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ onOpenFant
             </div>
 
             <nav className="space-y-1">
-              {navItems.map((item, idx) => (
-                <div key={item.id}>
-                  {idx > 0 && <div className="dashed-sidebar my-1" />}
-                  {item.isFantasy ? (
+              {navItems.map((item, idx) => {
+                const isActive = !item.isFantasy && activeSection === item.id;
+                return (
+                  <div key={item.id}>
+                    {idx > 0 && <div className="dashed-sidebar my-1" />}
                     <button
                       type="button"
                       onClick={() => {
                         setMobileOpen(false);
-                        onOpenFantasy();
+                        if (item.isFantasy) onOpenFantasy();
+                        else handleNavClick(item.id as NavSection);
                       }}
-                      className="w-full flex items-center justify-between py-2.5 text-[#111113] cursor-pointer"
+                      className="w-full flex items-center justify-between py-2 text-[#111113] cursor-pointer"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="font-display text-[38px] leading-none">{item.label}</span>
+                        {isActive && (
+                          <span className="w-2 h-7 rounded-full bg-[#E52534] shrink-0" />
+                        )}
+                        <span className="font-display text-[34px] leading-none">{item.label}</span>
                         {item.badge && (
                           <span className="font-marker text-xs -rotate-12 bg-[#E52534] text-white px-2 py-0.5 rounded-md">
                             {item.badge}
                           </span>
                         )}
                       </div>
-                      <span className="w-9 h-9 rounded-full bg-[#111113] text-[#F4C430] flex items-center justify-center">
-                        <Trophy className="w-4 h-4" />
+                      <span
+                        className={`w-9 h-9 rounded-full flex items-center justify-center ${
+                          isActive
+                            ? 'bg-[#E52534] text-white'
+                            : 'bg-[#111113] text-[#F4C430]'
+                        }`}
+                      >
+                        {renderIcon(item.id, item.isFantasy)}
                       </span>
                     </button>
-                  ) : (
-                    <a
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      className="flex items-center justify-between py-2.5 text-[#111113]"
-                    >
-                      <span className="font-display text-[38px] leading-none">{item.label}</span>
-                      <span className="w-9 h-9 rounded-full bg-[#111113] text-[#F4C430] flex items-center justify-center">
-                        <ArrowRight className="w-5 h-5" />
-                      </span>
-                    </a>
-                  )}
-                </div>
-              ))}
+                  </div>
+                );
+              })}
             </nav>
           </div>
 
@@ -369,21 +368,31 @@ export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ onOpenFant
               <KeyRound className="w-4 h-4 text-[#F4C430]" />
               <span>{isAdmin ? 'ADMIN STUDIO' : 'CAPTAIN STUDIO'}</span>
             </button>
-            <a
-              href="#join"
-              onClick={() => setMobileOpen(false)}
+            <button
+              type="button"
+              onClick={() => handleNavClick('contact')}
               className="fc-pill fc-pill-ivory w-full h-12 text-xl"
             >
               <CheckCircle2 className="w-4 h-4 text-[#E52534]" />
               <span>JOIN THE TITANS</span>
-            </a>
+            </button>
             <div className="pt-3 flex items-center justify-between text-xs font-bold">
               <span>© Titans {new Date().getFullYear()} · titanscricket.eu</span>
               <div className="flex gap-2">
-                <a href={data.club.instagramUrl} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-md bg-[#111113] text-[#F4C430] flex items-center justify-center">
+                <a
+                  href={data.club.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-8 h-8 rounded-md bg-[#111113] text-[#F4C430] flex items-center justify-center"
+                >
                   <Instagram className="w-4 h-4" />
                 </a>
-                <a href={data.club.youtubeUrl} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-md bg-[#111113] text-[#F4C430] flex items-center justify-center">
+                <a
+                  href={data.club.youtubeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-8 h-8 rounded-md bg-[#111113] text-[#F4C430] flex items-center justify-center"
+                >
                   <Youtube className="w-4 h-4" />
                 </a>
               </div>

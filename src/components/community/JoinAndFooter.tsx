@@ -79,7 +79,7 @@ export const JoinAndFooter: React.FC<JoinAndFooterProps> = ({ quickIntent }) => 
   return (
     <>
       {/* TILTED WARM PARCHMENT SHARE RIBBON */}
-      <div className="py-8 overflow-hidden">
+      <div className="pt-24 lg:pt-14 pb-6 overflow-hidden">
         <button
           onClick={handleShareClick}
           title="Click to copy https://titanscricket.eu"
@@ -122,9 +122,9 @@ export const JoinAndFooter: React.FC<JoinAndFooterProps> = ({ quickIntent }) => 
       {/* RECAP + MAD-LIBS CONVERSATIONAL FORM */}
       <section id="join" className="relative px-5 sm:px-8 lg:px-12 pt-12 pb-20">
         <div className="max-w-[960px] mx-auto">
-          <div className="text-center max-w-xl mx-auto mb-14 space-y-3">
+          <div className="text-center max-w-xl mx-auto mb-12 space-y-3">
             <h3 className="font-marker text-2xl sm:text-3xl text-[#F4C430] leading-snug">
-              KUDOS FOR SCROLLING ALL THE WAY DOWN. NEED A QUICK RECAP?
+              TRIALS, FRIENDLIES, OR SPONSORSHIPS — LET’S TALK CRICKET!
             </h3>
             <p className="text-sm sm:text-base text-[#F7F3E8]/78 leading-relaxed">
               We’re <strong className="text-[#F7F3E8]">Titans</strong> — a 22-strong Frankfurt
