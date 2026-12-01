@@ -21,7 +21,6 @@ import { TitanPlayer } from '../../types/club';
 import { TitansCrest } from '../common/TitansCrest';
 import { SquadCoverflowCarousel } from '../squad/SquadCoverflowCarousel';
 import { NavSection } from '../layout/SidebarNavigation';
-import { HeroCricketMedallion } from './HeroCricketStage';
 
 export type QuickIntent = 'trial' | 'friendly' | 'sponsor';
 
@@ -130,14 +129,14 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
             </div>
           </div>
 
-          {/* 12-Col Hero Split: Monumental H1 + Interactive TITANS Wordplay Left | Animated Orbital Cricket Medallion Right */}
-          <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            <div className="lg:col-span-7">
-              <h1 className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
-                <span className="font-display text-[124px] sm:text-[168px] xl:text-[192px] leading-[0.82] text-[#F7F3E8] tracking-tighter drop-shadow-[0_14px_34px_rgba(0,0,0,0.65)] select-none">
+          {/* 12-Col Hero Split: Monumental H1 Left | Seamless Chalk Cricket Line-Art Right */}
+          <div className="grid lg:grid-cols-12 gap-4 lg:gap-6 items-center">
+            <div className="lg:col-span-6">
+              <h1 className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                <span className="font-display text-[120px] sm:text-[160px] xl:text-[184px] leading-[0.82] text-[#F7F3E8] tracking-tighter drop-shadow-[0_14px_34px_rgba(0,0,0,0.65)] select-none">
                   {players.length}
                 </span>
-                <span className="font-display text-[46px] sm:text-[62px] xl:text-[74px] leading-[0.88] text-[#F7F3E8] drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)]">
+                <span className="font-display text-[44px] sm:text-[58px] xl:text-[70px] leading-[0.88] text-[#F7F3E8] drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)]">
                   <span className="block">TITANS</span>
                   <span className="block">ONE CLUB</span>
                   <span className="block text-[#F4C430]">FRANKFURT</span>
@@ -146,16 +145,28 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
               </h1>
 
               {/* Signature Club Manifesto Line */}
-              <p className="mt-5 text-base sm:text-lg text-[#F7F3E8]/90 max-w-xl leading-relaxed border-l-4 border-[#F4C430] pl-4">
+              <p className="mt-5 text-base sm:text-lg text-[#F7F3E8]/90 max-w-lg leading-relaxed border-l-4 border-[#F4C430] pl-4">
                 More than a cricket squad — a brotherhood forged on Frankfurt turf since{' '}
                 {club.establishedYear}. Fearless chases, lethal death spells, and {players.length}{' '}
                 characters who turn every Sunday into stadium night.
               </p>
             </div>
 
-            {/* Animated Orbital Cricket Ring + Orbiting Crimson Seam Ball + Interactive Tap Burst */}
-            <div className="lg:col-span-5 flex items-center justify-center">
-              <HeroCricketMedallion />
+            {/* Blended Minimalist Chalk Cricket Line-Art (Zero Borders — Melts Straight into #141416) */}
+            <div className="lg:col-span-6 flex items-center justify-center relative">
+              <div className="relative w-full max-w-[540px] lg:scale-[1.06] flex items-center justify-center">
+                <img
+                  src="/art/titans-hero-lineart.jpg"
+                  alt="Titans Frankfurt minimalist cricket chalk line-art"
+                  style={{
+                    WebkitMaskImage:
+                      'radial-gradient(ellipse 92% 88% at 50% 50%, #000 68%, transparent 98%)',
+                    maskImage:
+                      'radial-gradient(ellipse 92% 88% at 50% 50%, #000 68%, transparent 98%)',
+                  }}
+                  className="w-full h-auto object-contain mix-blend-lighten select-none pointer-events-none"
+                />
+              </div>
             </div>
           </div>
 
