@@ -21,6 +21,7 @@ import { TitanPlayer } from '../../types/club';
 import { TitansCrest } from '../common/TitansCrest';
 import { SquadCoverflowCarousel } from '../squad/SquadCoverflowCarousel';
 import { NavSection } from '../layout/SidebarNavigation';
+import { HeroCricketMedallion, TitansWordplayBar } from './HeroCricketStage';
 
 export type QuickIntent = 'trial' | 'friendly' | 'sponsor';
 
@@ -129,8 +130,8 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
             </div>
           </div>
 
-          {/* 12-Col Hero Split: Monumental H1 Left + Blended Gold Sun Victory Artwork Right */}
-          <div className="grid lg:grid-cols-12 gap-6 items-center">
+          {/* 12-Col Hero Split: Monumental H1 + Interactive TITANS Wordplay Left | Animated Orbital Cricket Medallion Right */}
+          <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div className="lg:col-span-7">
               <h1 className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
                 <span className="font-display text-[124px] sm:text-[168px] xl:text-[192px] leading-[0.82] text-[#F7F3E8] tracking-tighter drop-shadow-[0_14px_34px_rgba(0,0,0,0.65)] select-none">
@@ -150,23 +151,14 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
                 {club.establishedYear}. Fearless chases, lethal death spells, and {players.length}{' '}
                 characters who turn every Sunday into stadium night.
               </p>
+
+              {/* Interactive Auto-Cycling T·I·T·A·N·S Cricket Wordplay Bar */}
+              <TitansWordplayBar />
             </div>
 
-            {/* Blended Minimalist Victory Artwork (Melts seamlessly into #141416 canvas!) */}
+            {/* Animated Orbital Cricket Ring + Orbiting Crimson Seam Ball + Interactive Tap Burst */}
             <div className="lg:col-span-5 flex items-center justify-center">
-              <div className="relative w-[270px] sm:w-[330px] lg:w-[360px] aspect-square flex items-center justify-center">
-                <img
-                  src="/art/titans-editorial-victory.jpg"
-                  alt="Titans Cricket Club celebratory batter artwork"
-                  style={{
-                    WebkitMaskImage:
-                      'radial-gradient(circle at 50% 50%, #000 54%, transparent 92%)',
-                    maskImage:
-                      'radial-gradient(circle at 50% 50%, #000 54%, transparent 92%)',
-                  }}
-                  className="w-full h-full object-contain mix-blend-lighten select-none pointer-events-none"
-                />
-              </div>
+              <HeroCricketMedallion />
             </div>
           </div>
 

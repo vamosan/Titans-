@@ -313,10 +313,78 @@
   animation: titans-aura-breathe 6s ease-in-out infinite;
 }
 
+/* Hero Orbital Cricket Ring & Sixer Trajectory Animations */
+@keyframes titans-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes titans-ring-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes titans-float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes titans-burst-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) translateY(12px) rotate(-6deg);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.08) translateY(-4px) rotate(-2deg);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1) translateY(-8px) rotate(-2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.92) translateY(-20px) rotate(1deg);
+  }
+}
+
+.animate-ring-spin {
+  animation: titans-ring-spin 28s linear infinite;
+  transform-origin: center;
+}
+
+.animate-ring-spin-reverse {
+  animation: titans-ring-spin-reverse 14s linear infinite;
+  transform-origin: center;
+}
+
+.animate-float-gentle {
+  animation: titans-float-gentle 4.8s ease-in-out infinite;
+}
+
+.animate-burst-pop {
+  animation: titans-burst-pop 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-ken-burns,
   .animate-light-sweep,
-  .animate-aura-breathe {
+  .animate-aura-breathe,
+  .animate-ring-spin,
+  .animate-ring-spin-reverse,
+  .animate-float-gentle {
     animation: none !important;
   }
 }
