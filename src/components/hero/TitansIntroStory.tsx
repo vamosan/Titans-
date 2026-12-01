@@ -293,32 +293,35 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
                   </div>
                 </div>
 
-                {/* Scalable Thumbnail Reel Strip (Ready as more real team photos arrive!) */}
+                {/* 4-Photo Real Squad Reel Switcher */}
                 <div className="pt-1">
                   <div className="flex items-center justify-between text-[10.5px] font-mono uppercase tracking-wider text-[#9BA2AE] mb-2">
-                    <span>SQUAD REEL</span>
-                    <span>{teamShowcasePhotos.length} LIVE</span>
+                    <span>REAL SQUAD REEL</span>
+                    <span className="text-[#F4C430] font-bold">
+                      {teamShowcasePhotos.length} PHOTOS LIVE
+                    </span>
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    {teamShowcasePhotos.slice(0, 3).map((pic, idx) => (
+                  <div className="grid grid-cols-4 gap-2">
+                    {teamShowcasePhotos.slice(0, 4).map((pic, idx) => (
                       <button
                         key={pic.id}
                         type="button"
                         onClick={() => setActivePhotoIdx(idx)}
+                        title={pic.title}
                         className={`h-14 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
                           idx === activePhotoIdx % teamShowcasePhotos.length
-                            ? 'border-[#F4C430]'
-                            : 'border-white/10 opacity-70 hover:opacity-100'
+                            ? 'border-[#F4C430] scale-[1.03] shadow-[0_0_16px_rgba(244,196,48,0.3)]'
+                            : 'border-white/10 opacity-65 hover:opacity-100'
                         }`}
                       >
                         <img
                           src={pic.url}
                           alt={pic.title}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover object-top"
                         />
                       </button>
                     ))}
-                    {Array.from({ length: Math.max(0, 3 - teamShowcasePhotos.length) }).map(
+                    {Array.from({ length: Math.max(0, 4 - teamShowcasePhotos.length) }).map(
                       (_, slotIdx) => (
                         <button
                           key={`slot-${slotIdx}`}

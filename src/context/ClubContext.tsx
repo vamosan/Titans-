@@ -9,7 +9,7 @@ import {
 } from '../types/club';
 import { INITIAL_CLUB_DATA } from '../data/initialClubData';
 
-const STORAGE_KEY = 'titans_club_data_v8';
+const STORAGE_KEY = 'titans_club_data_v9';
 
 interface ClubContextValue {
   data: ClubData;

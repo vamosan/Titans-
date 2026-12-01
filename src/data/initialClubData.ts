@@ -832,7 +832,7 @@ export const INITIAL_CLUB_DATA: ClubData = {
       ],
       keyHeroes: ['Ankit Joshi', 'Bharat Bandaru', 'Praveen Nagol', 'Dhananjay Shellikeri'],
       badge: 'EST. 2022',
-      photoUrl: '/art/titans-huddle.jpg',
+      photoUrl: '/team/titans-opening-pair.jpg',
     },
     {
       id: 'j-2023',
@@ -850,7 +850,7 @@ export const INITIAL_CLUB_DATA: ClubData = {
       ],
       keyHeroes: ['Sagar Rajguru', 'Srihari Nandamuri', 'Shivakumar Mariyappa'],
       badge: 'RISING FORCE',
-      photoUrl: '/art/titans-bowler.jpg',
+      photoUrl: '/team/titans-trophy-duo.jpg',
     },
     {
       id: 'j-2024',
@@ -868,7 +868,7 @@ export const INITIAL_CLUB_DATA: ClubData = {
       ],
       keyHeroes: ['Sai Sagar', 'Raj Vutukuri', 'Shannu', 'Krupal Soni'],
       badge: '22 STRONG',
-      photoUrl: '/art/titans-huddle.jpg',
+      photoUrl: '/team/titans-squad-celebration.jpg',
     },
     {
       id: 'j-2026',
@@ -888,7 +888,7 @@ export const INITIAL_CLUB_DATA: ClubData = {
       keyHeroes: ['Bharat Bandaru', 'Dhananjay Shellikeri', 'Sagar Rajguru', 'Srihari Nandamuri', 'Sai Sagar'],
       badge: '2026 CAMPAIGN',
       scoreline: '349 Runs For · 358 Against · NRR -0.15',
-      photoUrl: '/art/titans-six.jpg',
+      photoUrl: '/team/titans-champions-43.jpg',
     },
   ],
 
@@ -1013,6 +1013,15 @@ export const INITIAL_CLUB_DATA: ClubData = {
 
   moments: [
     {
+      id: 'mom-champions',
+      type: 'photo',
+      title: 'CHAMPIONS IN 3 OVERS · 43/2',
+      caption: 'Chased down 42 in just three overs to lift the golden cup on Frankfurt turf.',
+      year: '2025',
+      category: 'Team Photos',
+      url: '/team/titans-champions-43.jpg',
+    },
+    {
       id: 'mom-0',
       type: 'photo',
       title: 'TITANS SQUAD · FRANKFURT TROPHY NIGHT',
@@ -1020,6 +1029,24 @@ export const INITIAL_CLUB_DATA: ClubData = {
       year: '2024',
       category: 'Team Photos',
       url: '/team/titans-squad-celebration.jpg',
+    },
+    {
+      id: 'mom-trophy-duo',
+      type: 'photo',
+      title: 'SILVERWARE & SMILES',
+      caption: 'Two Titans celebrating another Frankfurt tournament trophy under dusk skies.',
+      year: '2024',
+      category: 'Celebrations',
+      url: '/team/titans-trophy-duo.jpg',
+    },
+    {
+      id: 'mom-openers',
+      type: 'photo',
+      title: 'WALKING OUT TO OPEN',
+      caption: 'Gloves on, blades ready — stepping out onto the sunny Frankfurt red-earth pitch.',
+      year: '2025',
+      category: 'Matchday',
+      url: '/team/titans-opening-pair.jpg',
     },
     {
       id: 'mom-1',
