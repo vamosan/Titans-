@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useRef } from 'react';
+import React, { useMemo, useState, useRef, useEffect, useCallback } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   Users,
   Sparkles,
+  Mouse,
 } from 'lucide-react';
 import { TitanPlayer } from '../../types/club';
 import { ROLE_META, getOverallRating } from './PlayerTradingCard';
@@ -35,7 +36,12 @@ export const SquadCoverflowCarousel: React.FC<SquadCoverflowCarouselProps> = ({
 }) => {
   const [roleFilter, setRoleFilter] = useState<RoleFilter>('all');
   const [activeIndex, setActiveIndex] = useState(0);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const touchStartX = useRef<number | null>(null);
+  const dragStartX = useRef<number | null>(null);
+  const didDragRef = useRef(false);
+  const wheelLockUntilRef = useRef(0);
+  const wheelAccumRef = useRef(0);
 
   // Keep Captain / real-photo players at the front so the carousel opens with impact
   const filtered = useMemo(() => {
@@ -62,10 +68,40 @@ export const SquadCoverflowCarousel: React.FC<SquadCoverflowCarouselProps> = ({
   const safeIndex = count > 0 ? ((activeIndex % count) + count) % count : 0;
   const centerPlayer = filtered[safeIndex];
 
-  const step = (delta: number) => {
-    if (count <= 1) return;
-    setActiveIndex((prev) => (prev + delta + count) % count);
-  };
+  const step = useCallback(
+    (delta: number) => {
+      if (count <= 1) return;
+      setActiveIndex((prev) => (prev + delta + count) % count);
+    },
+    [count]
+  );
+
+  // Mouse wheel (vertical or horizontal trackpad) spins the 3D Coverflow smoothly
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || count <= 1) return;
+
+    const onWheel = (e: WheelEvent) => {
+      const primaryDelta =
+        Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(primaryDelta) < 2) return;
+
+      e.preventDefault();
+
+      const now = Date.now();
+      if (now < wheelLockUntilRef.current) return;
+
+      wheelAccumRef.current += primaryDelta;
+      if (Math.abs(wheelAccumRef.current) >= 36) {
+        step(wheelAccumRef.current > 0 ? 1 : -1);
+        wheelAccumRef.current = 0;
+        wheelLockUntilRef.current = now + 175;
+      }
+    };
+
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [count, step]);
 
   const handleRoleChange = (next: RoleFilter) => {
     setRoleFilter(next);
@@ -120,7 +156,37 @@ export const SquadCoverflowCarousel: React.FC<SquadCoverflowCarouselProps> = ({
 
         {/* 3D Coverflow Carousel Stage */}
         <div
-          className="relative rounded-[28px] bg-[#0D0E12] border border-white/12 px-3 sm:px-6 pt-6 pb-6 overflow-hidden shadow-[0_28px_80px_rgba(0,0,0,0.75)]"
+          ref={stageRef}
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              step(1);
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              step(-1);
+            }
+          }}
+          onMouseDown={(e) => {
+            dragStartX.current = e.clientX;
+            didDragRef.current = false;
+          }}
+          onMouseMove={(e) => {
+            if (dragStartX.current === null) return;
+            const dx = e.clientX - dragStartX.current;
+            if (Math.abs(dx) > 48) {
+              didDragRef.current = true;
+              step(dx < 0 ? 1 : -1);
+              dragStartX.current = e.clientX;
+            }
+          }}
+          onMouseUp={() => {
+            dragStartX.current = null;
+          }}
+          onMouseLeave={() => {
+            dragStartX.current = null;
+          }}
+          className="relative rounded-[28px] bg-[#0D0E12] border border-white/12 px-3 sm:px-6 pt-6 pb-6 overflow-hidden shadow-[0_28px_80px_rgba(0,0,0,0.75)] focus:outline-none focus:border-[#F4C430]/50 cursor-grab active:cursor-grabbing"
           onTouchStart={(e) => {
             touchStartX.current = e.touches[0].clientX;
           }}
@@ -198,6 +264,10 @@ export const SquadCoverflowCarousel: React.FC<SquadCoverflowCarouselProps> = ({
                   key={player.id}
                   type="button"
                   onClick={() => {
+                    if (didDragRef.current) {
+                      didDragRef.current = false;
+                      return;
+                    }
                     if (isCenter) onSelectPlayer(player);
                     else setActiveIndex(idx);
                   }}
@@ -319,15 +389,16 @@ export const SquadCoverflowCarousel: React.FC<SquadCoverflowCarouselProps> = ({
 
           {/* Bottom Controls + Quick Actions */}
           <div className="relative z-20 mt-4 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div className="flex items-center gap-2 font-mono text-xs text-[#9BA2AE]">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 font-mono text-xs text-[#9BA2AE]">
               <span className="text-[#F4C430] font-extrabold">
                 {String(safeIndex + 1).padStart(2, '0')}
               </span>
               <span>/</span>
               <span>{String(count).padStart(2, '0')}</span>
               <span className="text-white/25">·</span>
-              <span className="text-[#F7F3E8] font-bold truncate max-w-[180px] sm:max-w-none">
-                Tap center card for {centerPlayer.name.split(' ')[0]}’s dossier
+              <span className="inline-flex items-center gap-1.5 text-[#F7F3E8] font-bold">
+                <Mouse className="w-3.5 h-3.5 text-[#F4C430] shrink-0" />
+                <span>Scroll mouse wheel, drag, or use arrows</span>
               </span>
             </div>
 
