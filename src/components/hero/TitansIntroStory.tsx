@@ -21,7 +21,7 @@ import { TitanPlayer } from '../../types/club';
 import { TitansCrest } from '../common/TitansCrest';
 import { SquadCoverflowCarousel } from '../squad/SquadCoverflowCarousel';
 import { NavSection } from '../layout/SidebarNavigation';
-import { HeroCricketMedallion, TitansWordplayBar } from './HeroCricketStage';
+import { HeroCricketMedallion } from './HeroCricketStage';
 
 export type QuickIntent = 'trial' | 'friendly' | 'sponsor';
 
@@ -151,9 +151,6 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
                 {club.establishedYear}. Fearless chases, lethal death spells, and {players.length}{' '}
                 characters who turn every Sunday into stadium night.
               </p>
-
-              {/* Interactive Auto-Cycling T·I·T·A·N·S Cricket Wordplay Bar */}
-              <TitansWordplayBar />
             </div>
 
             {/* Animated Orbital Cricket Ring + Orbiting Crimson Seam Ball + Interactive Tap Burst */}
