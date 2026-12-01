@@ -261,49 +261,70 @@ export const TeamJourneySection: React.FC<TeamJourneySectionProps> = ({
           })}
         </div>
 
-        {/* Club Manifesto (Curated from Intro into Journey) */}
-        <div className="mt-14 rounded-3xl bg-[#191A20] border border-white/12 p-6 sm:p-9 space-y-6">
-          <div className="space-y-2">
-            <div className="relative inline-block">
-              <p className="font-marker text-2xl sm:text-3xl text-[#E52534] leading-tight -rotate-1">
-                “ISN’T IT JUST A SUNDAY CLUB TEAM?”
-              </p>
-              <svg
-                className="absolute inset-0 w-full h-full pointer-events-none"
-                viewBox="0 0 420 50"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M4 27 Q210 17 416 24"
-                  stroke="#F7F3E8"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                  fill="none"
+        {/* Club Manifesto + Blended Monochrome Salute Artwork */}
+        <div className="mt-14 rounded-3xl bg-[#141416] border border-white/12 p-6 sm:p-9">
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <div className="space-y-2">
+                <div className="relative inline-block">
+                  <p className="font-marker text-2xl sm:text-3xl text-[#E52534] leading-tight -rotate-1">
+                    “ISN’T IT JUST A SUNDAY CLUB TEAM?”
+                  </p>
+                  <svg
+                    className="absolute inset-0 w-full h-full pointer-events-none"
+                    viewBox="0 0 420 50"
+                    preserveAspectRatio="none"
+                  >
+                    <path
+                      d="M4 27 Q210 17 416 24"
+                      stroke="#F7F3E8"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                      fill="none"
+                    />
+                  </svg>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="font-marker text-base text-[#D4D9E2]">♪ *DEAD BALL*</span>
+                  <span className="font-marker text-3xl sm:text-4xl text-[#E52534] -rotate-2">
+                    NO. WAY.
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+                <div className="font-display text-[44px] sm:text-[60px] leading-[0.88] text-[#F7F3E8] shrink-0">
+                  TITANS ARE
+                </div>
+                <div className="font-display text-[34px] sm:text-[46px] leading-[0.9] select-none">
+                  <div className="text-[#F7F3E8]/35">OUR COLOURS</div>
+                  <div className="text-[#F7F3E8]/65">MEMORIES</div>
+                  <div className="text-[#F4C430]">BROTHERHOOD</div>
+                  <div className="text-[#F7F3E8]/65">&gt; 20 OVERS</div>
+                  <div className="text-[#F7F3E8]/35">FOREVER</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Blended Monochrome Bow/Salute on Crimson Disc */}
+            <div className="lg:col-span-5 flex items-center justify-center">
+              <div className="relative w-full max-w-[300px] aspect-square flex items-center justify-center">
+                <img
+                  src="/art/titans-editorial-bow.jpg"
+                  alt="Minimalist monochrome cricketer salute on Titan Crimson disc"
+                  style={{
+                    WebkitMaskImage:
+                      'radial-gradient(circle at 50% 52%, #000 58%, transparent 94%)',
+                    maskImage:
+                      'radial-gradient(circle at 50% 52%, #000 58%, transparent 94%)',
+                  }}
+                  className="w-full h-full object-contain mix-blend-lighten select-none pointer-events-none"
                 />
-              </svg>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="font-marker text-base text-[#D4D9E2]">♪ *DEAD BALL*</span>
-              <span className="font-marker text-3xl sm:text-4xl text-[#E52534] -rotate-2">
-                NO. WAY.
-              </span>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-10">
-            <div className="font-display text-[48px] sm:text-[68px] leading-[0.88] text-[#F7F3E8] shrink-0">
-              TITANS ARE
-            </div>
-            <div className="font-display text-[36px] sm:text-[50px] leading-[0.9] select-none">
-              <div className="text-[#F7F3E8]/35">OUR COLOURS</div>
-              <div className="text-[#F7F3E8]/65">MEMORIES</div>
-              <div className="text-[#F4C430]">BROTHERHOOD</div>
-              <div className="text-[#F7F3E8]/65">&gt; 20 OVERS</div>
-              <div className="text-[#F7F3E8]/35">FOREVER</div>
-            </div>
-          </div>
-
-          <div className="pt-4 border-t border-dashed border-white/15 flex flex-col sm:flex-row sm:items-center gap-3">
+          <div className="mt-6 pt-5 border-t border-dashed border-white/15 flex flex-col sm:flex-row sm:items-center gap-3">
             <div className="font-marker text-3xl text-[#E52534] leading-none shrink-0">“</div>
             <p className="text-sm sm:text-base text-[#F7F3E8]/85 leading-relaxed font-medium">
               Scorecards fade and trophies collect dust — what stays forever are the laughs in the

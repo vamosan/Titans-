@@ -134,19 +134,19 @@ export const JoinAndFooter: React.FC<JoinAndFooterProps> = ({ quickIntent }) => 
             </p>
           </div>
 
-          <div className="grid md:grid-cols-12 gap-6 items-end mb-10">
-            <div className="md:col-span-7">
-              <h2 className="font-display text-[54px] sm:text-[74px] leading-[0.86] text-[#F7F3E8]">
+          <div className="grid md:grid-cols-12 gap-6 items-center mb-10">
+            <div className="md:col-span-5">
+              <h2 className="font-display text-[54px] sm:text-[72px] leading-[0.86] text-[#F7F3E8]">
                 READY TO
                 <br />
                 PLAY
-                <span className="font-marker text-[#E52534] text-[68px] sm:text-[86px] ml-1 inline-block -rotate-6">
+                <span className="font-marker text-[#E52534] text-[68px] sm:text-[84px] ml-1 inline-block -rotate-6">
                   ?!
                 </span>
               </h2>
             </div>
 
-            <div className="md:col-span-5 space-y-2">
+            <div className="md:col-span-4 space-y-2">
               <p className="font-marker text-xl sm:text-2xl text-[#F4C430] leading-tight">
                 TRIALS, FRIENDLIES OR SPONSORSHIP —
               </p>
@@ -156,6 +156,20 @@ export const JoinAndFooter: React.FC<JoinAndFooterProps> = ({ quickIntent }) => 
                 </span>
                 <MessageCircle className="w-6 h-6 text-[#8E95A0]" />
               </div>
+            </div>
+
+            <div className="md:col-span-3 hidden md:flex items-center justify-center">
+              <img
+                src="/art/titans-editorial-bow.jpg"
+                alt="Titans cricketer salute editorial artwork"
+                style={{
+                  WebkitMaskImage:
+                    'radial-gradient(circle at 50% 52%, #000 56%, transparent 94%)',
+                  maskImage:
+                    'radial-gradient(circle at 50% 52%, #000 56%, transparent 94%)',
+                }}
+                className="w-[180px] h-[180px] object-contain mix-blend-lighten select-none pointer-events-none"
+              />
             </div>
           </div>
 

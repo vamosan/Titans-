@@ -146,22 +146,19 @@ export const HonorRollAndStats: React.FC<HonorRollAndStatsProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="relative rounded-2xl overflow-hidden border-2 border-[#F4C430]/40 shadow-[0_18px_45px_rgba(0,0,0,0.6)] group">
+          <div className="lg:col-span-5 flex items-center justify-center">
+            <div className="relative w-full max-w-[300px] aspect-square flex items-center justify-center">
               <img
-                src="/art/titans-bowler.jpg"
-                alt="Titans fast bowler shattering stumps under floodlights"
-                className="w-full h-[200px] sm:h-[225px] object-cover transition-transform duration-700 group-hover:scale-105"
+                src="/art/titans-editorial-victory.jpg"
+                alt="Titans celebratory batter in Championship Gold sun circle"
+                style={{
+                  WebkitMaskImage:
+                    'radial-gradient(circle at 50% 50%, #000 56%, transparent 94%)',
+                  maskImage:
+                    'radial-gradient(circle at 50% 50%, #000 56%, transparent 94%)',
+                }}
+                className="w-full h-full object-contain mix-blend-lighten select-none pointer-events-none"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#141416] via-transparent to-transparent" />
-              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-                <span className="px-2.5 py-1 rounded-lg bg-[#E52534] text-white font-marker text-xs -rotate-1">
-                  THE PACE CARTEL · 14 WICKETS
-                </span>
-                <span className="font-mono text-[11px] font-bold text-[#F4C430] bg-[#141416]/85 px-2.5 py-1 rounded-lg">
-                  ECON 4.57
-                </span>
-              </div>
             </div>
           </div>
         </div>

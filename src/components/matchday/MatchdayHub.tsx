@@ -12,7 +12,7 @@ export const MatchdayHub: React.FC = () => {
     <section id="matchday" className="relative px-5 sm:px-8 lg:px-12 pt-28 lg:pt-16 pb-14">
       <div className="max-w-[1040px] mx-auto">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-6">
           <div>
             <div className="font-marker text-2xl text-[#E52534]">FIXTURES &amp; RESULTS</div>
             <h2 className="font-display text-[48px] sm:text-[64px] leading-[0.88] text-[#F7F3E8] mt-1">
@@ -29,6 +29,24 @@ export const MatchdayHub: React.FC = () => {
             <span>CRICHEROES HUB</span>
             <ExternalLink className="w-4 h-4" />
           </a>
+        </div>
+
+        {/* Blended Minimalist Batter vs Fielder Editorial Duel Illustration */}
+        <div className="relative mb-8 rounded-3xl overflow-hidden bg-[#141416] border border-white/10">
+          <div className="relative w-full h-[180px] sm:h-[240px] flex items-center justify-center overflow-hidden">
+            <img
+              src="/art/titans-editorial-duel.jpg"
+              alt="Minimalist Titans cricket duel illustration"
+              style={{
+                WebkitMaskImage:
+                  'linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%)',
+                maskImage:
+                  'linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%)',
+              }}
+              className="w-full h-full object-contain mix-blend-lighten select-none pointer-events-none"
+            />
+          </div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#141416] to-transparent" />
         </div>
 
         {/* Season Impact Counters */}
