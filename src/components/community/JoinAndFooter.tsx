@@ -343,8 +343,21 @@ export const JoinAndFooter: React.FC<JoinAndFooterProps> = ({ quickIntent }) => 
               <div className="text-[#111113]/75">Open trials for committed players</div>
             </div>
 
-            <div className="space-y-1">
-              <div className="font-extrabold uppercase tracking-wider">PARTNERS &amp; LEAGUES</div>
+            <div className="space-y-2">
+              <div className="font-extrabold uppercase tracking-wider">MAIN SPONSOR &amp; PARTNERS</div>
+              <a
+                href="https://www.time-matters.com"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-block py-1 transition-transform hover:scale-[1.03]"
+                title="time:matters — Official Main Sponsor"
+              >
+                <img
+                  src="/sponsors/time-matters-light.png"
+                  alt="time:matters — Official Main Sponsor"
+                  className="h-6 w-auto object-contain drop-shadow-[0_1px_1px_rgba(17,17,19,0.28)]"
+                />
+              </a>
               {data.sponsors.map((sp) => (
                 <div key={sp.id} className="text-[#111113]/75">
                   {sp.name} — {sp.tier}

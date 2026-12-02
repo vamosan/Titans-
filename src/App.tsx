@@ -13,6 +13,7 @@ import { JoinAndFooter } from './components/community/JoinAndFooter';
 import { AdminStudioModal } from './components/admin/AdminStudioModal';
 import { PlayerEditorModal } from './components/admin/PlayerEditorModal';
 import { FantasyComingSoonModal } from './components/fantasy/FantasyComingSoonModal';
+import { MainSponsorBand } from './components/common/MainSponsorBand';
 import { TitanPlayer } from './types/club';
 
 const VALID_SECTIONS: NavSection[] = [
@@ -132,6 +133,9 @@ const TitansExperience: React.FC = () => {
 
           {activeSection === 'contact' && <JoinAndFooter quickIntent={quickIntent} />}
         </div>
+
+        {/* Official Main Sponsor Showcase at the Bottom of Every Page */}
+        {activeSection !== 'contact' && <MainSponsorBand />}
 
         {/* Sleek Compact Club Footer Strip on every non-Contact view */}
         {activeSection !== 'contact' && (

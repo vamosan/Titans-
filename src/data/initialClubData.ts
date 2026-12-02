@@ -1112,17 +1112,18 @@ export const INITIAL_CLUB_DATA: ClubData = {
 
   sponsors: [
     {
+      id: 'sp-timematters',
+      name: 'time:matters',
+      tier: 'Official Main Sponsor',
+      tagline: 'Special Speed Logistics · Proudly powering Titans Cricket Club Frankfurt.',
+      website: 'https://www.time-matters.com',
+    },
+    {
       id: 'sp-1',
       name: 'Ruchi Masters T20',
       tier: 'Official Tournament Partner',
       tagline: 'Frankfurt’s premier 40-club T20 championship.',
       website: 'https://ruchimasters.com',
-    },
-    {
-      id: 'sp-2',
-      name: 'Your Brand Here',
-      tier: '2027 Front-of-Jersey Partner',
-      tagline: 'Back Titans across Frankfurt & Rhein-Main tournaments.',
     },
   ],
 
