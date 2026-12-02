@@ -378,13 +378,64 @@
   animation: titans-burst-pop 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Chalkboard Sketch-Reveal + Stadium Floodlight Pulse for Transparent Hero Line-Art */
+@keyframes titans-chalk-reveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.4;
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes titans-floodlight-pulse {
+  0%, 100% {
+    opacity: 0.32;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.68;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes titans-ball-ripple {
+  0% {
+    r: 16;
+    opacity: 0.85;
+    stroke-width: 3;
+  }
+  100% {
+    r: 44;
+    opacity: 0;
+    stroke-width: 0.6;
+  }
+}
+
+.animate-chalk-reveal {
+  animation: titans-chalk-reveal 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-floodlight-pulse {
+  animation: titans-floodlight-pulse 4.6s ease-in-out infinite;
+}
+
+.animate-ball-ripple {
+  animation: titans-ball-ripple 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-ken-burns,
   .animate-light-sweep,
   .animate-aura-breathe,
   .animate-ring-spin,
   .animate-ring-spin-reverse,
-  .animate-float-gentle {
+  .animate-float-gentle,
+  .animate-chalk-reveal,
+  .animate-floodlight-pulse,
+  .animate-ball-ripple {
     animation: none !important;
   }
 }

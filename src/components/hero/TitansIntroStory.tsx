@@ -21,6 +21,7 @@ import { TitanPlayer } from '../../types/club';
 import { TitansCrest } from '../common/TitansCrest';
 import { SquadCoverflowCarousel } from '../squad/SquadCoverflowCarousel';
 import { NavSection } from '../layout/SidebarNavigation';
+import { HeroChalkMural } from './HeroChalkMural';
 
 export type QuickIntent = 'trial' | 'friendly' | 'sponsor';
 
@@ -152,21 +153,9 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
               </p>
             </div>
 
-            {/* Blended Minimalist Chalk Cricket Line-Art (Zero Borders — Melts Straight into #141416) */}
+            {/* True Transparent Animated Chalk Cricket Mural (ZERO outer box — glows & animates directly on canvas!) */}
             <div className="lg:col-span-6 flex items-center justify-center relative">
-              <div className="relative w-full max-w-[540px] lg:scale-[1.06] flex items-center justify-center">
-                <img
-                  src="/art/titans-hero-lineart.jpg"
-                  alt="Titans Frankfurt minimalist cricket chalk line-art"
-                  style={{
-                    WebkitMaskImage:
-                      'radial-gradient(ellipse 92% 88% at 50% 50%, #000 68%, transparent 98%)',
-                    maskImage:
-                      'radial-gradient(ellipse 92% 88% at 50% 50%, #000 68%, transparent 98%)',
-                  }}
-                  className="w-full h-auto object-contain mix-blend-lighten select-none pointer-events-none"
-                />
-              </div>
+              <HeroChalkMural />
             </div>
           </div>
 
