@@ -1,0 +1,22 @@
+name: Auto-Deploy Titans to Cloudflare Workers
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  trigger-cloudflare-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Workers Deploy Hook
+        env:
+          CF_DEPLOY_HOOK_URL: ${{ secrets.CF_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$CF_DEPLOY_HOOK_URL" ]; then
+            echo "CF_DEPLOY_HOOK_URL secret is not set yet. Add it under Settings -> Secrets and variables -> Actions."
+            exit 0
+          fi
+          curl -fsSL -X POST "$CF_DEPLOY_HOOK_URL"
+          echo "Cloudflare Workers build triggered successfully!"
