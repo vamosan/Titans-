@@ -52,9 +52,13 @@ interface ClubPoll {
   updatedAt: string;
 }
 
+const BEHOLD_FEED_URL = 'https://feeds.behold.so/ZIGX4oc8EbwTuZAk20yb';
+const IG_CACHE_TTL_MS = 20 * 60 * 1000; // 20 minutes
+
 let memoryClubCache: unknown = null;
 let memoryAnalyticsCache: ClubAnalytics | null = null;
 let memoryPollCache: ClubPoll | null = null;
+let memoryIgCache: { fetchedAt: number; data: unknown } | null = null;
 
 const CORS_HEADERS: Record<string, string> = {
   'Access-Control-Allow-Origin': '*',
@@ -371,6 +375,70 @@ async function handlePoll(request: Request, env: Env): Promise<Response> {
   return jsonResponse({ error: 'Method not allowed' }, 405);
 }
 
+async function handleInstagramFeed(request: Request, env: Env): Promise<Response> {
+  if (request.method === 'OPTIONS') {
+    return new Response(null, {
+      status: 204,
+      headers: { ...CORS_HEADERS, 'Access-Control-Max-Age': '86400' },
+    });
+  }
+
+  if (request.method !== 'GET') {
+    return jsonResponse({ error: 'Method not allowed' }, 405);
+  }
+
+  const kv = getKV(env);
+  const now = Date.now();
+
+  // 1. Check in-memory cache first
+  if (memoryIgCache && now - memoryIgCache.fetchedAt < IG_CACHE_TTL_MS) {
+    return jsonResponse(memoryIgCache.data, 200, { 'X-Feed-Cache': 'edge_memory' });
+  }
+
+  // 2. Check KV cache
+  let staleFallback: unknown = null;
+  if (kv) {
+    try {
+      const cached = (await kv.get('titans_ig_feed_v1', 'json')) as {
+        fetchedAt?: number;
+        data?: unknown;
+      } | null;
+      if (cached?.data) {
+        staleFallback = cached.data;
+        if (cached.fetchedAt && now - cached.fetchedAt < IG_CACHE_TTL_MS) {
+          memoryIgCache = { fetchedAt: cached.fetchedAt, data: cached.data };
+          return jsonResponse(cached.data, 200, { 'X-Feed-Cache': 'cloudflare_kv' });
+        }
+      }
+    } catch {
+      // Proceed to live fetch
+    }
+  }
+
+  // 3. Fetch fresh feed from Behold
+  try {
+    const upstream = await fetch(BEHOLD_FEED_URL, {
+      headers: { Accept: 'application/json' },
+    });
+    if (!upstream.ok) {
+      throw new Error(`Behold returned HTTP ${upstream.status}`);
+    }
+    const freshData = await upstream.json();
+    const record = { fetchedAt: now, data: freshData };
+    memoryIgCache = record;
+    if (kv) {
+      await kv.put('titans_ig_feed_v1', JSON.stringify(record));
+    }
+    return jsonResponse(freshData, 200, { 'X-Feed-Cache': 'fresh' });
+  } catch (err: unknown) {
+    if (staleFallback) {
+      return jsonResponse(staleFallback, 200, { 'X-Feed-Cache': 'stale_fallback' });
+    }
+    const message = err instanceof Error ? err.message : 'Failed to fetch Instagram feed';
+    return jsonResponse({ error: message }, 502);
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -382,6 +450,9 @@ export default {
     }
     if (url.pathname === '/api/poll') {
       return handlePoll(request, env);
+    }
+    if (url.pathname === '/api/instagram-feed') {
+      return handleInstagramFeed(request, env);
     }
     return env.ASSETS.fetch(request);
   },
