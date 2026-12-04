@@ -240,11 +240,11 @@ export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => trackEvent('social', 'instagram', 'sidebar')}
-                aria-label="Instagram @titans.tsgn"
+                aria-label="Titans Instagram"
                 className="h-8 px-2.5 rounded-lg bg-[#111113] text-[#F4C430] hover:bg-[#E52534] hover:text-white flex items-center justify-center gap-1.5 text-[10.5px] font-mono font-bold transition-colors"
               >
                 <Instagram className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate">@titans.tsgn</span>
+                <span className="truncate">Instagram</span>
               </a>
               <a
                 href={
@@ -386,7 +386,7 @@ export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({
                   className="h-10 px-3 rounded-xl bg-[#111113] text-[#F4C430] flex items-center justify-center gap-1.5 text-xs font-mono font-bold"
                 >
                   <Instagram className="w-4 h-4 shrink-0" />
-                  <span>@titans.tsgn</span>
+                  <span>Instagram</span>
                 </a>
                 <a
                   href={

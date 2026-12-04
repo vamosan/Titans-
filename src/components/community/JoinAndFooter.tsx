@@ -330,7 +330,7 @@ export const JoinAndFooter: React.FC<JoinAndFooterProps> = ({ quickIntent }) => 
               className="inline-flex items-center gap-2.5 text-[#111113] hover:opacity-80"
             >
               <Instagram className="w-5 h-5 text-[#E52534]" />
-              <span className="crimson-wave">@titans.tsgn</span>
+              <span className="crimson-wave">Titans on Instagram</span>
             </a>
 
             <a

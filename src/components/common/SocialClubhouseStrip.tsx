@@ -194,7 +194,7 @@ export const SocialClubhouseStrip: React.FC<SocialClubhouseStripProps> = ({
               >
                 <img
                   src={feed.profilePictureUrl}
-                  alt="@titans.tsgn"
+                  alt="Titans Instagram"
                   className="w-full h-full rounded-[14px] object-cover bg-[#141416]"
                 />
               </a>
@@ -217,7 +217,7 @@ export const SocialClubhouseStrip: React.FC<SocialClubhouseStripProps> = ({
                 )}
               </div>
               <h2 className="font-display text-[34px] sm:text-[46px] leading-[0.9] text-[#F7F3E8] mt-0.5">
-                @TITANS.<span className="text-[#F4C430]">TSGN</span> FEED
+                TITANS <span className="text-[#F4C430]">FEED</span>
               </h2>
             </div>
           </div>
@@ -231,7 +231,7 @@ export const SocialClubhouseStrip: React.FC<SocialClubhouseStripProps> = ({
               className="fc-pill fc-pill-gold px-4 h-10 text-sm"
             >
               <Instagram className="w-4 h-4" />
-              <span>FOLLOW @TITANS.TSGN</span>
+              <span>FOLLOW TITANS</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
 
@@ -455,13 +455,13 @@ export const SocialClubhouseStrip: React.FC<SocialClubhouseStripProps> = ({
                   {feed?.profilePictureUrl && (
                     <img
                       src={feed.profilePictureUrl}
-                      alt="@titans.tsgn"
+                      alt="Titans Instagram"
                       className="w-10 h-10 rounded-xl object-cover border border-[#F4C430]/60"
                     />
                   )}
                   <div>
                     <div className="font-mono text-sm font-extrabold text-[#F4C430]">
-                      @{feed?.username || 'titans.tsgn'}
+                      TITANS · INSTAGRAM
                     </div>
                     <div className="font-mono text-[10.5px] text-[#9BA2AE]">
                       {formatShortDate(activePost.timestamp)} · Frankfurt
