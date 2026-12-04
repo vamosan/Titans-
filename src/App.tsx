@@ -1,10 +1,11 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { ClubProvider, useClub } from './context/ClubContext';
 import { SidebarNavigation, NavSection } from './components/layout/SidebarNavigation';
 import { TitansIntroStory, QuickIntent } from './components/hero/TitansIntroStory';
 import { SquadArena } from './components/squad/SquadArena';
 import { PlayerDossierModal } from './components/squad/PlayerDossierModal';
+import { PlayingXIBuilderModal } from './components/squad/PlayingXIBuilderModal';
 import { TeamJourneySection } from './components/journey/TeamJourneySection';
 import { HonorRollAndStats } from './components/stats/HonorRollAndStats';
 import { MatchdayHub } from './components/matchday/MatchdayHub';
@@ -15,6 +16,7 @@ import { PlayerEditorModal } from './components/admin/PlayerEditorModal';
 import { FantasyComingSoonModal } from './components/fantasy/FantasyComingSoonModal';
 import { MainSponsorBand } from './components/common/MainSponsorBand';
 import { TitanPlayer } from './types/club';
+import { trackEvent } from './utils/analytics';
 
 const VALID_SECTIONS: NavSection[] = [
   'intro',
@@ -43,15 +45,27 @@ const TitansExperience: React.FC = () => {
   );
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
   const [fantasyOpen, setFantasyOpen] = useState(false);
+  const [xiBuilderOpen, setXiBuilderOpen] = useState(false);
   const [quickIntent, setQuickIntent] = useState<{ type: QuickIntent; seq: number } | null>(null);
   const [editorState, setEditorState] = useState<{
     open: boolean;
     player: TitanPlayer | null;
   }>({ open: false, player: null });
 
+  const trackedInitialView = useRef(false);
+
+  // Track initial privacy-first pageview once per load
+  useEffect(() => {
+    if (trackedInitialView.current) return;
+    trackedInitialView.current = true;
+    trackEvent('pageview', activeSection);
+  }, [activeSection]);
+
   useEffect(() => {
     const onHashChange = () => {
-      setActiveSection(parseHashToSection(window.location.hash));
+      const next = parseHashToSection(window.location.hash);
+      setActiveSection(next);
+      trackEvent('section', next);
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('hashchange', onHashChange);
@@ -60,10 +74,16 @@ const TitansExperience: React.FC = () => {
 
   const navigateSection = useCallback((section: NavSection) => {
     setActiveSection(section);
+    trackEvent('section', section);
     if (window.location.hash !== `#${section}`) {
       window.history.pushState(null, '', `#${section}`);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleOpenPlayer = useCallback((player: TitanPlayer) => {
+    setSelectedPlayerId(player.id);
+    trackEvent('player', player.id, player.name);
   }, []);
 
   const handleQuickAction = useCallback(
@@ -82,7 +102,7 @@ const TitansExperience: React.FC = () => {
       (p) => p.name.toLowerCase() === name.trim().toLowerCase()
     );
     if (target) {
-      setSelectedPlayerId(target.id);
+      handleOpenPlayer(target);
     }
   };
 
@@ -95,7 +115,10 @@ const TitansExperience: React.FC = () => {
       <SidebarNavigation
         activeSection={activeSection}
         onSelectSection={navigateSection}
-        onOpenFantasy={() => setFantasyOpen(true)}
+        onOpenFantasy={() => {
+          trackEvent('fantasy', 'open_modal');
+          setFantasyOpen(true);
+        }}
       />
 
       {/* Main Content Column — Focused Single Curated Section View */}
@@ -103,22 +126,24 @@ const TitansExperience: React.FC = () => {
         <div key={activeSection} className="flex-1">
           {activeSection === 'intro' && (
             <TitansIntroStory
-              onSelectPlayer={(p) => setSelectedPlayerId(p.id)}
+              onSelectPlayer={handleOpenPlayer}
               onQuickAction={handleQuickAction}
               onNavigate={navigateSection}
+              onOpenXIBuilder={() => setXiBuilderOpen(true)}
             />
           )}
 
           {activeSection === 'squad' && (
             <SquadArena
-              onSelectPlayer={(p) => setSelectedPlayerId(p.id)}
+              onSelectPlayer={handleOpenPlayer}
               onAddNewPlayer={() => setEditorState({ open: true, player: null })}
+              onOpenXIBuilder={() => setXiBuilderOpen(true)}
             />
           )}
 
           {activeSection === 'stats' && (
             <HonorRollAndStats
-              onSelectPlayer={(p) => setSelectedPlayerId(p.id)}
+              onSelectPlayer={handleOpenPlayer}
               onSelectPlayerByName={handleSelectPlayerByName}
             />
           )}
@@ -194,11 +219,19 @@ const TitansExperience: React.FC = () => {
         allPlayers={data.players}
         isAdmin={isAdmin}
         onClose={() => setSelectedPlayerId(null)}
-        onNavigate={(p) => setSelectedPlayerId(p.id)}
+        onNavigate={handleOpenPlayer}
         onEdit={(p) => {
           setSelectedPlayerId(null);
           setEditorState({ open: true, player: p });
         }}
+      />
+
+      {/* Interactive Pick Your Playing XI Pitch Builder + Poster Exporter */}
+      <PlayingXIBuilderModal
+        isOpen={xiBuilderOpen}
+        players={data.players}
+        logoUrl={data.club.logoUrl || '/titans-logo.png'}
+        onClose={() => setXiBuilderOpen(false)}
       />
 
       {/* Titans Fantasy League — Coming Soon Preview Modal */}
@@ -208,7 +241,7 @@ const TitansExperience: React.FC = () => {
         onClose={() => setFantasyOpen(false)}
       />
 
-      {/* PIN-Protected Captain Studio */}
+      {/* PIN-Protected Captain Studio (Includes Private Analytics Dashboard) */}
       <AdminStudioModal
         onOpenAddPlayer={() => setEditorState({ open: true, player: null })}
       />

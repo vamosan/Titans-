@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Trophy, Flame, Zap, Shield, Award, ArrowUpRight } from 'lucide-react';
 import { useClub } from '../../context/ClubContext';
 import { TitanPlayer } from '../../types/club';
+import { TitanStatDuelAndPoll } from './TitanStatDuelAndPoll';
 
 interface HonorRollAndStatsProps {
   onSelectPlayer: (player: TitanPlayer) => void;
@@ -340,6 +341,12 @@ export const HonorRollAndStats: React.FC<HonorRollAndStatsProps> = ({
             })}
           </div>
         </div>
+
+        {/* Head-to-Head Titan vs. Titan Stat Duel + Live KV Fan Poll */}
+        <TitanStatDuelAndPoll
+          players={data.players}
+          onSelectPlayer={onSelectPlayer}
+        />
       </div>
     </section>
   );

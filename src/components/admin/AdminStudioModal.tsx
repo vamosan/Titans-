@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   X,
   KeyRound,
@@ -11,9 +11,16 @@ import {
   Calendar,
   Trophy,
   Settings,
+  BarChart3,
+  RefreshCw,
+  Eye,
+  MousePointerClick,
+  Users,
+  Sparkles,
 } from 'lucide-react';
 import { useClub } from '../../context/ClubContext';
 import { compressImageFile } from '../../utils/imageUtils';
+import { fetchAnalyticsSummary, ClubAnalyticsSummary } from '../../utils/analytics';
 import { MediaMoment } from '../../types/club';
 
 interface AdminStudioModalProps {
@@ -37,7 +44,22 @@ export const AdminStudioModal: React.FC<AdminStudioModalProps> = ({ onOpenAddPla
 
   const [pin, setPin] = useState('');
   const [pinError, setPinError] = useState('');
-  const [tab, setTab] = useState<'club' | 'journey' | 'match' | 'moment'>('club');
+  const [tab, setTab] = useState<'analytics' | 'club' | 'journey' | 'match' | 'moment'>('analytics');
+  const [analytics, setAnalytics] = useState<ClubAnalyticsSummary | null>(null);
+  const [loadingAnalytics, setLoadingAnalytics] = useState(false);
+
+  const loadAnalytics = useCallback(async () => {
+    setLoadingAnalytics(true);
+    const res = await fetchAnalyticsSummary();
+    if (res) setAnalytics(res);
+    setLoadingAnalytics(false);
+  }, []);
+
+  useEffect(() => {
+    if (isAdmin && isAdminModalOpen && tab === 'analytics') {
+      loadAnalytics();
+    }
+  }, [isAdmin, isAdminModalOpen, tab, loadAnalytics]);
 
   // Journey Form
   const [jYear, setJYear] = useState('2027');
@@ -230,6 +252,7 @@ export const AdminStudioModal: React.FC<AdminStudioModalProps> = ({ onOpenAddPla
             <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
               <div className="flex flex-wrap gap-1.5">
                 {[
+                  { id: 'analytics', label: 'Analytics', icon: BarChart3 },
                   { id: 'club', label: 'Club & Brand', icon: Settings },
                   { id: 'journey', label: '+ Journey', icon: Calendar },
                   { id: 'match', label: '+ Match', icon: Trophy },
@@ -242,7 +265,7 @@ export const AdminStudioModal: React.FC<AdminStudioModalProps> = ({ onOpenAddPla
                       onClick={() => setTab(t.id as typeof tab)}
                       className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer ${
                         tab === t.id
-                          ? 'bg-[#1d5bff] text-white'
+                          ? 'bg-[#F4C430] text-[#111113]'
                           : 'bg-white/[0.06] text-white/70 hover:bg-white/10'
                       }`}
                     >
@@ -264,6 +287,141 @@ export const AdminStudioModal: React.FC<AdminStudioModalProps> = ({ onOpenAddPla
                 Add Player
               </button>
             </div>
+
+            {/* Tab 0: Private Club & Sponsor Analytics (Backed by TITANS_KV + Cloudflare Web Analytics) */}
+            {tab === 'analytics' && (
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div className="font-mono text-[10.5px] uppercase tracking-wider text-[#F4C430]">
+                      ZERO-COOKIE EU/GDPR COMPLIANT · TITANS_KV LIVE
+                    </div>
+                    <p className="text-xs text-white/60 mt-0.5">
+                      Cloudflare Web Analytics is also active on titanscricket.eu for full city, device &amp; referrer reports.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={loadAnalytics}
+                    disabled={loadingAnalytics}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#F4C430] hover:text-[#111113] text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${loadingAnalytics ? 'animate-spin' : ''}`} />
+                    <span>Refresh</span>
+                  </button>
+                </div>
+
+                {/* Top 4 KPI Cards */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-white/55">
+                      <Eye className="w-3.5 h-3.5 text-[#F4C430]" />
+                      <span>Site Views</span>
+                    </div>
+                    <div className="font-display text-3xl text-[#F7F3E8] mt-1">
+                      {analytics?.totalViews ?? 0}
+                    </div>
+                  </div>
+                  <div className="rounded-2xl bg-[#F4C430]/10 border border-[#F4C430]/35 p-3.5">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#F4C430]">
+                      <MousePointerClick className="w-3.5 h-3.5" />
+                      <span>time:matters Clicks</span>
+                    </div>
+                    <div className="font-display text-3xl text-[#F4C430] mt-1">
+                      {analytics?.sponsorClicks?.['time:matters'] ?? 0}
+                    </div>
+                  </div>
+                  <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-white/55">
+                      <Users className="w-3.5 h-3.5 text-[#E52534]" />
+                      <span>XI Posters</span>
+                    </div>
+                    <div className="font-display text-3xl text-[#F7F3E8] mt-1">
+                      {analytics?.engagements?.xiPosters ?? 0}
+                    </div>
+                  </div>
+                  <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-white/55">
+                      <Sparkles className="w-3.5 h-3.5 text-[#F4C430]" />
+                      <span>Poll Votes</span>
+                    </div>
+                    <div className="font-display text-3xl text-[#F7F3E8] mt-1">
+                      {analytics?.engagements?.pollVotes ?? 0}
+                    </div>
+                  </div>
+                </div>
+
+                {/* 7-Day Activity Sparkline + Most-Viewed Sections */}
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[11px] font-bold uppercase text-[#F4C430]">
+                        Section Traffic
+                      </span>
+                      <span className="font-mono text-[10px] text-white/50">
+                        Inquiries: {analytics?.engagements?.inquiries ?? 0} · Fantasy: {analytics?.engagements?.fantasyClicks ?? 0}
+                      </span>
+                    </div>
+                    <div className="space-y-2">
+                      {Object.entries(analytics?.sections || {})
+                        .sort((a, b) => b[1] - a[1])
+                        .map(([sec, count]) => {
+                          const maxSec = Math.max(
+                            1,
+                            ...Object.values(analytics?.sections || { intro: 1 })
+                          );
+                          const pct = Math.max(6, Math.round((count / maxSec) * 100));
+                          return (
+                            <div key={sec} className="space-y-1">
+                              <div className="flex items-center justify-between text-xs font-mono">
+                                <span className="uppercase text-white/80">{sec}</span>
+                                <span className="text-[#F4C430] font-bold">{count}</span>
+                              </div>
+                              <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                                <div
+                                  className="h-full rounded-full bg-[#F4C430]"
+                                  style={{ width: `${pct}%` }}
+                                />
+                              </div>
+                            </div>
+                          );
+                        })}
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-3">
+                    <div className="font-mono text-[11px] font-bold uppercase text-[#E52534]">
+                      Most-Viewed Titans
+                    </div>
+                    {Object.values(analytics?.players || {}).length === 0 ? (
+                      <p className="text-xs text-white/50 py-4">
+                        Dossier opens will appear here as visitors click player cards.
+                      </p>
+                    ) : (
+                      <div className="space-y-2">
+                        {Object.entries(analytics?.players || {})
+                          .sort((a, b) => b[1].views - a[1].views)
+                          .slice(0, 6)
+                          .map(([pid, info], idx) => (
+                            <div
+                              key={pid}
+                              className="flex items-center justify-between text-xs bg-white/[0.04] rounded-xl px-3 py-2"
+                            >
+                              <span className="font-bold text-white/90 truncate">
+                                <span className="font-mono text-[#F4C430] mr-2">#{idx + 1}</span>
+                                {info.name}
+                              </span>
+                              <span className="font-mono font-bold text-[#F4C430] shrink-0">
+                                {info.views} views
+                              </span>
+                            </div>
+                          ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* Tab 1: Club Identity */}
             {tab === 'club' && (

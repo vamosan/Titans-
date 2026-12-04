@@ -11,6 +11,7 @@ import {
 import { useClub } from '../../context/ClubContext';
 import { TitansCrest } from '../common/TitansCrest';
 import { QuickIntent } from '../hero/TitansIntroStory';
+import { trackEvent } from '../../utils/analytics';
 
 interface JoinAndFooterProps {
   quickIntent?: { type: QuickIntent; seq: number } | null;
@@ -64,6 +65,7 @@ export const JoinAndFooter: React.FC<JoinAndFooterProps> = ({ quickIntent }) => 
   const handleMadLibsSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !contact.trim()) return;
+    trackEvent('inquiry', quickIntent?.type || 'general', name.trim());
     setSubmitted(true);
   };
 
@@ -349,6 +351,7 @@ export const JoinAndFooter: React.FC<JoinAndFooterProps> = ({ quickIntent }) => 
                 href="https://www.time-matters.com"
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackEvent('sponsor', 'time:matters', 'contact_footer')}
                 className="inline-block py-1 transition-transform hover:scale-[1.03]"
                 title="time:matters — Official Main Sponsor"
               >

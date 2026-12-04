@@ -17,6 +17,7 @@ interface SquadCoverflowCarouselProps {
   players: TitanPlayer[];
   onSelectPlayer: (player: TitanPlayer) => void;
   onOpenFullSquad: () => void;
+  onOpenXIBuilder: () => void;
 }
 
 type RoleFilter = 'all' | 'batters' | 'bowlers' | 'allrounders' | 'keepers';
@@ -33,6 +34,7 @@ export const SquadCoverflowCarousel: React.FC<SquadCoverflowCarouselProps> = ({
   players,
   onSelectPlayer,
   onOpenFullSquad,
+  onOpenXIBuilder,
 }) => {
   const [roleFilter, setRoleFilter] = useState<RoleFilter>('all');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -403,6 +405,14 @@ export const SquadCoverflowCarousel: React.FC<SquadCoverflowCarouselProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={onOpenXIBuilder}
+                className="fc-pill fc-pill-crimson px-4 h-9 text-sm"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>PICK PLAYING XI</span>
+              </button>
               <button
                 type="button"
                 onClick={() => onSelectPlayer(centerPlayer)}

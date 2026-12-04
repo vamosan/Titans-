@@ -29,12 +29,14 @@ interface TitansIntroStoryProps {
   onSelectPlayer: (player: TitanPlayer) => void;
   onQuickAction: (intent: QuickIntent) => void;
   onNavigate: (section: NavSection) => void;
+  onOpenXIBuilder: () => void;
 }
 
 export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
   onSelectPlayer,
   onQuickAction,
   onNavigate,
+  onOpenXIBuilder,
 }) => {
   const { data } = useClub();
   const [storyModalOpen, setStoryModalOpen] = useState(false);
@@ -205,6 +207,7 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
         players={players}
         onSelectPlayer={onSelectPlayer}
         onOpenFullSquad={() => onNavigate('squad')}
+        onOpenXIBuilder={onOpenXIBuilder}
       />
 
       {/* =====================================================================

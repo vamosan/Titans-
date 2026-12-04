@@ -24,6 +24,7 @@ import { compressImageFile } from '../../utils/imageUtils';
 interface SquadArenaProps {
   onSelectPlayer: (player: TitanPlayer) => void;
   onAddNewPlayer: () => void;
+  onOpenXIBuilder: () => void;
 }
 
 type RoleFilter = 'all' | 'leaders' | 'batters' | 'pace' | 'allrounders' | 'spin_wk';
@@ -32,6 +33,7 @@ type SortMode = 'mvp' | 'jersey' | 'runs' | 'wickets' | 'catches';
 export const SquadArena: React.FC<SquadArenaProps> = ({
   onSelectPlayer,
   onAddNewPlayer,
+  onOpenXIBuilder,
 }) => {
   const { data, isAdmin, updatePlayer } = useClub();
   const [roleFilter, setRoleFilter] = useState<RoleFilter>('all');
@@ -210,6 +212,15 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <button
+              type="button"
+              onClick={onOpenXIBuilder}
+              className="fc-pill fc-pill-crimson px-5 h-11 text-base shadow-lg"
+            >
+              <Users className="w-4 h-4" />
+              <span>PICK PLAYING XI</span>
+            </button>
+
+            <button
               onClick={handleRandomTitan}
               className="fc-pill fc-pill-gold px-5 h-11 text-base shadow-lg"
             >
@@ -220,7 +231,7 @@ export const SquadArena: React.FC<SquadArenaProps> = ({
             {isAdmin && (
               <button
                 onClick={onAddNewPlayer}
-                className="fc-pill fc-pill-crimson px-5 h-11 text-base"
+                className="fc-pill fc-pill-ghost px-5 h-11 text-base"
               >
                 <Plus className="w-4 h-4" />
                 <span>ADD TITAN</span>

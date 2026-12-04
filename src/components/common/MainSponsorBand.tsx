@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { trackEvent } from '../../utils/analytics';
 
 export const MainSponsorBand: React.FC = () => {
   return (
@@ -27,6 +28,7 @@ export const MainSponsorBand: React.FC = () => {
           href="https://www.time-matters.com"
           target="_blank"
           rel="noreferrer"
+          onClick={() => trackEvent('sponsor', 'time:matters', 'bottom_band')}
           title="Visit time:matters — Official Main Sponsor of Titans Cricket Club"
           className="group inline-flex flex-col items-center gap-3 px-6 py-3 rounded-2xl transition-all duration-300 hover:-translate-y-0.5"
         >
