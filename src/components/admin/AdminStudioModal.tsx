@@ -359,7 +359,7 @@ export const AdminStudioModal: React.FC<AdminStudioModalProps> = ({ onOpenAddPla
                         Section Traffic
                       </span>
                       <span className="font-mono text-[10px] text-white/50">
-                        Inquiries: {analytics?.engagements?.inquiries ?? 0} · Fantasy: {analytics?.engagements?.fantasyClicks ?? 0}
+                        IG: {analytics?.socialClicks?.instagram ?? 0} · CH: {analytics?.socialClicks?.cricheroes ?? 0} · Inquiries: {analytics?.engagements?.inquiries ?? 0}
                       </span>
                     </div>
                     <div className="space-y-2">

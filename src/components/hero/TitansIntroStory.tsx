@@ -22,6 +22,7 @@ import { TitansCrest } from '../common/TitansCrest';
 import { SquadCoverflowCarousel } from '../squad/SquadCoverflowCarousel';
 import { NavSection } from '../layout/SidebarNavigation';
 import { HeroChalkMural } from './HeroChalkMural';
+import { SocialClubhouseStrip } from '../common/SocialClubhouseStrip';
 
 export type QuickIntent = 'trial' | 'friendly' | 'sponsor';
 
@@ -470,6 +471,11 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
           </div>
         </div>
       </section>
+
+      {/* =====================================================================
+          SECTION 5: FOLLOW THE CLUBHOUSE (INSTAGRAM + CRICHEROES)
+          ===================================================================== */}
+      <SocialClubhouseStrip source="intro" />
 
       {/* FULLSCREEN TEAM PHOTO LIGHTBOX */}
       {photoLightboxOpen && (

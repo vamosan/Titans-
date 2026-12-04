@@ -5,6 +5,7 @@ export type AnalyticsEventType =
   | 'section'
   | 'player'
   | 'sponsor'
+  | 'social'
   | 'xi_poster'
   | 'vote'
   | 'inquiry'
@@ -16,6 +17,7 @@ export interface ClubAnalyticsSummary {
   sections: Record<string, number>;
   players: Record<string, { name: string; views: number }>;
   sponsorClicks: Record<string, number>;
+  socialClicks?: Record<string, number>;
   engagements: {
     xiPosters: number;
     pollVotes: number;

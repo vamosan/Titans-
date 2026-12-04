@@ -14,6 +14,7 @@ import {
 import { useClub } from '../../context/ClubContext';
 import { GalleryCategory, MediaMoment } from '../../types/club';
 import { parseYouTubeEmbedUrl, compressImageFile } from '../../utils/imageUtils';
+import { SocialClubhouseStrip } from '../common/SocialClubhouseStrip';
 
 export const GALLERY_CATEGORIES: GalleryCategory[] = [
   'Team Photos',
@@ -336,6 +337,10 @@ export const MomentsVault: React.FC = () => {
             })}
           </div>
         )}
+      </div>
+
+      <div className="mt-12">
+        <SocialClubhouseStrip source="gallery" />
       </div>
 
       {/* Lightbox with Prev / Next Navigation */}

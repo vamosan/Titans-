@@ -16,9 +16,9 @@ export const INITIAL_CLUB_DATA: ClubData = {
       'Born in 2022 out of a tight-knit group of cricket fanatics in Frankfurt & Rhein-Main, Titans started with chilly Saturday morning nets and one shared dream: build a club where fierce competitive cricket meets lifelong camaraderie. Four seasons later, Titans stand proud across regional leagues and the Ruchi Masters T20 — powered by explosive ball-strikers, miserly seamers, electric fielders, and a dressing room that never drops its heads.',
     heroBannerUrl: '/art/titans-six.jpg',
     logoUrl: '/titans-logo.png',
-    instagramUrl: 'https://instagram.com',
-    youtubeUrl: 'https://youtube.com',
-    cricHeroesUrl: 'https://cricheroes.com',
+    instagramUrl: 'https://www.instagram.com/titans.tsgn/',
+    youtubeUrl: '',
+    cricHeroesUrl: 'https://cricheroes.com/team-profile/4220352/tsgn-titans/members',
     ruchiMastersUrl: 'https://ruchimasters.com',
     contactEmail: 'hello@titanscricket.eu',
     whatsappGroupNote: 'Weekend nets every Saturday morning in Frankfurt · Open to passionate cricketers',
@@ -906,7 +906,7 @@ export const INITIAL_CLUB_DATA: ClubData = {
       tournament: 'Frankfurt Spring Warm-Up',
       opponent: 'TBC — Friendly Fixture',
       venue: 'Apex Oval Complex, Frankfurt',
-      cricHeroesUrl: 'https://cricheroes.com',
+      cricHeroesUrl: 'https://cricheroes.com/team-profile/4220352/tsgn-titans/members',
     },
     {
       id: 'm-2026-1',
@@ -920,7 +920,7 @@ export const INITIAL_CLUB_DATA: ClubData = {
       opponentScore: '124/9 (20.0)',
       margin: 'Titans won by 18 runs',
       starPerformer: 'Sagar Rajguru 69 (29) · Bharat Bandaru 4W',
-      cricHeroesUrl: 'https://cricheroes.com',
+      cricHeroesUrl: 'https://cricheroes.com/team-profile/4220352/tsgn-titans/members',
     },
     {
       id: 'm-2026-2',
@@ -934,7 +934,7 @@ export const INITIAL_CLUB_DATA: ClubData = {
       opponentScore: '112/7 (19.1)',
       margin: 'Tight finish · Lost by 3 wickets',
       starPerformer: 'Srihari Nandamuri 37 & 3W',
-      cricHeroesUrl: 'https://cricheroes.com',
+      cricHeroesUrl: 'https://cricheroes.com/team-profile/4220352/tsgn-titans/members',
     },
     {
       id: 'm-2026-3',
@@ -948,7 +948,7 @@ export const INITIAL_CLUB_DATA: ClubData = {
       opponentScore: '122/7 (20.0)',
       margin: 'Fought to the wire · Lost by 23 runs',
       starPerformer: 'Dhananjay Shellikeri 3W & 2 Run-Outs',
-      cricHeroesUrl: 'https://cricheroes.com',
+      cricHeroesUrl: 'https://cricheroes.com/team-profile/4220352/tsgn-titans/members',
     },
     {
       id: 'm-2026-4',
@@ -960,7 +960,7 @@ export const INITIAL_CLUB_DATA: ClubData = {
       result: 'NR',
       margin: 'Washout · Points Shared (1 pt)',
       starPerformer: 'Frankfurt Weather 1–0',
-      cricHeroesUrl: 'https://cricheroes.com',
+      cricHeroesUrl: 'https://cricheroes.com/team-profile/4220352/tsgn-titans/members',
     },
   ],
 

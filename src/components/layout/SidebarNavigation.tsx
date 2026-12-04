@@ -4,7 +4,6 @@ import {
   KeyRound,
   ShieldCheck,
   Instagram,
-  Youtube,
   ExternalLink,
   Menu,
   X,
@@ -18,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useClub } from '../../context/ClubContext';
 import { TitansCrest } from '../common/TitansCrest';
+import { trackEvent } from '../../utils/analytics';
 
 export type NavSection =
   | 'intro'
@@ -233,36 +233,36 @@ export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({
             </p>
           </div>
 
-          <div className="pt-2 border-t border-dashed border-[#111113]/25 flex items-center justify-between gap-2 text-[11px] font-bold text-[#111113]/80">
-            <span>© Titans {new Date().getFullYear()}</span>
-            <div className="flex items-center gap-1.5">
+          <div className="pt-2.5 border-t border-dashed border-[#111113]/25 space-y-2">
+            <div className="grid grid-cols-2 gap-1.5">
               <a
-                href={data.club.instagramUrl}
+                href={data.club.instagramUrl || 'https://www.instagram.com/titans.tsgn/'}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Instagram"
-                className="w-7 h-7 rounded-md bg-[#111113] text-[#F4C430] hover:bg-[#E52534] hover:text-white flex items-center justify-center transition-colors"
+                onClick={() => trackEvent('social', 'instagram', 'sidebar')}
+                aria-label="Instagram @titans.tsgn"
+                className="h-8 px-2.5 rounded-lg bg-[#111113] text-[#F4C430] hover:bg-[#E52534] hover:text-white flex items-center justify-center gap-1.5 text-[10.5px] font-mono font-bold transition-colors"
               >
-                <Instagram className="w-3.5 h-3.5" />
+                <Instagram className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">@titans.tsgn</span>
               </a>
               <a
-                href={data.club.youtubeUrl}
+                href={
+                  data.club.cricHeroesUrl ||
+                  'https://cricheroes.com/team-profile/4220352/tsgn-titans/members'
+                }
                 target="_blank"
                 rel="noreferrer"
-                aria-label="YouTube"
-                className="w-7 h-7 rounded-md bg-[#111113] text-[#F4C430] hover:bg-[#E52534] hover:text-white flex items-center justify-center transition-colors"
+                onClick={() => trackEvent('social', 'cricheroes', 'sidebar')}
+                aria-label="CricHeroes Team Profile"
+                className="h-8 px-2.5 rounded-lg bg-[#111113] text-[#F4C430] hover:bg-[#E52534] hover:text-white flex items-center justify-center gap-1.5 text-[10.5px] font-mono font-bold transition-colors"
               >
-                <Youtube className="w-3.5 h-3.5" />
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">CricHeroes</span>
               </a>
-              <a
-                href={data.club.cricHeroesUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="CricHeroes"
-                className="w-7 h-7 rounded-md bg-[#111113] text-[#F4C430] hover:bg-[#E52534] hover:text-white flex items-center justify-center transition-colors"
-              >
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+            </div>
+            <div className="text-center text-[10.5px] font-bold text-[#111113]/70">
+              © Titans {new Date().getFullYear()} · titanscricket.eu
             </div>
           </div>
         </div>
@@ -376,25 +376,34 @@ export const SidebarNavigation: React.FC<SidebarNavigationProps> = ({
               <CheckCircle2 className="w-4 h-4 text-[#E52534]" />
               <span>JOIN THE TITANS</span>
             </button>
-            <div className="pt-3 flex items-center justify-between text-xs font-bold">
-              <span>© Titans {new Date().getFullYear()} · titanscricket.eu</span>
-              <div className="flex gap-2">
+            <div className="pt-3 space-y-2.5">
+              <div className="grid grid-cols-2 gap-2">
                 <a
-                  href={data.club.instagramUrl}
+                  href={data.club.instagramUrl || 'https://www.instagram.com/titans.tsgn/'}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-8 h-8 rounded-md bg-[#111113] text-[#F4C430] flex items-center justify-center"
+                  onClick={() => trackEvent('social', 'instagram', 'mobile_drawer')}
+                  className="h-10 px-3 rounded-xl bg-[#111113] text-[#F4C430] flex items-center justify-center gap-1.5 text-xs font-mono font-bold"
                 >
-                  <Instagram className="w-4 h-4" />
+                  <Instagram className="w-4 h-4 shrink-0" />
+                  <span>@titans.tsgn</span>
                 </a>
                 <a
-                  href={data.club.youtubeUrl}
+                  href={
+                    data.club.cricHeroesUrl ||
+                    'https://cricheroes.com/team-profile/4220352/tsgn-titans/members'
+                  }
                   target="_blank"
                   rel="noreferrer"
-                  className="w-8 h-8 rounded-md bg-[#111113] text-[#F4C430] flex items-center justify-center"
+                  onClick={() => trackEvent('social', 'cricheroes', 'mobile_drawer')}
+                  className="h-10 px-3 rounded-xl bg-[#111113] text-[#F4C430] flex items-center justify-center gap-1.5 text-xs font-mono font-bold"
                 >
-                  <Youtube className="w-4 h-4" />
+                  <ExternalLink className="w-4 h-4 shrink-0" />
+                  <span>CricHeroes</span>
                 </a>
+              </div>
+              <div className="text-center text-xs font-bold text-[#111113]/75">
+                © Titans {new Date().getFullYear()} · titanscricket.eu
               </div>
             </div>
           </div>

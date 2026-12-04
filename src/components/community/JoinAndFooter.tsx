@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   Mail,
   ExternalLink,
+  Instagram,
   Check,
   MessageCircle,
 } from 'lucide-react';
@@ -312,7 +313,7 @@ export const JoinAndFooter: React.FC<JoinAndFooterProps> = ({ quickIntent }) => 
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-8 sm:gap-12 text-lg sm:text-xl font-extrabold">
+          <div className="flex flex-wrap items-center gap-6 sm:gap-10 text-lg sm:text-xl font-extrabold">
             <a
               href={`mailto:${data.club.contactEmail}`}
               className="inline-flex items-center gap-2.5 text-[#111113] hover:opacity-80"
@@ -322,13 +323,28 @@ export const JoinAndFooter: React.FC<JoinAndFooterProps> = ({ quickIntent }) => 
             </a>
 
             <a
-              href={data.club.cricHeroesUrl}
+              href={data.club.instagramUrl || 'https://www.instagram.com/titans.tsgn/'}
               target="_blank"
               rel="noreferrer"
+              onClick={() => trackEvent('social', 'instagram', 'contact_footer')}
+              className="inline-flex items-center gap-2.5 text-[#111113] hover:opacity-80"
+            >
+              <Instagram className="w-5 h-5 text-[#E52534]" />
+              <span className="crimson-wave">@titans.tsgn</span>
+            </a>
+
+            <a
+              href={
+                data.club.cricHeroesUrl ||
+                'https://cricheroes.com/team-profile/4220352/tsgn-titans/members'
+              }
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackEvent('social', 'cricheroes', 'contact_footer')}
               className="inline-flex items-center gap-2.5 text-[#111113] hover:opacity-80"
             >
               <ExternalLink className="w-5 h-5 text-[#E52534]" />
-              <span className="crimson-wave">titanscricket.eu · CricHeroes</span>
+              <span className="crimson-wave">CricHeroes Team Profile</span>
             </a>
           </div>
 

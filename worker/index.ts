@@ -27,6 +27,7 @@ interface ClubAnalytics {
   sections: Record<string, number>;
   players: Record<string, { name: string; views: number }>;
   sponsorClicks: Record<string, number>;
+  socialClicks: Record<string, number>;
   engagements: {
     xiPosters: number;
     pollVotes: number;
@@ -92,6 +93,10 @@ function createDefaultAnalytics(): ClubAnalytics {
     sponsorClicks: {
       'time:matters': 0,
     },
+    socialClicks: {
+      instagram: 0,
+      cricheroes: 0,
+    },
     engagements: {
       xiPosters: 0,
       pollVotes: 0,
@@ -129,6 +134,7 @@ async function loadAnalytics(env: Env): Promise<ClubAnalytics> {
         ...stored,
         sections: { ...def.sections, ...(stored.sections || {}) },
         sponsorClicks: { ...def.sponsorClicks, ...(stored.sponsorClicks || {}) },
+        socialClicks: { ...def.socialClicks, ...(stored.socialClicks || {}) },
         engagements: { ...def.engagements, ...(stored.engagements || {}) },
         players: stored.players || {},
         dailyViews: stored.dailyViews || {},
@@ -275,6 +281,8 @@ async function handleAnalytics(request: Request, env: Env): Promise<Response> {
       } else if (body.type === 'sponsor') {
         const sponsorName = body.key || 'time:matters';
         analytics.sponsorClicks[sponsorName] = (analytics.sponsorClicks[sponsorName] || 0) + 1;
+      } else if (body.type === 'social' && body.key) {
+        analytics.socialClicks[body.key] = (analytics.socialClicks[body.key] || 0) + 1;
       } else if (body.type === 'xi_poster') {
         analytics.engagements.xiPosters += 1;
       } else if (body.type === 'vote') {
