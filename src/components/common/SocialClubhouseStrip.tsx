@@ -98,6 +98,30 @@ function formatShortDate(iso: string): string {
   }
 }
 
+function splitCaption(raw: string): { headline: string; body: string } {
+  const cleaned = raw
+    .replace(/\s*#[\w-]+/g, '')
+    .replace(/\s*@[\w.]+/g, '')
+    .replace(/\bTSGN\s+/gi, '')
+    .replace(/\.{3,}/g, '')
+    .trim();
+  if (!cleaned) {
+    return { headline: 'Titans Cricket Club · Frankfurt', body: '' };
+  }
+  const lines = cleaned
+    .split(/\r?\n+/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  if (lines.length >= 2) {
+    return { headline: lines[0], body: lines.slice(1).join(' ') };
+  }
+  const sentences = cleaned.split(/(?<=[.!?])\s+/);
+  if (sentences.length >= 2 && sentences[0].length <= 68) {
+    return { headline: sentences[0], body: sentences.slice(1).join(' ') };
+  }
+  return { headline: cleaned, body: '' };
+}
+
 export const SocialClubhouseStrip: React.FC<SocialClubhouseStripProps> = ({
   source = 'intro',
 }) => {
@@ -217,7 +241,7 @@ export const SocialClubhouseStrip: React.FC<SocialClubhouseStripProps> = ({
                 )}
               </div>
               <h2 className="font-display text-[34px] sm:text-[46px] leading-[0.9] text-[#F7F3E8] mt-0.5">
-                TITANS <span className="text-[#F4C430]">FEED</span>
+                @TITANS <span className="text-[#F4C430]">FEED</span>
               </h2>
             </div>
           </div>
@@ -231,7 +255,7 @@ export const SocialClubhouseStrip: React.FC<SocialClubhouseStripProps> = ({
               className="fc-pill fc-pill-gold px-4 h-10 text-sm"
             >
               <Instagram className="w-4 h-4" />
-              <span>FOLLOW TITANS</span>
+              <span>FOLLOW @TITANS</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
 
@@ -316,16 +340,28 @@ export const SocialClubhouseStrip: React.FC<SocialClubhouseStripProps> = ({
                     </div>
                   </div>
 
-                  {/* Clean Caption Preview */}
-                  <div className="p-3 sm:p-3.5 flex-1 flex flex-col justify-between gap-2">
-                    <p className="text-xs text-[#F7F3E8]/85 line-clamp-2 leading-snug group-hover:text-[#F7F3E8]">
-                      {captionText || 'Titans Cricket Club · Frankfurt'}
-                    </p>
-                    <div className="flex items-center justify-between text-[10px] font-mono font-bold text-[#F4C430]">
-                      <span>VIEW POST</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </div>
-                  </div>
+                  {/* Editorial Zine Caption Preview */}
+                  {(() => {
+                    const { headline, body } = splitCaption(captionText);
+                    return (
+                      <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-2.5">
+                        <div className="space-y-1">
+                          <div className="font-marker text-[17px] sm:text-[19px] leading-[1.12] text-[#F7F3E8] group-hover:text-[#F4C430] transition-colors line-clamp-2">
+                            {headline}
+                          </div>
+                          {body && (
+                            <p className="text-[11.5px] italic text-[#9BA2AE] line-clamp-2 leading-snug">
+                              {body}
+                            </p>
+                          )}
+                        </div>
+                        <div className="flex items-center justify-between pt-2 border-t border-dashed border-white/10 text-[10px] font-mono font-bold text-[#F4C430]">
+                          <span>VIEW POST</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </button>
               );
             })}
@@ -461,7 +497,7 @@ export const SocialClubhouseStrip: React.FC<SocialClubhouseStripProps> = ({
                   )}
                   <div>
                     <div className="font-mono text-sm font-extrabold text-[#F4C430]">
-                      TITANS · INSTAGRAM
+                      @TITANS · INSTAGRAM
                     </div>
                     <div className="font-mono text-[10.5px] text-[#9BA2AE]">
                       {formatShortDate(activePost.timestamp)} · Frankfurt
