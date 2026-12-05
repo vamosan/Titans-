@@ -22,6 +22,7 @@ import { useClub } from '../../context/ClubContext';
 import { compressImageFile } from '../../utils/imageUtils';
 import { fetchAnalyticsSummary, ClubAnalyticsSummary } from '../../utils/analytics';
 import { MediaMoment } from '../../types/club';
+import { CricHeroesSyncPanel } from './CricHeroesSyncPanel';
 
 interface AdminStudioModalProps {
   onOpenAddPlayer: () => void;
@@ -44,7 +45,9 @@ export const AdminStudioModal: React.FC<AdminStudioModalProps> = ({ onOpenAddPla
 
   const [pin, setPin] = useState('');
   const [pinError, setPinError] = useState('');
-  const [tab, setTab] = useState<'analytics' | 'club' | 'journey' | 'match' | 'moment'>('analytics');
+  const [tab, setTab] = useState<
+    'analytics' | 'cricheroes' | 'club' | 'journey' | 'match' | 'moment'
+  >('analytics');
   const [analytics, setAnalytics] = useState<ClubAnalyticsSummary | null>(null);
   const [loadingAnalytics, setLoadingAnalytics] = useState(false);
 
@@ -193,7 +196,7 @@ export const AdminStudioModal: React.FC<AdminStudioModalProps> = ({ onOpenAddPla
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#141416] border border-white/15 text-[#F7F3E8] shadow-2xl"
+        className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#141416] border border-white/15 text-[#F7F3E8] shadow-2xl"
       >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
@@ -253,6 +256,7 @@ export const AdminStudioModal: React.FC<AdminStudioModalProps> = ({ onOpenAddPla
               <div className="flex flex-wrap gap-1.5">
                 {[
                   { id: 'analytics', label: 'Analytics', icon: BarChart3 },
+                  { id: 'cricheroes', label: 'CricHeroes Sync', icon: RefreshCw },
                   { id: 'club', label: 'Club & Brand', icon: Settings },
                   { id: 'journey', label: '+ Journey', icon: Calendar },
                   { id: 'match', label: '+ Match', icon: Trophy },
@@ -423,7 +427,10 @@ export const AdminStudioModal: React.FC<AdminStudioModalProps> = ({ onOpenAddPla
               </div>
             )}
 
-            {/* Tab 1: Club Identity */}
+            {/* Tab 1: CricHeroes Live Sync (CSV / Copy-Paste + Post-Match Scorecard) */}
+            {tab === 'cricheroes' && <CricHeroesSyncPanel />}
+
+            {/* Tab 2: Club Identity */}
             {tab === 'club' && (
               <div className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-3">

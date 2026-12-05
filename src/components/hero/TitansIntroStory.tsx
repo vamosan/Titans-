@@ -22,6 +22,7 @@ import { TitansCrest } from '../common/TitansCrest';
 import { SquadCoverflowCarousel } from '../squad/SquadCoverflowCarousel';
 import { NavSection } from '../layout/SidebarNavigation';
 import { HeroChalkMural } from './HeroChalkMural';
+import { MainStatsPulse } from './MainStatsPulse';
 import { SocialClubhouseStrip } from '../common/SocialClubhouseStrip';
 
 export type QuickIntent = 'trial' | 'friendly' | 'sponsor';
@@ -209,6 +210,15 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
         onSelectPlayer={onSelectPlayer}
         onOpenFullSquad={() => onNavigate('squad')}
         onOpenXIBuilder={onOpenXIBuilder}
+      />
+
+      {/* =====================================================================
+          SECTION 2B: LIVE 2026 MAIN STATS PULSE (CRICHEROES SYNCED)
+          ===================================================================== */}
+      <MainStatsPulse
+        onSelectPlayer={onSelectPlayer}
+        onOpenStats={() => onNavigate('stats')}
+        onOpenMatchday={() => onNavigate('matchday')}
       />
 
       {/* =====================================================================

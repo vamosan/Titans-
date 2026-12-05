@@ -22,11 +22,13 @@ interface ClubContextValue {
   logoutAdmin: () => void;
   updateClubInfo: (patch: Partial<ClubInfo>) => void;
   updatePlayer: (player: TitanPlayer) => void;
+  bulkUpdatePlayers: (players: TitanPlayer[]) => void;
   addPlayer: (player: TitanPlayer) => void;
   deletePlayer: (playerId: string) => void;
   addMilestone: (milestone: JourneyMilestone) => void;
   deleteMilestone: (id: string) => void;
   addMatch: (match: ClubMatch) => void;
+  recordMatchAndStats: (match: ClubMatch, seasonRecord: ClubInfo['seasonRecord']) => void;
   deleteMatch: (id: string) => void;
   addMoment: (moment: MediaMoment) => void;
   deleteMoment: (id: string) => void;
@@ -147,6 +149,24 @@ export const ClubProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
   };
 
+  const bulkUpdatePlayers = (players: TitanPlayer[]) => {
+    persistData({
+      ...data,
+      players,
+    });
+  };
+
+  const recordMatchAndStats = (match: ClubMatch, seasonRecord: ClubInfo['seasonRecord']) => {
+    persistData({
+      ...data,
+      club: {
+        ...data.club,
+        seasonRecord,
+      },
+      matches: [match, ...data.matches],
+    });
+  };
+
   const addMilestone = (milestone: JourneyMilestone) => {
     persistData({
       ...data,
@@ -206,11 +226,13 @@ export const ClubProvider: React.FC<{ children: React.ReactNode }> = ({ children
         logoutAdmin,
         updateClubInfo,
         updatePlayer,
+        bulkUpdatePlayers,
         addPlayer,
         deletePlayer,
         addMilestone,
         deleteMilestone,
         addMatch,
+        recordMatchAndStats,
         deleteMatch,
         addMoment,
         deleteMoment,
