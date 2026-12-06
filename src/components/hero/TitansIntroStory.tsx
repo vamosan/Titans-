@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   SkipForward,
   ArrowRight,
@@ -15,15 +15,13 @@ import {
   Sparkles,
   Maximize2,
   ImagePlus,
-  Play,
-  Pause,
-  Film,
 } from 'lucide-react';
 import { useClub } from '../../context/ClubContext';
 import { TitanPlayer } from '../../types/club';
 import { TitansCrest } from '../common/TitansCrest';
 import { SquadCoverflowCarousel } from '../squad/SquadCoverflowCarousel';
 import { NavSection } from '../layout/SidebarNavigation';
+import { HeroChalkMural } from './HeroChalkMural';
 import { MainStatsPulse } from './MainStatsPulse';
 import { SocialClubhouseStrip } from '../common/SocialClubhouseStrip';
 
@@ -45,21 +43,6 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
   const { data } = useClub();
   const [storyModalOpen, setStoryModalOpen] = useState(false);
   const [photoLightboxOpen, setPhotoLightboxOpen] = useState(false);
-  const [reelModalOpen, setReelModalOpen] = useState(false);
-  const [heroVideoPaused, setHeroVideoPaused] = useState(false);
-  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
-
-  const toggleHeroVideo = () => {
-    const el = heroVideoRef.current;
-    if (!el) return;
-    if (el.paused) {
-      el.play().catch(() => {});
-      setHeroVideoPaused(false);
-    } else {
-      el.pause();
-      setHeroVideoPaused(true);
-    }
-  };
 
   const { club, players } = data;
 
@@ -99,35 +82,19 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
   return (
     <div className="relative">
       {/* =====================================================================
-          SECTION 1: #intro — FLOODLIT LOOPING BACKGROUND INTRO VIDEO HERO
+          SECTION 1: #intro — EDITORIAL FLOODLIT HERO + BLENDED VICTORY POSTER
           ===================================================================== */}
       <section
         id="intro"
-        className="relative flex flex-col justify-center min-h-[560px] lg:min-h-[640px] px-5 sm:px-8 lg:px-12 pt-28 lg:pt-14 pb-10 overflow-hidden"
+        className="relative flex flex-col justify-center px-5 sm:px-8 lg:px-12 pt-28 lg:pt-14 pb-8 overflow-hidden"
       >
-        {/* Full-Bleed Looping Karmayudh-Style Intro Video Background */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#0D0E12]">
-          <video
-            ref={heroVideoRef}
-            src="/video/titans-hero-loop.mp4"
-            poster="/team/titans-squad-celebration.jpg"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            aria-hidden="true"
-            className="w-full h-full object-cover object-center opacity-75 scale-[1.01]"
-          />
-          {/* Cinematic Directional Readability Scrims (Left dark for H1 legibility, right open for video!) */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#111113]/95 via-[#111113]/68 to-[#111113]/25" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#111113]/75 via-transparent via-45% to-[#111113]" />
-          {/* Subtle Ambient Floodlight Atmosphere */}
-          <div className="absolute -top-24 right-12 w-[420px] h-[420px] rounded-full bg-[#F4C430]/10 blur-[130px]" />
-          <div className="absolute bottom-0 left-1/4 w-[340px] h-[340px] rounded-full bg-[#E52534]/10 blur-[130px]" />
+        {/* Subtle Ambient Floodlight Atmosphere */}
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute -top-24 right-12 w-[440px] h-[440px] rounded-full bg-[#F4C430]/12 blur-[130px]" />
+          <div className="absolute bottom-0 left-1/4 w-[360px] h-[360px] rounded-full bg-[#E52534]/10 blur-[130px]" />
         </div>
 
-        <div className="relative z-10 max-w-[1060px] mx-auto w-full">
+        <div className="relative max-w-[1060px] mx-auto w-full">
           {/* Top Utility Row */}
           <div className="flex items-center justify-between gap-4 mb-6">
             <div className="inline-flex items-center gap-2 text-[#D4D9E2] -rotate-2">
@@ -142,7 +109,7 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
                 <circle cx="8" cy="22" r="3" stroke="#F4C430" strokeWidth="2.4" />
                 <circle cx="20" cy="18" r="3" stroke="#F4C430" strokeWidth="2.4" />
               </svg>
-              <span className="font-marker text-base sm:text-lg leading-tight text-[#F7F3E8]/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+              <span className="font-marker text-base sm:text-lg leading-tight text-[#F7F3E8]/85">
                 *UMPIRE’S CALL — PLAY!*
               </span>
             </div>
@@ -150,16 +117,8 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setReelModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full bg-[#E52534]/90 hover:bg-[#F4C430] text-white hover:text-[#111113] border border-white/20 font-mono text-xs font-bold transition-colors cursor-pointer backdrop-blur-md shadow-lg"
-              >
-                <Film className="w-3.5 h-3.5" />
-                <span>WATCH REEL</span>
-              </button>
-              <button
-                type="button"
                 onClick={() => setStoryModalOpen(true)}
-                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full bg-[#1C1D22]/85 hover:bg-[#F4C430] text-[#F7F3E8] hover:text-[#111113] border border-white/15 font-mono text-xs font-bold transition-colors cursor-pointer backdrop-blur-md"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full bg-[#1C1D22] hover:bg-[#F4C430] text-[#F7F3E8] hover:text-[#111113] border border-white/15 font-mono text-xs font-bold transition-colors cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#F4C430]" />
                 <span>OUR STORY</span>
@@ -175,14 +134,14 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
             </div>
           </div>
 
-          {/* 12-Col Hero Split: Monumental H1 Left | Open Cinema Window Right for Looping Promo */}
-          <div className="grid lg:grid-cols-12 gap-6 items-end py-4 lg:py-10">
-            <div className="lg:col-span-7">
+          {/* 12-Col Hero Split: Monumental H1 Left | Seamless Chalk Cricket Line-Art Right */}
+          <div className="grid lg:grid-cols-12 gap-4 lg:gap-6 items-center">
+            <div className="lg:col-span-6">
               <h1 className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-                <span className="font-display text-[120px] sm:text-[160px] xl:text-[184px] leading-[0.82] text-[#F7F3E8] tracking-tighter drop-shadow-[0_14px_34px_rgba(0,0,0,0.85)] select-none">
+                <span className="font-display text-[120px] sm:text-[160px] xl:text-[184px] leading-[0.82] text-[#F7F3E8] tracking-tighter drop-shadow-[0_14px_34px_rgba(0,0,0,0.65)] select-none">
                   {players.length}
                 </span>
-                <span className="font-display text-[44px] sm:text-[58px] xl:text-[70px] leading-[0.88] text-[#F7F3E8] drop-shadow-[0_10px_28px_rgba(0,0,0,0.85)]">
+                <span className="font-display text-[44px] sm:text-[58px] xl:text-[70px] leading-[0.88] text-[#F7F3E8] drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)]">
                   <span className="block">TITANS</span>
                   <span className="block">ONE CLUB</span>
                   <span className="block text-[#F4C430]">FRANKFURT</span>
@@ -191,43 +150,21 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
               </h1>
 
               {/* Signature Club Manifesto Line */}
-              <p className="mt-5 text-base sm:text-lg text-[#F7F3E8]/95 max-w-lg leading-relaxed border-l-4 border-[#F4C430] pl-4 drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+              <p className="mt-5 text-base sm:text-lg text-[#F7F3E8]/90 max-w-lg leading-relaxed border-l-4 border-[#F4C430] pl-4">
                 More than a cricket squad — a brotherhood forged on Frankfurt turf since{' '}
                 {club.establishedYear}. Fearless chases, lethal death spells, and {players.length}{' '}
                 characters who turn every Sunday into stadium night.
               </p>
             </div>
 
-            {/* Right Cinema Controls Pill — Keeps Right 40% Open So Looping Video Shines Through */}
-            <div className="lg:col-span-5 flex lg:justify-end items-end">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#111113]/75 backdrop-blur-md border border-white/15 px-3 py-1.5 shadow-xl">
-                <span className="w-2 h-2 rounded-full bg-[#E52534] animate-pulse" />
-                <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#F7F3E8]/85">
-                  2026 ANTHEM LOOP
-                </span>
-                <button
-                  type="button"
-                  onClick={toggleHeroVideo}
-                  aria-label={heroVideoPaused ? 'Play background video' : 'Pause background video'}
-                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-[#F4C430] text-[#F7F3E8] hover:text-[#111113] flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  {heroVideoPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setReelModalOpen(true)}
-                  aria-label="Watch full Titans promo reel"
-                  className="inline-flex items-center gap-1 px-2.5 h-7 rounded-full bg-[#F4C430] hover:bg-[#ffd54f] text-[#111113] font-mono text-[10.5px] font-extrabold transition-colors cursor-pointer"
-                >
-                  <Maximize2 className="w-3 h-3" />
-                  <span>FULL REEL</span>
-                </button>
-              </div>
+            {/* True Transparent Animated Chalk Cricket Mural (ZERO outer box — glows & animates directly on canvas!) */}
+            <div className="lg:col-span-6 flex items-center justify-center relative">
+              <HeroChalkMural />
             </div>
           </div>
 
           {/* Above-the-Fold "New here?" Quick-Action Bar (Trials · Friendlies · Sponsors) */}
-          <div className="mt-4 rounded-2xl bg-[#141416]/85 backdrop-blur-md border border-white/15 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-2xl">
+          <div className="mt-6 rounded-2xl bg-[#191A20]/90 backdrop-blur-md border border-white/15 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="font-marker text-base sm:text-lg text-[#F4C430]">NEW HERE?</span>
               <span className="hidden sm:inline text-xs font-mono text-[#9BA2AE]">
@@ -549,49 +486,6 @@ export const TitansIntroStory: React.FC<TitansIntroStoryProps> = ({
           SECTION 5: FOLLOW THE CLUBHOUSE (INSTAGRAM + CRICHEROES)
           ===================================================================== */}
       <SocialClubhouseStrip source="intro" />
-
-      {/* FULLSCREEN TITANS ANTHEM REEL THEATER LIGHTBOX */}
-      {reelModalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Titans 2026 Anthem Promo Reel"
-          onClick={() => setReelModalOpen(false)}
-          className="fixed inset-0 z-[115] bg-black/94 backdrop-blur-xl flex items-center justify-center p-4 sm:p-8"
-        >
-          <button
-            type="button"
-            onClick={() => setReelModalOpen(false)}
-            aria-label="Close Anthem Reel"
-            className="absolute top-5 right-5 w-11 h-11 rounded-full bg-[#F4C430] text-[#111113] hover:bg-[#E52534] hover:text-white flex items-center justify-center cursor-pointer transition-colors"
-          >
-            <X className="w-5 h-5 stroke-[2.8]" />
-          </button>
-
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="max-w-5xl w-full space-y-3 text-center"
-          >
-            <video
-              src="/video/titans-hero-loop.mp4"
-              poster="/team/titans-squad-celebration.jpg"
-              controls
-              autoPlay
-              loop
-              playsInline
-              className="w-full max-h-[80vh] rounded-2xl border border-[#F4C430]/35 shadow-2xl mx-auto bg-black"
-            />
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              <span className="font-display text-2xl text-[#F4C430]">
-                TITANS FRANKFURT · 2026 ANTHEM REEL
-              </span>
-              <span className="font-mono text-xs text-[#9BA2AE]">
-                · Real Squad Photos &amp; Cutouts
-              </span>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* FULLSCREEN TEAM PHOTO LIGHTBOX */}
       {photoLightboxOpen && (
