@@ -11,6 +11,24 @@ import { INITIAL_CLUB_DATA } from '../data/initialClubData';
 
 const STORAGE_KEY = 'titans_club_data_v12';
 
+// Ensure newly deployed static studio cutouts / live IPL pose videos hydrate cleanly
+// even when visitors already have cached localStorage or earlier TITANS_KV snapshots.
+const mergeDefaultPlayerMedia = (clubData: ClubData): ClubData => {
+  const seedById = new Map(INITIAL_CLUB_DATA.players.map((p) => [p.id, p]));
+  return {
+    ...clubData,
+    players: clubData.players.map((p) => {
+      const seed = seedById.get(p.id);
+      if (!seed) return p;
+      return {
+        ...p,
+        photoUrl: p.photoUrl || seed.photoUrl,
+        poseVideoUrl: p.poseVideoUrl || seed.poseVideoUrl,
+      };
+    }),
+  };
+};
+
 interface ClubContextValue {
   data: ClubData;
   isAdmin: boolean;
@@ -44,7 +62,7 @@ export const ClubProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (saved) {
         const parsed = JSON.parse(saved) as ClubData;
         if (parsed?.club && Array.isArray(parsed?.players)) {
-          return parsed;
+          return mergeDefaultPlayerMedia(parsed);
         }
       }
     } catch {
@@ -69,8 +87,9 @@ export const ClubProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const json = await res.json();
         if (!active) return;
         if (json && json.club && Array.isArray(json.players)) {
-          setData(json as ClubData);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(json));
+          const merged = mergeDefaultPlayerMedia(json as ClubData);
+          setData(merged);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
           setSyncStatus('synced');
         }
       } catch {

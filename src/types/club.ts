@@ -26,6 +26,7 @@ export interface TitanPlayer {
   isWicketKeeper?: boolean;
   joinedYear: number;
   photoUrl?: string;
+  poseVideoUrl?: string; // Live broadcast head-up / arms-crossed motion pose clip
   photoPosY?: number; // 0-100 vertical focus
   idPassNumber: string;
   knownFor: string;

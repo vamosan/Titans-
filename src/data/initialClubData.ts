@@ -86,6 +86,7 @@ export const INITIAL_CLUB_DATA: ClubData = {
       isViceCaptain: true,
       joinedYear: 2022,
       photoUrl: '/players/bharat-bandaru.png',
+      poseVideoUrl: '/players/video/bharat-bandaru.mp4',
       photoPosY: 14,
       idPassNumber: 'TT-2026-02',
       knownFor: '4-wicket match-turning spells & ice-cold 4.57 economy',

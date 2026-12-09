@@ -58,6 +58,8 @@ export const SquadCoverflowCarousel: React.FC<SquadCoverflowCarouselProps> = ({
         ? players.filter((p) => p.role === 'pace_allrounder' || p.role === 'spin_allrounder')
         : players.filter((p) => p.role === 'wk_batter' || p.isWicketKeeper);
     return [...base].sort((a, b) => {
+      if (a.poseVideoUrl && !b.poseVideoUrl) return -1;
+      if (!a.poseVideoUrl && b.poseVideoUrl) return 1;
       if (a.photoUrl && !b.photoUrl) return -1;
       if (!a.photoUrl && b.photoUrl) return 1;
       if (a.isCaptain && !b.isCaptain) return -1;
