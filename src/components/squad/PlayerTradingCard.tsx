@@ -3,7 +3,7 @@ import { Crown, Shield, Camera, ArrowUpRight } from 'lucide-react';
 import { TitanPlayer, PlayerRole } from '../../types/club';
 import { compressImageFile } from '../../utils/imageUtils';
 import { HoloTiltWrapper } from './HoloTiltWrapper';
-import { TitansJerseyArt } from './TitansJerseyArt';
+import { AnimatedPlayerStage } from './AnimatedPlayerStage';
 
 export const ROLE_META: Record<
   PlayerRole,
@@ -99,12 +99,8 @@ export const PlayerTradingCard: React.FC<PlayerTradingCardProps> = ({
             : 'border-white/12 hover:border-[#F4C430] shadow-[0_14px_30px_rgba(0,0,0,0.45)]'
         }`}
       >
-        {/* Portrait / Bespoke Jersey Stage */}
+        {/* Portrait / Bespoke Jersey Stage (Live Broadcast Hover + 3D Parallax) */}
         <div className="relative h-[222px] bg-gradient-to-b from-[#17181E] via-[#121318] to-[#1C1D22] overflow-hidden">
-          <div className="pointer-events-none absolute -right-1 -top-3 font-display text-[124px] leading-none text-[#F7F3E8]/[0.045] select-none">
-            {String(player.jerseyNumber).padStart(2, '0')}
-          </div>
-
           {/* Top Left OVR Stamp */}
           <div className="absolute top-3 left-3 z-20 flex flex-col items-center px-2.5 py-1.5 rounded-xl bg-[#111216]/90 border border-white/15 backdrop-blur-sm">
             <span className="font-display text-[24px] leading-none text-[#F7F3E8]">{ovr}</span>
@@ -151,26 +147,13 @@ export const PlayerTradingCard: React.FC<PlayerTradingCardProps> = ({
             </label>
           )}
 
-          {player.photoUrl ? (
-            <img
-              src={player.photoUrl}
-              alt={player.name}
-              style={{ objectPosition: `50% ${player.photoPosY ?? 22}%` }}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center pt-4 pb-1 px-4">
-              <TitansJerseyArt
-                name={player.name}
-                jerseyNumber={player.jerseyNumber}
-                accent={accent}
-                compact
-                className="w-[184px] h-[184px] transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-1"
-              />
-            </div>
-          )}
-
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#1C1D22] to-transparent" />
+          <AnimatedPlayerStage
+            player={player}
+            accent={accent}
+            active={Boolean(player.photoUrl?.toLowerCase().endsWith('.png'))}
+            variant="card"
+            fadeToColor="#1C1D22"
+          />
         </div>
 
         {/* Info Body */}

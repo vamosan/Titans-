@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { TitanPlayer } from '../../types/club';
 import { ROLE_META, getOverallRating } from './PlayerTradingCard';
-import { TitansJerseyArt } from './TitansJerseyArt';
+import { AnimatedPlayerStage } from './AnimatedPlayerStage';
 import { getInitials } from '../../utils/imageUtils';
 
 interface PlayerDossierModalProps {
@@ -274,26 +274,22 @@ export const PlayerDossierModal: React.FC<PlayerDossierModalProps> = ({
           <div className="lg:col-span-5 space-y-4">
             <div className="relative rounded-3xl bg-[#0D0E12] border border-white/15 overflow-hidden">
               <div className="relative h-[280px] sm:h-[310px]">
-                <div className="pointer-events-none absolute right-2 top-0 font-display text-[144px] leading-none text-[#F7F3E8]/[0.045] select-none">
-                  {String(player.jerseyNumber).padStart(2, '0')}
-                </div>
-
-                <div className="absolute top-3.5 left-3.5 z-10 px-2.5 py-1.5 rounded-xl bg-[#F4C430] text-[#111113] text-center">
+                <div className="absolute top-3.5 left-3.5 z-20 px-2.5 py-1.5 rounded-xl bg-[#F4C430] text-[#111113] text-center shadow-lg">
                   <div className="font-display text-3xl leading-none">{ovr}</div>
                   <div className="font-marker text-[10px] leading-none text-[#E52534] mt-0.5">
                     {meta.short}
                   </div>
                 </div>
 
-                <div className="absolute top-3.5 right-3.5 z-10 flex flex-col items-end gap-1.5">
+                <div className="absolute top-3.5 right-3.5 z-20 flex flex-col items-end gap-1.5">
                   {player.isCaptain && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F4C430] text-[#111113] font-marker text-xs -rotate-2">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F4C430] text-[#111113] font-marker text-xs -rotate-2 shadow">
                       <Crown className="w-3.5 h-3.5" />
                       CLUB CAPTAIN
                     </span>
                   )}
                   {player.isViceCaptain && !player.isCaptain && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#E52534] text-white font-marker text-xs rotate-1">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#E52534] text-white font-marker text-xs rotate-1 shadow">
                       <Shield className="w-3.5 h-3.5" />
                       VICE-CAPTAIN
                     </span>
@@ -303,35 +299,13 @@ export const PlayerDossierModal: React.FC<PlayerDossierModalProps> = ({
                   </span>
                 </div>
 
-                {player.photoUrl ? (
-                  player.photoUrl.toLowerCase().endsWith('.png') ? (
-                    <div className="w-full h-full flex items-end justify-center pt-4">
-                      <img
-                        src={player.photoUrl}
-                        alt={player.name}
-                        className="h-full w-auto object-contain object-bottom drop-shadow-[0_18px_28px_rgba(0,0,0,0.8)]"
-                      />
-                    </div>
-                  ) : (
-                    <img
-                      src={player.photoUrl}
-                      alt={player.name}
-                      style={{ objectPosition: `50% ${player.photoPosY ?? 14}%` }}
-                      className="w-full h-full object-cover"
-                    />
-                  )
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center pt-3">
-                    <TitansJerseyArt
-                      name={player.name}
-                      jerseyNumber={player.jerseyNumber}
-                      accent={meta.accent}
-                      className="w-[235px] h-[235px]"
-                    />
-                  </div>
-                )}
-
-                <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0D0E12] to-transparent" />
+                <AnimatedPlayerStage
+                  player={player}
+                  accent={meta.accent}
+                  active
+                  variant="dossier"
+                  fadeToColor="#0D0E12"
+                />
               </div>
 
               <div className="p-4 pt-1.5 space-y-3">

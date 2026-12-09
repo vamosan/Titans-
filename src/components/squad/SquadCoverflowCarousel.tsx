@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { TitanPlayer } from '../../types/club';
 import { ROLE_META, getOverallRating } from './PlayerTradingCard';
-import { TitansJerseyArt } from './TitansJerseyArt';
+import { AnimatedPlayerStage } from './AnimatedPlayerStage';
 
 interface SquadCoverflowCarouselProps {
   players: TitanPlayer[];
@@ -243,7 +243,6 @@ export const SquadCoverflowCarousel: React.FC<SquadCoverflowCarouselProps> = ({
               const isCenter = offset === 0;
               const meta = ROLE_META[player.role];
               const ovr = getOverallRating(player);
-              const isPngCutout = Boolean(player.photoUrl?.toLowerCase().endsWith('.png'));
 
               // Coverflow geometry
               const translateX =
@@ -314,39 +313,15 @@ export const SquadCoverflowCarousel: React.FC<SquadCoverflowCarouselProps> = ({
                     </div>
                   </div>
 
-                  {/* Player Visual Stage */}
-                  <div className="relative flex-1 flex items-end justify-center overflow-hidden px-3">
-                    <div className="pointer-events-none absolute inset-x-0 top-1 text-center font-display text-[92px] leading-none text-white/[0.04]">
-                      {String(player.jerseyNumber).padStart(2, '0')}
-                    </div>
-
-                    {player.photoUrl ? (
-                      isPngCutout ? (
-                        <img
-                          src={player.photoUrl}
-                          alt={player.name}
-                          className="relative z-10 h-[215px] sm:h-[245px] w-auto object-contain object-bottom drop-shadow-[0_18px_28px_rgba(0,0,0,0.85)]"
-                        />
-                      ) : (
-                        <img
-                          src={player.photoUrl}
-                          alt={player.name}
-                          style={{ objectPosition: `50% ${player.photoPosY ?? 15}%` }}
-                          className="relative z-10 w-full h-[210px] sm:h-[235px] object-cover rounded-xl"
-                        />
-                      )
-                    ) : (
-                      <div className="relative z-10 pb-2">
-                        <TitansJerseyArt
-                          name={player.name}
-                          jerseyNumber={player.jerseyNumber}
-                          accent={meta.accent}
-                          className="w-[185px] h-[185px] sm:w-[205px] sm:h-[205px] drop-shadow-[0_18px_28px_rgba(0,0,0,0.8)]"
-                        />
-                      </div>
-                    )}
-
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0D0E12] to-transparent z-10" />
+                  {/* Live Animated Broadcast Player Stage */}
+                  <div className="relative flex-1 flex items-end justify-center overflow-hidden">
+                    <AnimatedPlayerStage
+                      player={player}
+                      accent={meta.accent}
+                      active={isCenter}
+                      variant="carousel"
+                      fadeToColor="#0D0E12"
+                    />
                   </div>
 
                   {/* Card Footer Info */}
